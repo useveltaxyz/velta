@@ -1,0 +1,18 @@
+{
+  "name": "velta",
+  "version": "0.2.1",
+  "description": "Velta read-only MCP tools: model catalog, route preview, public web fetch, and chain reads. No account, no key, no writes.",
+  "author": {
+    "name": "Velta",
+    "url": "https://www.usevelta.xyz"
+  },
+  "homepage": "https://www.usevelta.xyz/plugins",
+  "keywords": [
+    "mcp",
+    "models",
+    "routing",
+    "chain",
+    "read-only"
+  ],
+  "license": "MIT"
+}

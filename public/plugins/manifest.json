@@ -1,0 +1,100 @@
+{
+  "name": "Velta plugins",
+  "site": "https://www.usevelta.xyz",
+  "version": "0.2.1",
+  "license": "MIT",
+  "published": "Tarballs on Velta's own site only. Not on npm yet, no GitHub repo, no marketplace or plugin-directory listing. Package names inside the tarballs are local install names until an npm publish happens.",
+  "auth": "Read-only tools, MCP and catalog need no account. Chat is either a Velta key on the public free tier (free models) or BYOK on your own OpenRouter key, billed by OpenRouter directly. Velta charges no fee and adds no markup — not now, not later.",
+  "not_live": "Public Velta login, keys and free models are live; top-ups, money balance and payments are not live and no money is accepted. Nothing here signs transactions or moves funds.",
+  "mcp": {
+    "url": "https://www.usevelta.xyz/api/mcp",
+    "transport": "JSON-RPC 2.0 over HTTP (POST), stateless, no SSE",
+    "tools": 22,
+    "auth": "none"
+  },
+  "packages": [
+    {
+      "id": "sdk",
+      "name": "velta-sdk",
+      "version": "0.2.1",
+      "license": "MIT",
+      "description": "Dependency-free JS client: read-only MCP, tools and catalog, plus BYOK chat on your own OpenRouter key.",
+      "tested": "Live read-only smoke against production; malformed key rejected 401. Paid completion unproven.",
+      "install": "npm install https://www.usevelta.xyz/plugins/velta-sdk-0.2.1.tgz",
+      "file": "velta-sdk-0.2.1.tgz",
+      "url": "https://www.usevelta.xyz/plugins/velta-sdk-0.2.1.tgz",
+      "bytes": 6482,
+      "sha256": "600a6a283ba1f0562649e6aa11b6af0d10525dde366c31f7301121a8fdd55583",
+      "contents": [
+        "package/LICENSE",
+        "package/src/index.js",
+        "package/package.json",
+        "package/README.md",
+        "package/src/index.d.ts"
+      ]
+    },
+    {
+      "id": "elizaos-plugin",
+      "name": "velta-elizaos-plugin",
+      "version": "0.2.1",
+      "license": "MIT",
+      "description": "ElizaOS plugin: VELTA_STATUS, VELTA_MODELS, VELTA_CHAT (BYOK), VELTA_TOOL_CALL, status provider.",
+      "tested": "Real @elizaos/core 2.0.5 AgentRuntime: registerPlugin, live handler, callback, provider.",
+      "install": "npm install https://www.usevelta.xyz/plugins/velta-elizaos-plugin-0.2.1.tgz",
+      "file": "velta-elizaos-plugin-0.2.1.tgz",
+      "url": "https://www.usevelta.xyz/plugins/velta-elizaos-plugin-0.2.1.tgz",
+      "bytes": 8017,
+      "sha256": "63f3ed6af0c92b76dc0a0f55b9cd22fb4227fe4bf7031411eb0e3a8c3c6e2e9d",
+      "contents": [
+        "package/LICENSE",
+        "package/src/index.js",
+        "package/src/sdk.js",
+        "package/package.json",
+        "package/README.md",
+        "package/src/index.d.ts"
+      ]
+    },
+    {
+      "id": "virtuals-game",
+      "name": "velta-virtuals-game",
+      "version": "0.2.1",
+      "license": "MIT",
+      "description": "Virtuals GAME worker: velta_status, velta_models, velta_chat (BYOK), velta_tool_call.",
+      "tested": "Real @virtuals-protocol/game 0.1.14 GameWorker and GameFunction.execute() live call. Full GameAgent run needs your GAME API key.",
+      "install": "npm install https://www.usevelta.xyz/plugins/velta-virtuals-game-0.2.1.tgz",
+      "file": "velta-virtuals-game-0.2.1.tgz",
+      "url": "https://www.usevelta.xyz/plugins/velta-virtuals-game-0.2.1.tgz",
+      "bytes": 7292,
+      "sha256": "6881cf8784303a00bfbaa82c1a4e13bfe75503e3d8092e9f2f9850e8361a480a",
+      "contents": [
+        "package/LICENSE",
+        "package/src/index.js",
+        "package/src/sdk.js",
+        "package/package.json",
+        "package/README.md",
+        "package/src/index.d.ts"
+      ]
+    },
+    {
+      "id": "claude-plugin",
+      "name": "velta (Claude Code plugin)",
+      "version": "0.2.1",
+      "license": "MIT",
+      "description": "Read-only MCP tools in Claude Code: model catalog, route preview, public web fetch, chain reads. No account, no key.",
+      "tested": "Claude Code 2.1.350: plugin validate passed, --plugin-dir MCP Connected. Official MCP SDK 1.32.2 listed the tools live at test time and called one live.",
+      "install": "claude mcp add --transport http velta https://www.usevelta.xyz/api/mcp",
+      "install_plugin": "curl -LO https://www.usevelta.xyz/plugins/velta-claude-plugin-0.2.1.tar.gz && tar -xzf velta-claude-plugin-0.2.1.tar.gz && claude --plugin-dir ./velta",
+      "file": "velta-claude-plugin-0.2.1.tar.gz",
+      "url": "https://www.usevelta.xyz/plugins/velta-claude-plugin-0.2.1.tar.gz",
+      "bytes": 2051,
+      "sha256": "55ca9f17f6c1fd31ff268a9a4dd7b0fbc72a1352d85af7027883291774dfc0de",
+      "contents": [
+        "velta/.claude-plugin/plugin.json",
+        "velta/.mcp.json",
+        "velta/cursor.mcp.json",
+        "velta/README.md",
+        "velta/LICENSE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "velta": {
+      "type": "http",
+      "url": "https://www.usevelta.xyz/api/mcp"
+    }
+  }
+}

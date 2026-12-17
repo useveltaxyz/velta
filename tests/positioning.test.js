@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { apiDocs } from '../lib/tools-docs.js';
+import { componentStates } from '../app/status/status-logic.js';
+
+const read = (p) => readFile(new URL(`../${p}`, import.meta.url), 'utf8');
+const landing = await read('public/landing.html');
+const shell = await read('app/status/shell.jsx');
+const status = await read('app/status/page.jsx');
+
+test('the Velta account is the face of the site, no BYOK', () => {
+  assert.match(landing, /<h1[^>]*>The agent economy, <i[^>]*>kept on file\.<\/i><\/h1>/);
+  assert.doesNotMatch(landing, /Your key\. <i|Bring your key\. Chat now\./);
+  assert.match(landing, /money layer for AI agents: one balance they spend from/);
+  assert.match(landing, /agent budgets|Agent budgets/);
+  assert.match(landing, /Start building/);
+  assert.doesNotMatch(landing, /byok/i);
+  assert.match(landing, /family=Sora/); assert.match(landing, /family=Inter/);
+  const nav = landing.slice(landing.indexOf('id="links"'), landing.indexOf('id="mb"'));
+  assert.doesNotMatch(nav, /byok/i);
+  assert.match(nav, /class="btn p" href="\/app">Sign in free</);
+  assert.doesNotMatch(shell, /byok/i);
+  // Working surfaces are kept, not deleted in the repositioning.
+  for (const href of ['/tools', '/plugins', '/docs', '/status', '/vault']) {
+    assert.ok(landing.includes(`href="${href}"`), href);
+  }
+});
+
+test('public free tier and not-live money status are prominent and nothing fake is sold', () => {
+  // Febri removed the hero status banner; factual status stays on /status.
+  assert.doesNotMatch(landing, /live-status/);
+  assert.doesNotMatch(landing, /Live now: anyone can sign in with Google/);
+  assert.match(status.replace(/\s+/g, ' '), /free models are live on the public free tier; top-ups and money balances are not live yet\.<\/b> The Velta vault has been tested end to end on-chain by the operator \(deposit, allowance, charge, settle, withdraw\)\. Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee/);
+  for (const src of [landing, shell, status]) {
+    assert.doesNotMatch(src, /top up now|deposit now|sign up now|create your account|buy credits|earn yield/i);
+    assert.doesNotMatch(src, /\b(balance|accounts|payments|vault)\b[^.<]{0,30}\b(is|are) (now )?live\b/i);
+  }
+  // Velta takes no fee, ever: no fee/markup claim anywhere on the landing.
+  assert.match(landing, /Velta takes no fee and adds no markup/);
+  assert.doesNotMatch(landing, /fee for Velta|earn a fee|8% (fee|over)/i);
+});
+
+test('docs and status put the account first and keep money not live', () => {
+  const d = apiDocs();
+  assert.match(d.summary, /^The main Velta product is one account and balance/);
+  assert.match(d.summary, /Public free tier is live for Google login, Velta keys and verified \$0 free models/);
+  assert.match(d.summary, /top-ups, money balances and payments are not live, no money is being accepted, and Velta takes no fee/);
+  assert.deepEqual(d.endpoints.slice(0, 2).map((e) => e.path),
+    ['/api/v1/models', '/api/v1/chat/completions']);
+  assert.ok(!d.endpoints.some((e) => /byok/i.test(e.path)));
+  assert.ok(d.disabled.some((x) => /top-ups/.test(x.feature) && /no money is being accepted/.test(x.reason)));
+  const rows = componentStates(null);
+  assert.deepEqual(rows.slice(0, 4).map((r) => r.id),
+    ['accounts', 'payments', 'custodial', 'vault']);
+});

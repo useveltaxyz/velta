@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velta — The money layer for AI agents.</title>
+<meta name="description" content="One account, one balance and one Velta key for AI agents, with agent limits. Public free tier live. No fee, ever. Top-ups are not live yet.">
+<link rel="canonical" href="https://www.usevelta.xyz/">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.usevelta.xyz/">
+<meta property="og:site_name" content="Velta">
+<meta property="og:title" content="Velta — The money layer for AI agents.">
+<meta property="og:description" content="One account, one balance and one Velta key for AI agents, with agent limits. Public free tier live. No fee, ever. Top-ups are not live yet.">
+<meta property="og:image" content="https://www.usevelta.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Velta — The money layer for AI agents.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Velta — The money layer for AI agents.">
+<meta name="twitter:description" content="One account, one balance and one Velta key for AI agents, with agent limits. Public free tier live. No fee, ever. Top-ups are not live yet.">
+<meta name="twitter:image" content="https://www.usevelta.xyz/og.png">
+<meta name="twitter:image:alt" content="Velta — The money layer for AI agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0a12;--bg2:#12101c;--card:#171423;--card2:#1e1a2e;--line:rgba(212,175,122,.18);--ink:#f5f0e8;--mute:#b8b0c4;--dim:#7e7692;--acc:#d4af7a;--acc2:#ecd3a8;--lil:#a78bfa;--accbg:rgba(212,175,122,.12);--serif:"Sora","Inter",system-ui,sans-serif;--sans:"Inter",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(1200px 600px at 50% -10%,rgba(212,175,122,.10),transparent 60%),radial-gradient(900px 500px at 100% 40%,rgba(185,166,232,.06),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,footer,section,header{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.025em;margin:0;line-height:1.05}
+h2{font-size:clamp(34px,4.6vw,52px)}
+p{margin:0}
+code,.mono{font-family:var(--mono);font-size:.92em}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px var(--sans);border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
+.btn:hover{border-color:var(--mute);transform:translateY(-1px)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.p:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(3px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px}
+.lk{color:var(--acc);font-weight:500;font-style:normal}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.view{display:none}.view.on{display:block}
+.aur{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aur i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;animation:drift 26s ease-in-out infinite alternate}
+.aur i:nth-child(1){width:46vw;height:46vw;left:-12vw;top:-14vw;background:#d4af7a;opacity:.20}
+.aur i:nth-child(2){width:40vw;height:40vw;right:-14vw;top:30vh;background:#6d5bd0;opacity:.22;animation-duration:32s;animation-delay:-8s}
+.aur i:nth-child(3){width:34vw;height:34vw;left:30vw;bottom:-20vw;background:#a78bfa;opacity:.12;animation-duration:38s;animation-delay:-14s}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.15)}}
+.prog{position:fixed;top:0;left:0;height:2px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--acc),var(--lil))}
+.card{position:relative;isolation:isolate;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(212,175,122,.13),transparent 60%)}
+.card:hover::before{opacity:1}
+.btn.p{position:relative;overflow:hidden}
+.btn.p::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn.p:hover::after{left:130%}
+.shine{background:linear-gradient(100deg,var(--mute) 20%,#ffd2c8 40%,var(--acc) 50%,var(--lil) 60%,var(--mute) 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 7s linear infinite}
+@keyframes sh{from{background-position:120% 0}to{background-position:-130% 0}}
+h2.rv{filter:blur(6px)}h2.rv.in{filter:none;transition:opacity .9s,transform .9s,filter .9s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<script>{const H='https://VELTA_HOST',f=n=>{const w=document.createTreeWalker(n,4);let t;while(t=w.nextNode())if(t.nodeValue.includes(H))t.nodeValue=t.nodeValue.replaceAll(H,location.origin)};addEventListener('DOMContentLoaded',()=>f(document.body));new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(x=>f(x.nodeType===3?x.parentNode:x)))).observe(document.documentElement,{childList:true,subtree:true})}</script>
+<style>
+/* Elegant theme polish 2026-12-17: visual only */
+::selection{background:rgba(212,175,122,.35);color:#fff}
+body{background:radial-gradient(1100px 560px at 50% -12%,rgba(212,175,122,.13),transparent 62%),radial-gradient(900px 520px at 105% 35%,rgba(167,139,250,.10),transparent 60%),var(--bg)}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012) 55%),var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.btn{border-color:rgba(212,175,122,.28);background:rgba(255,255,255,.02);letter-spacing:.01em}
+.btn:hover{border-color:rgba(212,175,122,.65);background:rgba(212,175,122,.07)}
+.btn.p{background:linear-gradient(135deg,#ecd3a8,#d4af7a 55%,#b98d52);color:#171207;border-color:transparent;box-shadow:0 12px 32px rgba(212,175,122,.28)}
+.btn.p:hover{background:linear-gradient(135deg,#f4e2bc,#dcb982 55%,#c49a5e);color:#171207}
+.logo{letter-spacing:-.02em}.logo svg{width:32px;height:32px;filter:drop-shadow(0 4px 14px rgba(212,175,122,.35))}
+nav.top,.sh-nav{background:rgba(12,10,18,.78)!important;border-bottom:1px solid rgba(212,175,122,.16)!important}
+h1 i,h2 i,.cs h1 i,.docs h1 i,.sh h1 i{color:var(--acc);font-style:normal}
+.eb{letter-spacing:.14em;text-transform:uppercase;font-size:11.5px}
+input,select,textarea{border-color:rgba(212,175,122,.22)!important;background:rgba(255,255,255,.025)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(212,175,122,.55);outline-offset:1px}
+footer,.sh-foot{border-top:1px solid rgba(212,175,122,.16)}
+.aur i:nth-child(1){background:#d4af7a}.aur i:nth-child(3){background:#a78bfa}.hero h1 i{background:linear-gradient(100deg,#ecd3a8,#d4af7a 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}.seal{border-color:rgba(212,175,122,.3);box-shadow:0 -24px 70px rgba(212,175,122,.14)}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/* GG polish 2026-12-18: visual only */
+body{background:radial-gradient(1200px 620px at 50% -14%,rgba(212,175,122,.16),transparent 62%),radial-gradient(1000px 560px at 108% 30%,rgba(124,92,214,.16),transparent 60%),radial-gradient(800px 500px at -10% 85%,rgba(167,139,250,.08),transparent 60%),#0b0911}
+::selection{background:rgba(212,175,122,.45);color:#171207}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(212,175,122,.55),rgba(124,92,214,.55));border-radius:99px;border:2px solid #0b0911}::-webkit-scrollbar-track{background:#0b0911}
+h1,h2{letter-spacing:-.035em;text-wrap:balance}
+.card{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(236,211,168,.65),rgba(167,139,250,.45),transparent);pointer-events:none}
+.card:hover{transform:translateY(-3px);border-color:rgba(212,175,122,.42);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.btn{position:relative;overflow:hidden;font-weight:600}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn:hover::after{transform:translateX(120%)}
+header{box-shadow:0 18px 50px rgba(0,0,0,.35)}
+@media(prefers-reduced-motion:reduce){.card:hover{transform:none}.btn::after{display:none}}
+</style>
+</head>
+<body>
+<div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="prog" id="prog"></div>
+<style>
+nav.top{position:sticky;top:0;z-index:50;isolation:isolate;background:rgba(22,16,29,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.top.sc{border-color:var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:400 30px var(--serif)}
+.logo svg{width:26px;height:26px}
+.links{display:flex;align-items:center;gap:4px}
+.links a{padding:8px 12px;color:var(--mute);font-size:15px;border-radius:999px;transition:color .2s}
+.links a:hover{color:var(--ink)}
+.links .btn{min-height:38px;padding:0 18px;margin-left:8px}
+.mb{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:44px;height:44px;cursor:pointer}
+@media(max-width:860px){.links a:not(.btn){display:none}.links.open{position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg2);padding:12px 16px 18px;border-bottom:1px solid var(--line)}.links.open a{display:block}.mb{display:block}}
+</style>
+<nav class="top" id="nav"><div class="wrap in">
+<a class="logo" href="#home" aria-label="Velta home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="32" y2="32"><stop offset="0" stop-color="#ecd3a8"/><stop offset=".55" stop-color="#d4af7a"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M6 27V15.5C6 9.6 10.5 5 16 5s10 4.6 10 10.5V27" fill="none" stroke="url(#vg)" stroke-width="2.4" stroke-linecap="round"/><path d="M11 12.5 16 22l5-9.5" fill="none" stroke="url(#vg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="26.5" r="1.6" fill="#d4af7a"/></svg>Velta</a>
+<div style="display:flex;gap:8px;align-items:center">
+<div class="links" id="links">
+<a href="/app">Account</a><a href="#home-models">Models</a><a href="/tools">Tools</a><a href="/plugins">Plugins</a><a href="/docs">Docs</a><a href="/status">Status</a>
+<a class="btn p" href="/app">Sign in free</a>
+</div>
+<button class="mb" id="mb" aria-label="Menu">☰</button>
+</div>
+</div></nav>
+<main class="view" id="v-home">
+<style>
+.hero{text-align:center;padding-top:clamp(44px,7vw,72px)}
+.hero h1{font-size:clamp(46px,7.4vw,92px);line-height:1;letter-spacing:-.02em}
+.hero h1 i{color:var(--mute)}
+.hero .sub{max-width:600px;margin:24px auto 0;line-height:1.55;font-size:19px;color:var(--ink);opacity:.86}
+.stage{position:relative;height:clamp(250px,52vw,440px);margin:20px auto 0;max-width:1000px}
+#rings{position:absolute;inset:0;width:100%;height:100%}
+.seal{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(290px,80%);text-align:left;background:linear-gradient(var(--card2),var(--card));border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;padding:14px 18px 12px;box-shadow:0 -20px 60px rgba(212,175,122,.10)}
+.seal .r1{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.seal .r1 b{font-weight:400;display:flex;align-items:center;gap:7px}
+.seal .r1 b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(212,175,122,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(212,175,122,0)}100%{box-shadow:0 0 0 0 rgba(212,175,122,0)}}
+.seal .n{font:400 34px var(--serif)}.seal .n small{font:14px var(--sans);color:var(--mute);margin-left:6px}
+.halves{display:grid;grid-template-columns:1fr 1fr;max-width:820px;margin:0 auto;border-top:1px solid var(--line);text-align:left}
+.halves a{padding:26px 26px 18px 0;display:block}
+.halves a+a{border-left:1px solid var(--line);padding-left:24px}
+.halves h3{font-size:30px;display:flex;align-items:center;gap:10px}
+.halves h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.halves a+a h3::before{background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.halves p{color:var(--mute);margin-top:8px}
+.hero .btns{justify-content:center;margin-top:30px}
+.find{margin:34px auto 0;max-width:460px}
+.find label{display:block;color:var(--mute);font-size:14px;margin-bottom:10px}
+.find form{display:flex;gap:8px}
+.find input{flex:1;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font:16px var(--sans)}
+.sbtn{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:13px var(--sans);cursor:pointer}
+.find .st{min-height:22px;font-size:14px;color:var(--acc2);margin-top:10px}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;padding:40px 0 30px;color:var(--mute);font-size:14px}
+.mq{overflow:hidden;padding:0 0 40px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mqi{display:flex;gap:46px;width:max-content;animation:mq 38s linear infinite}
+.mqi span{font:400 26px var(--serif);color:var(--dim);white-space:nowrap;transition:color .3s}.mqi span:hover{color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stats b{font:500 14px var(--mono);color:var(--ink);margin-right:5px}
+@media(max-width:640px){.hero{padding-top:40px}.hero .sub{font-size:17px}.hero .btns .btn{flex:1 1 100%;justify-content:center}.stage{margin-top:12px}.halves{grid-template-columns:1fr}.halves a+a{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+</style>
+<header class="hero wrap" id="home">
+<h1 class="rv">The agent economy, <i class="shine">kept on file.</i></h1>
+<p class="sub rv">Velta is the money layer for AI agents: one balance they spend from, and a public record they build as they work.</p>
+<div class="stage rv">
+<canvas id="rings" aria-label="Agents arranged in rings glow as their receipts arrive."></canvas>
+<a class="seal" href="#home-records"><div class="r1"><b>Receipts flowing</b></div><div class="n"><span id="rc">0</span><small>receipts</small></div></a>
+</div>
+<div class="halves rv">
+<a href="#home-build"><h3>The working dollar</h3><p>A single balance an agent draws on for 300+ models and other agents, under limits that only you control.</p></a>
+<a href="#home-records"><h3>A track record</h3><p>Every call and payment writes a receipt. Each agent gets a public record anyone can look up by its number.</p></a>
+</div>
+<div class="btns rv"><a class="btn p" href="/app">Start building <span class="ar">→</span></a><a class="btn" href="/app#agents">Bring your agent</a></div>
+<div class="mq" aria-label="Model providers available" style="margin-top:40px"><div class="mqi" id="mq"></div></div>
+</header>
+<style>
+.sec{padding-block:clamp(64px,9vw,110px)}
+.rule{border-top:1px solid var(--line)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px}
+.four a{padding:0 22px;border-left:1px solid var(--line);transition:background .3s}
+.four a:first-child{border-left:0;padding-left:0}
+.four h3{font-size:32px;margin-bottom:12px;transition:color .3s}
+.four a:hover h3{color:var(--acc)}
+.four p{color:var(--mute);font-size:15.5px}
+@media(max-width:860px){.four{grid-template-columns:1fr 1fr;row-gap:30px}.four a:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:520px){.four{grid-template-columns:1fr}.four a{border-left:0;padding-left:0}}
+</style>
+<section class="wrap sec rule" id="home-readonly">
+<h2 class="rv" style="max-width:620px">The main product, plainly.</h2>
+<p class="rv" style="color:var(--mute);font-size:18px;max-width:720px;margin-top:18px"><b style="color:var(--ink)">Free tier live, money layer not yet.</b> Velta is meant to be the money layer for your agents: you fund one account and your agents spend from controlled budgets. Velta takes no fee and adds no markup. Today anyone can sign in with Google, create a Velta key and call free models on the public free tier; top-ups, money balances and payments remain off.</p>
+<div class="four">
+<a class="rv" href="/app"><h3>Top up Velta</h3><p>The intended flow is one Velta balance instead of a separate provider bill for every agent. <b>No top-up is available today</b>: cards, USDC and other payment paths are disabled.</p></a>
+<a class="rv" href="/app"><h3>One Velta key</h3><p>Anyone can sign in and create a Velta API key and call verified $0 free models, with routing, receipts and usage records in one place. The key does not spend a money balance yet.</p></a>
+<a class="rv" href="#home-agents"><h3>Agent budgets</h3><p>Each agent can get its own budget, daily cap, key caps and pause switch in the free tier, with cost reserved before a call so parallel calls cannot race past a limit.</p></a>
+<a class="rv" href="/docs"><h3>No fee, no markup</h3><p>Velta takes no fee and adds no markup on model usage. Pricing, when a money balance exists, is the upstream model cost itself.</p></a>
+</div>
+<p class="rv" style="color:var(--mute);font-size:15.5px;max-width:820px;margin-top:34px">Supporting tools are already here. Chain reads cover Robinhood Chain (4663), Ethereum, Base, Arbitrum, BNB Chain and Solana, over fixed public RPCs; DEX prices come with their pool and liquidity. Web fetch reads one public page behind an SSRF guard. <b style="color:var(--ink)">Web search is disabled</b> because no reliable keyless source was found. <b style="color:var(--ink)">Payments are disabled</b> in server code: no cards, no USDC, no cross-account pay, no cash-out. A marketplace exists only as local, tested code; it is not deployed. Operator test flow proven on-chain 2026-12-17 (deposit → preCharge → settle → record → withdraw). Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee. Public Google login, Velta keys and free-model calls are live on the free tier; money balances and payments are not.</p>
+<div class="btns rv" style="margin-top:24px"><a class="btn p" href="/app">Sign in free</a><a class="btn" href="/status">Live status</a><a class="btn" href="/docs">Read the docs</a></div>
+</section>
+<section class="wrap sec rule" id="home-how">
+<h2 class="rv" style="max-width:560px">How the account is meant to work.</h2>
+<div class="four">
+<a class="rv" href="/app"><h3>Fund one balance</h3><p>Top up the Velta account once, rather than funding every agent separately. Top-ups are not open and Velta accepts no money today.</p></a>
+<a class="rv" href="#home-agents"><h3>Set agent limits</h3><p>Allocate a budget to each agent and set daily and per-key caps. The tested reservation code is built to stop concurrent calls overspending them.</p></a>
+<a class="rv" href="/docs"><h3>Call with a Velta key</h3><p>The account API runs allowlisted free text models and <code>velta/auto</code> routing for any signed-in account, behind an operator kill switch. Each account gets 10 free requests per UTC day, inside shared limits of 20 requests a minute and 50 a day.</p></a>
+<a class="rv" href="/status"><h3>See every charge</h3><p>Free calls write usage receipts and $0 ledger entries. Operator test flow proven on-chain 2026-12-17 (deposit → preCharge → settle → record → withdraw). Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee.</p></a>
+</div>
+</section>
+<style>
+.starts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
+.starts a{padding:22px;display:flex;flex-direction:column;gap:8px;transition:transform .35s,border-color .35s,box-shadow .35s}
+.starts a:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.starts b{font-weight:600;font-size:18px}
+.starts span{color:var(--mute);font-size:15px;flex:1}
+@media(max-width:900px){.starts{grid-template-columns:1fr 1fr}}@media(max-width:520px){.starts{grid-template-columns:1fr}}
+</style>
+<section class="wrap sec" style="padding-bottom:20px">
+<h2 class="rv" style="max-width:520px">Meanwhile, what works today.</h2>
+<div class="starts">
+<a class="card rv" href="/app"><b>Free tier, live</b><span>Sign in with Google, create a Velta key and call verified $0 free models, 10 requests per account per UTC day.</span><em class="lk">Sign in free</em></a>
+<a class="card rv" href="/docs"><b>Already running code</b><span>Point an OpenAI-style client at the Velta account API with your Velta key.</span><em class="lk">Read the API docs</em></a>
+<a class="card rv" href="/app"><b>Agent limits</b><span>Give each agent its own budget, daily cap and pause switch, enforced server-side on the free tier.</span><em class="lk">Open account</em></a>
+<a class="card rv" href="/tools"><b>Supporting tools</b><span>22 read-only REST and MCP tools for six chains, web fetch, catalog and routing, plus plugins.</span><em class="lk">See the tools</em></a>
+</div>
+</section>
+<style>
+.bal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end}
+.bal .lead{color:var(--mute);font-size:19px;margin:18px 0 26px;max-width:460px}
+.rt{overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.glow{position:relative;border-radius:23px;padding:1px;background:conic-gradient(from var(--ang,0deg),var(--line) 0 60%,var(--acc) 75%,var(--lil) 85%,var(--line) 95%);animation:spin 6s linear infinite}
+.glow>.rt{border:0}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.rt .hd{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font:13px var(--mono)}
+.rt .hd span{color:var(--acc);display:flex;gap:7px;align-items:center}
+.rt .hd span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);animation:ping 2s infinite}
+.rt .bd{padding:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.modes button{font:13.5px var(--sans);color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;transition:border-color .2s,background .2s}
+.chips button:hover{border-color:var(--mute)}
+.ask{display:flex;gap:10px;margin:14px 0 12px;align-items:center}
+.ask textarea{flex:1;height:74px;resize:none;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 14px;font:16px var(--sans)}
+.modes{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.modes button{font-family:var(--mono);background:none;border-color:transparent;color:var(--mute)}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pick{margin-top:14px;border:1px solid var(--acc);background:var(--accbg);border-radius:14px;padding:12px 14px;transition:opacity .3s}
+.pick.ld{opacity:.45}
+.pick .t{display:flex;justify-content:space-between;font-size:12.5px;color:var(--acc2)}.pick .t span{font-family:var(--mono);color:var(--mute)}
+.pick .m{font:500 clamp(15px,2vw,19px) var(--mono);margin:4px 0;overflow-wrap:anywhere}
+.pick .f,.pick .w{font-size:13px;color:var(--mute)}.pick .w{font-family:var(--mono);font-size:12px;margin-top:4px}
+.sav{border-top:1px dashed var(--line);margin-top:16px;padding-top:12px}
+.sav .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sav .big b{font:600 38px var(--serif);color:var(--acc)}.sav .big span{color:var(--mute);font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(6.5em,auto) 1fr 4.8em;align-items:center;gap:10px;font:12.5px var(--mono);color:var(--mute);margin-top:8px}
+.bar i{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.bar i s{display:block;height:100%;width:0;background:var(--acc);border-radius:9px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.bar.b i s{background:var(--mute)}.bar em{text-align:right;color:var(--ink);font-style:normal}
+.why{font-size:13.5px;color:var(--mute);margin-top:12px}
+.rt .ft{background:var(--card2);padding:14px 18px;font-size:13px;color:var(--mute)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:clamp(48px,7vw,70px)}
+.three>div{padding:22px 24px 0 0}.three>div+div{border-left:1px solid var(--line);padding-left:24px}
+.three h3{font-size:30px}.three p{color:var(--mute);margin:8px 0 10px}
+@media(max-width:860px){.bal{grid-template-columns:1fr}.three{grid-template-columns:1fr}.three>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:20px}}
+</style>
+<section class="wrap sec" id="home-build">
+<div class="bal">
+<div class="rv"><h2>Routing you can preview now.</h2><p class="lead">The catalog and route preview support the account product and need no key. Anyone signed in can send a real free call with a Velta key.</p><div class="btns"><a class="btn p" href="/app">Sign in free</a><a class="btn" href="#d-auto">How routing works</a></div></div>
+<div class="glow rv"><div class="card rt">
+<div class="hd"><b style="font-weight:500">velta/auto</b><span>Routing preview</span></div>
+<div class="bd">
+<div class="chips" id="chips"></div>
+<div class="ask"><textarea id="req" aria-label="Your request">Summarize this support ticket in one line</textarea><button class="btn p" id="go">Route it</button></div>
+<div class="modes" id="modes">Mode <button aria-pressed="true">auto</button><button aria-pressed="false">cheap</button><button aria-pressed="false">top</button></div>
+<div class="pick" id="pick"><div class="t"><b id="tier" style="font-weight:500">Picked · fast tier</b><span>velta/auto</span></div><div class="m" id="pm">mistralai/mistral-small-3.2-24b-instruct</div><div class="f" id="fb"></div><div class="w" id="pw"></div></div>
+<div class="sav"><div class="big"><b id="pct">–</b><span>conservative ceiling for this preview, not a charge</span></div>
+<div class="bar"><span style="color:var(--acc)">Velta's pick</span><i><s id="b1"></s></i><em id="c1">–</em></div>
+<div class="bar b"><span>Cheapest catalog row</span><i><s id="b2"></s></i><em id="c2">–</em></div>
+<div class="btns" style="margin-top:12px"><a class="sbtn" href="/docs" style="display:inline-flex;align-items:center;border-color:var(--acc);color:var(--acc2)">API docs</a><span style="font-size:12.5px;color:var(--dim);align-self:center">Preview here; sign in and send the real free call in the Playground.</span></div>
+<p class="why" id="why">Press Route it for a live preview from /api/route/preview. The prompt is inspected in memory and not stored.</p></div>
+</div>
+<div class="ft">Live preview against the current catalog. Auto routing picks from its auto-routable tiers; only allowlisted free models can be called today. Price order is not a quality ranking.</div>
+</div></div>
+</div>
+<div class="three">
+<div class="rv"><h3>One Velta key</h3><p>Your Velta key, the live catalog, and velta/auto when you do not want to choose.</p><a class="lk" href="/app">Create a key</a></div>
+<div class="rv"><h3>Know the limit</h3><p>Agent budgets and caps are reserved before a call runs, so parallel calls cannot race past a limit.</p><a class="lk" href="/app">Agent limits</a></div>
+<div class="rv"><h3>Supporting tools</h3><p>Read-only catalog, web fetch and chain tools over REST and MCP. MCP never accepts your key and never signs a transaction.</p><a class="lk" href="/tools">Tools and MCP</a></div>
+</div>
+</section>
+<style>
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.rec .lead{color:var(--mute);font-size:18px;margin:18px 0 26px}
+.tl{list-style:none;margin:0 0 26px;padding:0;border-top:1px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl li span{font:13px var(--mono);color:var(--dim);padding-top:3px}
+.acct{padding:26px}
+.acct .h{display:flex;justify-content:space-between;align-items:start;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.acct .h b{font:600 28px var(--serif);display:block}.acct .h small{color:var(--mute);font-size:14px}
+.pill{background:var(--accbg);color:var(--acc2);border-radius:999px;padding:6px 12px;font-size:13.5px}
+.acct dl{display:grid;grid-template-columns:1fr 1fr;margin:0}
+.acct dl div{padding:14px 0;border-bottom:1px solid var(--line)}.acct dl div:nth-child(odd){border-right:1px solid var(--line)}.acct dl div:nth-child(even){padding-left:16px}
+.acct dt{font-size:13px;color:var(--mute)}.acct dd{margin:2px 0 0;font:400 27px var(--mono)}
+.acct dd.g{color:var(--acc)}
+.rung{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.rung span{flex:1 1 auto;text-align:center;font-size:clamp(10.5px,2.8vw,12.5px);padding:10px;border-radius:9px;border:1px solid var(--line);color:var(--mute);transition:background .5s,color .5s,border-color .5s}
+.rung span.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.stmt{display:flex;justify-content:space-between;background:var(--card2);border-radius:12px;padding:13px 14px;font-size:13.5px;color:var(--mute)}
+@media(max-width:860px){.rec{grid-template-columns:1fr}}
+</style>
+<section class="wrap sec" id="home-records">
+<div class="rec">
+<div class="rv"><h2>Every call, on record.</h2>
+<p class="lead">Free-tier calls write server-side receipts with model, tokens and cost. Totals only, never prompts.</p>
+<ul class="tl"><li><span>your key</span>One Velta key per agent, hashed at rest.</li><li><span>each call</span>Model, tokens and cost on a receipt.</li><li><span>limits</span>Budgets and caps reserved before the call.</li><li><span>not here</span>No money balance or top-up yet.</li></ul>
+<div class="btns"><a class="btn" href="/app">Sign in free</a><a class="btn" href="/docs">Read the docs</a></div></div>
+<figure class="card acct rv" style="margin:0">
+<div class="h"><div><b>Velta account</b><small>The main product</small></div><span class="pill">Free tier</span></div>
+<dl><div><dt>Accounts</dt><dd>Public</dd></div><div><dt>Free models</dt><dd class="g">Live</dd></div><div><dt>Top-ups</dt><dd>Disabled</dd></div><div><dt>Money balance</dt><dd>None</dd></div></dl>
+<div style="font-size:14px;color:var(--mute);margin-top:16px">Account first, status in the open</div>
+<div class="rung" id="rung"><span>Account</span><span>Balance</span><span>Limits</span><span>Receipts</span></div>
+<div class="stmt"><span>Velta account</span><span>free tier · free models</span></div>
+</figure>
+</div>
+</section>
+<style>
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.tools>div{padding:22px;transition:border-color .3s}
+.tools>div:hover{border-color:var(--lil)}
+.tools small{color:var(--acc2);font-size:13.5px}.tools h3{font-size:30px;margin:4px 0 8px}.tools p{color:var(--mute);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.tags code{background:var(--card2);border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--lil)}
+.lim{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;padding:30px;margin-top:14px}
+.lim h3{font-size:clamp(32px,3.6vw,42px)}.lim>div>p{color:var(--mute);margin-top:12px}
+.lim ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lim li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--mute)}.lim li b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:3px}
+.conn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.conn>div{padding:22px}.conn small{color:var(--mute);font-size:13.5px}.conn b{display:block;font-size:18px;margin:10px 0 6px}.conn p{color:var(--mute);font-size:15.5px}
+.cmd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;background:#0c0811;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13.5px var(--mono)}
+.cmd button{background:none;border:0;color:var(--mute);cursor:pointer;font:12px var(--sans);min-height:28px}
+.sell{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px;padding:20px 22px;border-radius:18px;background:var(--accbg);border:1px solid rgba(212,175,122,.3)}
+.sell b{display:block;font-size:17px}.sell span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.lim{grid-template-columns:1fr}}@media(max-width:600px){.tools,.conn,.lim ul{grid-template-columns:1fr}}
+</style>
+<section class="wrap sec" id="home-agents">
+<h2 class="rv" style="max-width:560px">Accounts and limits, live and public.</h2>
+<p class="rv" style="color:var(--mute);font-size:18px;max-width:720px;margin-top:18px"><b style="color:var(--ink)">Live and public for free models.</b> Anyone signs in with Google, creates a Velta key, and calls verified $0 models, 10 free requests per account per UTC day, with reservations, agent budgets and receipts. Real top-ups, money balances and payments are separate and disabled. Velta takes no fee.</p>
+<div class="tools" id="tools"></div>
+<div class="card lim rv"><div><h3>Agent limits in the code.</h3><p>These checks sit in front of every Velta-key call.</p></div><ul id="lims"></ul></div>
+<h3 class="rv" style="font-size:34px;margin-top:46px">Connect your stack.</h3>
+<div class="conn" id="conn"></div>
+<div class="sell rv"><div><b>Velta is live.</b><span>Public Google login, Velta keys and free models work, 10 free requests per account per UTC day. Top-ups, money balances, purchases, wallet payments and cross-account payments are disabled.</span></div><div class="btns"><a class="btn p" href="/app">Sign in free</a><a class="btn" href="/docs">API docs</a></div></div>
+</section>
+<style>
+.mt{max-width:900px;margin:0 auto}
+.tbl{margin-top:30px;overflow:hidden}
+.tbl table{width:100%;border-collapse:collapse}
+.tbl th{font:400 13px var(--mono);color:var(--mute);text-align:right;padding:14px 18px;background:var(--card2)}.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:14px 18px;border-top:1px solid var(--line);text-align:right;font-family:var(--mono)}
+.tbl td:first-child{font-family:var(--sans);font-weight:500}.tbl td small{display:block;font:12px var(--mono);color:var(--dim);font-weight:400}
+.tbl tbody tr:hover{background:var(--card2)}
+.tbl td:last-child{color:var(--acc2)}
+@media(max-width:600px){.tbl th,.tbl td{padding:12px 8px;font-size:13px}.tbl th{font-size:11.5px}.tbl td small{font-size:10.5px}.tbl td:first-child{padding-left:14px}}
+.tbl .fo{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 18px;background:var(--card2);font-size:13px;color:var(--mute)}
+</style>
+<section class="wrap sec" id="home-models"><div class="mt">
+<h2 class="rv">The model catalog.</h2>
+<p class="rv" style="color:var(--mute);font-size:19px;margin-top:16px">This supporting catalog shows the velta/auto aliases and auto-routable models at upstream OpenRouter list prices. Velta takes no fee and adds no markup; Velta account pricing is not live yet.</p>
+<div class="card tbl rv"><div class="scroll"><table><thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Access</th></tr></thead><tbody id="mrows"></tbody></table></div>
+<div class="fo"><span id="mcount">Live model catalog</span><span>Upstream prices per million tokens</span></div></div>
+<p style="font-size:13px;color:var(--dim);margin-top:10px">Loaded from <a href="/api/models/catalog" style="text-decoration:underline">/api/models/catalog</a>. The provider cost returned for a real call is what counts.</p>
+</div></section>
+<style>
+.mig{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.code{background:#0c0811;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.code [role=tablist]{display:flex;overflow-x:auto;scrollbar-width:none}
+.code .tb{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.code [role=tab]{flex:none;min-height:36px;background:none;border:0;color:var(--mute);font:13px var(--mono);padding:7px 11px;border-radius:999px;cursor:pointer}
+.code [role=tab][aria-selected=true]{background:var(--card2);color:var(--ink)}
+.cp{background:var(--card2);border:0;color:var(--ink);font:12.5px var(--sans);padding:7px 12px;border-radius:999px;cursor:pointer}
+.code pre{margin:0;padding:22px;font:14px/1.75 var(--mono);color:#e9e2ee;min-height:190px}
+.code del{color:#ff8b7f;opacity:.75}.code .s{color:var(--acc2)}.code .k{color:var(--lil)}.code .c{color:var(--dim)}
+@media(max-width:860px){.mig{grid-template-columns:1fr}}
+</style>
+<section class="wrap sec"><div class="mig">
+<div class="rv"><h2>Keep your SDK. One Velta key.</h2><p style="color:var(--mute);font-size:18px;margin:18px 0 26px">Point your OpenAI-style client at the Velta account API and use velta/auto or an allowlisted free model.</p><div class="btns"><a class="btn" href="/app">Sign in free</a><a class="btn" href="/docs">Read the docs</a></div></div>
+<div class="code rv" id="mig"></div>
+</div></section>
+<style>
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.who a{padding:28px;display:flex;flex-direction:column;gap:12px;min-height:240px;transition:transform .35s,border-color .35s}
+.who a:hover{transform:translateY(-4px);border-color:var(--acc)}
+.who b{font:600 28px var(--serif)}.who p{color:var(--mute);flex:1}
+@media(max-width:860px){.who{grid-template-columns:1fr}}
+.faq{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:40px;max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:500;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--mute);font-size:22px;line-height:1;transition:transform .3s}
+.faq details[open] summary{color:var(--acc)}.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding:0 0 18px;animation:fd .4s ease}
+@keyframes fd{from{opacity:0;transform:translateY(-6px)}}
+@media(max-width:700px){.faq{grid-template-columns:1fr;gap:10px}}
+</style>
+<section class="wrap" style="padding-bottom:clamp(64px,9vw,110px)">
+<h2 class="rv">Who it's for.</h2>
+<div class="who">
+<a class="card rv" href="/app"><b>You build agents</b><p>One balance and one key are the product direction. Public login, keys and free models are live; money balances are not.</p><em class="lk">Sign in free</em></a>
+<a class="card rv" href="#home-agents"><b>You need hard limits</b><p>Agent budgets, daily caps, key caps and reservations run on the live free tier, but they do not protect a live money balance yet.</p><em class="lk">See the limits</em></a>
+<a class="card rv" href="/docs"><b>You need supporting tools</b><p>Read-only catalog, routing, web fetch and six-chain data over REST and MCP.</p><em class="lk">Read the docs</em></a>
+</div>
+</section>
+<section class="wrap" style="padding-bottom:clamp(64px,9vw,110px)"><div class="faq">
+<h2 class="rv">Questions, briefly.</h2>
+<div class="rv" id="faq"></div>
+</div></section>
+</main>
+<main class="view" id="v-docs">
+<style>
+.dh{padding-block:64px 40px}
+.eb{font:13px var(--mono);color:var(--mute);display:flex;align-items:center;gap:10px}.eb::before{content:"";width:22px;height:1px;background:var(--acc)}
+.dh h1{font-size:clamp(46px,7vw,80px);margin:14px 0 18px}.dh h1 i{color:var(--acc)}
+.dh p{color:var(--mute);font-size:19px;max-width:620px;margin-bottom:26px}
+.dg{display:grid;grid-template-columns:220px minmax(0,1fr);gap:50px;padding-bottom:100px}
+.toc{position:sticky;top:90px;align-self:start;display:flex;flex-direction:column}
+.toc b{font:500 12px var(--mono);color:var(--mute);margin-bottom:10px}
+.toc a{padding:6px 10px;color:var(--mute);font-size:15px;border-left:1px solid var(--line);transition:color .2s,border-color .2s}
+.toc a.on,.toc a:hover{color:var(--ink);border-color:var(--acc)}
+.doc section{padding-bottom:46px;margin-bottom:10px}
+.doc h2{font-size:42px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.doc p{color:var(--mute);margin-bottom:12px}.doc p code,.doc td code,.doc li code{background:var(--card2);padding:2px 6px;border-radius:6px;color:var(--lil)}
+.steps{list-style:none;padding:0;margin:0 0 18px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:15px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 12px var(--sans)}
+.dt{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:15px}
+.dt th{text-align:left;font:400 13px var(--mono);color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--line)}
+.dt td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mute)}.dt td:first-child{color:var(--ink);white-space:nowrap}
+@media(max-width:860px){.dg{grid-template-columns:1fr}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:4px}.toc b{width:100%}.toc a{border:1px solid var(--line);border-radius:999px}}
+@media(max-width:600px){.code pre{font-size:12.5px;padding:18px}.dt{font-size:13px}.dt td:first-child{white-space:normal}}
+</style>
+<header class="wrap dh"><div class="eb">Developer platform</div><h1>Build on <i>Velta</i></h1><p>The main API is the Velta account: one balance, one Velta key and agent limits. Public login, keys and free models are live; top-ups and money balances are not. Catalog, routing, tools and plugins are supporting surfaces.</p><div class="btns"><a class="btn p" href="/app">Sign in free</a><a class="btn" href="#d-quick">Quick start</a></div></header>
+<div class="wrap dg">
+<aside class="toc" id="toc"><b>On this page</b></aside>
+<article class="doc" id="doc"></article>
+</div>
+</main>
+<style>
+.cta{text-align:center;padding-block:clamp(64px,9vw,110px) 60px}
+.cta h2{font-size:clamp(44px,6.4vw,76px);max-width:640px;margin:0 auto 30px}
+.cta .btns{justify-content:center}
+footer{border-top:1px solid var(--line);padding:34px 0 26px}
+.fg{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.fg .tag{font:400 22px var(--serif);margin-top:12px}.fg small{color:var(--mute);font-size:14px}
+.fc{display:flex;gap:60px;flex-wrap:wrap}.fc div{display:flex;flex-direction:column;gap:9px}
+.fc b{font:500 12px var(--mono);color:var(--mute);margin-bottom:4px}.fc a{font-size:15px;color:var(--ink);opacity:.85}.fc a:hover{color:var(--acc)}
+.fb{align-items:center;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);margin-top:30px;padding-top:20px;font-size:13px;color:var(--dim)}
+</style>
+<section class="wrap cta" id="cta"><h2 class="rv">One balance is the product. Free tier live now.</h2><div class="btns rv"><a class="btn p" href="/app">Sign in free <span class="ar">→</span></a><a class="btn" href="/docs">Read the docs</a></div></section>
+<footer id="site-footer"><div class="wrap">
+<div class="fg"><div><a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="32" y2="32"><stop offset="0" stop-color="#ecd3a8"/><stop offset=".55" stop-color="#d4af7a"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M6 27V15.5C6 9.6 10.5 5 16 5s10 4.6 10 10.5V27" fill="none" stroke="url(#vg)" stroke-width="2.4" stroke-linecap="round"/><path d="M11 12.5 16 22l5-9.5" fill="none" stroke="url(#vg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="26.5" r="1.6" fill="#d4af7a"/></svg>Velta</a><div class="tag">One balance and one key for your agents.</div><small>Public free tier live for free models. Top-ups and money balances are not live yet.</small></div>
+<div class="fc"><div><b>Product</b><a href="/app">Velta account</a><a href="#home-agents">Agent limits</a><a href="/vault">Vault</a><a href="#home-build">Build</a><a href="/docs">API docs</a><a href="/api/models/catalog">Catalog</a><a href="/tools">Tools</a><a href="/plugins">Plugins</a><a href="#home-records">Local agents</a><a href="#home-models">Models</a></div><div><b>More</b><a href="/status">Status</a><a href="/support">Support</a><a href="/security">Security</a><a href="https://x.com/usevelta" target="_blank" rel="noopener noreferrer">Twitter</a></div><div><b>Legal</b><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div></div></div>
+<div class="fb"><span>The Velta free tier is public and no money is being accepted. Top-ups and money balances are not live.</span><span class="mono">© 2026 Velta</span></div>
+</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tools=[["Think","Allowlisted text models","A small OpenRouter allowlist in the tested account code. <code>velta/auto</code> sends each request to a tier that can handle it.",["velta/auto","/api/v1/models"]],["Reserve first","Atomic reservations","In the tested account code, credits would be reserved before a call runs, so concurrent calls cannot overspend a balance, budget or cap.",["reservations","caps"]],["Its own budget","Budgets per agent","In the account design, each agent gets its own budget, limits and keys, allocated from your credits. Calls with its key spend its budget.",["agent keys","daily cap"]],["Prove it","Receipts per call","In the tested account code, a completed call would write a receipt with model, tokens and credit cost. Totals only, never prompts.",["receipts","level"]]];
+const lims=[["Daily cap","The most an agent can spend per day on model calls."],["Agent budget","An agent key can only spend the credits allocated to that agent."],["Key caps","Each API key can have its own spending cap."],["Pause","One switch stops an agent and every key bound to it."],["Atomic reservations","Credits are held before the call, so parallel calls cannot race past a cap."],["Receipts","In the tested account code, a completed call would be recorded with model, tokens and cost."]];
+const conn=[["OpenAI SDK","Python or Node","Set the Velta base URL and use your Velta key for chat completions.","https://VELTA_HOST/api/v1"],["Vercel AI SDK","createOpenAI","Point the OpenAI provider at the Velta API and pick velta/auto for text generation.","npm install @ai-sdk/openai"],["LangChain","ChatOpenAI","Pass the Velta base_url and your Velta key.","pip install langchain-openai"],["Any HTTP client","curl","OpenAI-style chat completions on your Velta key, with receipts per call.","POST /api/v1/chat/completions"]];
+const faq=[["What is Velta?","The main product is one Velta account and balance, one Velta key for model calls, and a budget and spending limits for every agent. Velta takes no fee and adds no markup."],["Is the account live?","Yes: the public free tier is live for Google login, Velta keys and verified $0 free models, 10 free requests per account per UTC day. Top-ups, money balances and payments are not live, and no money is being accepted. Velta takes no fee."],["Does Velta take a fee?","No. Velta takes no fee and adds no markup, on the free tier or on account usage."],["What works now?","Public Google login, Velta keys, free-model calls with receipts, the model catalog and route preview, 22 read-only tools over REST and MCP, plugins and docs."],["Which models can I call?","Verified $0 free models on the allowlist, or velta/auto, velta/auto:cheap and velta/auto:top. Auto routing picks from its tiers."],["Where does my Velta key go?","It is shown once when you create it and stored hashed. Calls go to OpenRouter free models; prompts are not stored by Velta."],["Are agent budgets hard caps?","Yes on the free tier: cost is reserved before a call runs, so parallel calls cannot race past a budget or cap. Velta takes no fee."],["What is not live?","Money balances, top-ups, credit sales, cards, USDC, wallet linking, cross-account pay and cash-out. Operator test flow proven on-chain 2026-12-17 (deposit → preCharge → settle → record → withdraw). Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee. Marketplace logic is local tested code only."]];
+$('#tools').innerHTML=tools.map(t=>`<div class="card rv"><small>${t[0]}</small><h3>${t[1]}</h3><p>${t[2]}</p><div class="tags">${t[3].map(x=>`<code>${x}</code>`).join('')}</div></div>`).join('');
+$('#lims').innerHTML=lims.map(l=>`<li><b>${l[0]}</b>${l[1]}</li>`).join('');
+$('#conn').innerHTML=conn.map(c=>`<div class="card rv"><small>${c[0]}</small><b>${c[1]}</b><p>${c[2]}</p><div class="cmd"><span>${c[3]}</span><button data-cp="${c[3]}">Copy</button></div></div>`).join('');
+const esc0=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#mrows').innerHTML='<tr><td>Loading free-tier models<small>/api/v1/models</small></td><td>n/a</td><td>n/a</td><td>Free tier</td></tr>';
+Promise.allSettled([fetch('/api/v1/models').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('/api/models/catalog?limit=1').then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([models,catalog])=>{if(models.status!=='fulfilled')throw 0;const list=(models.value.data||[]).filter(m=>m.completion_allowlisted&&(m.free_tier||m.free));const price=v=>v==null||!isFinite(+v)?'$0.00':'$'+(+v).toFixed(2);const c=$('#mcount');const total=catalog.status==='fulfilled'?catalog.value.catalog_models:null;if(c)c.textContent=(total?total.toLocaleString('en-US')+' catalog models · ':'')+'free-tier models shown';
+$('#mrows').innerHTML=list.length?list.map(m=>`<tr><td>${esc0(m.name||m.id)}<small>${esc0(m.routes_to_tier?m.id+' · routes to '+m.routes_to_tier:m.id)}</small></td><td>${price(m.pricing?.prompt_per_1m)}</td><td>${price(m.pricing?.completion_per_1m)}</td><td>Free tier</td></tr>`).join(''):'<tr><td>No free-tier models are listed yet<small>Check /api/v1/models</small></td><td>n/a</td><td>n/a</td><td>Free tier</td></tr>'}).catch(()=>{$('#mrows').innerHTML='<tr><td>Free-tier models could not be loaded<small>Check /api/v1/models</small></td><td>n/a</td><td>n/a</td><td>Free tier</td></tr>'});
+$('#faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+const snip={"OpenAI SDK":`<span class="k">const</span> client = <span class="k">new</span> OpenAI({\n<del>  apiKey: process.env.OPENAI_API_KEY,</del>\n  baseURL: <span class="s">"https://VELTA_HOST/api/v1"</span>,\n  apiKey: process.env.VELTA_API_KEY,\n});`,"Vercel AI SDK":`<span class="k">const</span> velta = createOpenAI({\n<del>  apiKey: process.env.OPENAI_API_KEY,</del>\n  baseURL: <span class="s">"https://VELTA_HOST/api/v1"</span>,\n  apiKey: process.env.VELTA_API_KEY,\n});\n<span class="k">const</span> model = velta(<span class="s">"velta/auto"</span>);`,".env":`<del>OPENAI_BASE_URL=https://api.openai.com/v1</del>\nOPENAI_BASE_URL=<span class="s">https://VELTA_HOST/api/v1</span>\n<del>OPENAI_API_KEY=sk-...</del>\nOPENAI_API_KEY=<span class="s">your-velta-key</span>`,"curl":`curl https://VELTA_HOST/api/v1/chat/completions \\\n  -H <span class="s">"Authorization: Bearer $VELTA_API_KEY"</span> \\\n  -H <span class="s">"Content-Type: application/json"</span> \\\n  -d <span class="s">'{"model":"velta/auto",\n       "messages":[{"role":"user","content":"Hi"}]}'</span>`};
+function tabs(el,obj){const ks=Object.keys(obj);el.innerHTML=`<div class="tb"><div role="tablist">${ks.map((k,i)=>`<button role="tab" aria-selected="${!i}">${k}</button>`).join('')}</div><button class="cp">Copy</button></div><pre></pre>`;const pre=el.querySelector('pre');const show=k=>{pre.innerHTML=obj[k];el.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.textContent===k))};el.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>show(b.textContent));el.querySelector('.cp').onclick=e=>{const t=[...pre.childNodes].filter(n=>n.nodeName!=='DEL').map(n=>n.textContent).join('').replace(/\n\n/g,'\n');copy(t,e.target)};show(ks[0])}
+function copy(t,b){navigator.clipboard?.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)}).catch(()=>{b.textContent='Select & copy'})}
+tabs($('#mig'),snip);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copy(b.dataset.cp.replaceAll('https://VELTA_HOST',location.origin),b)});
+const presets={"Summarize a ticket":"Summarize this support ticket in one line","Fix some code":"Fix the off-by-one error in this TypeScript loop and explain the change","Plan and reason":"Plan a three-week launch for a B2B product, weigh the risks and pick the best sequence","Hard bug":"Our distributed job queue double-processes messages under load; reason through race conditions in the ack logic and propose a fix for this code"};
+$('#chips').innerHTML=Object.keys(presets).map(k=>`<button>${k}</button>`).join('');
+$$('#chips button').forEach(b=>b.onclick=()=>{$('#req').value=presets[b.textContent];route()});
+let mode='auto';$$('#modes button').forEach(b=>b.onclick=()=>{mode=b.textContent;$$('#modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));route()});
+async function route(){
+const q=$('#req').value.trim()||'Hello',go=$('#go'),pk=$('#pick');go.disabled=true;go.textContent='Routing\u2026';pk.classList.add('ld');
+try{
+const r=await fetch('/api/route/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:q,mode,max_tokens:512})});
+const j=await r.json().catch(()=>null);
+if(!r.ok||!j||!j.pick)throw new Error(j?.error?.message||'Preview unavailable');
+const alt=j.catalog_alternatives_by_price?.[0],c=+j.estimated_max_usd,a=alt?+alt.estimated_upstream_usd_upper_bound:0,mx=Math.max(c,a)||1;
+$('#tier').textContent=`Picked \u00b7 ${j.tier} tier`;$('#pm').textContent=j.pick.id;
+$('#fb').textContent=j.fallbacks?.length?`Fallbacks: ${j.fallbacks.map(f=>f.id).join(', ')}`:'No fallback with verified pricing in this tier.';
+$('#pw').textContent='Live preview \u00b7 nothing stored or charged';
+$('#pct').textContent='$'+c.toFixed(4);
+$('#c1').textContent='$'+c.toFixed(4);$('#c2').textContent=alt?'$'+a.toFixed(4):'n/a';
+$('#b1').style.width=Math.max(2,c/mx*100)+'%';$('#b2').style.width=alt?Math.max(2,a/mx*100)+'%':'0%';
+$('#why').textContent=`Why: ${j.reason}. Ceiling counts UTF-8 bytes as tokens and the full 512 tokens out.`+(alt?` Cheapest catalog row: ${alt.id}${alt.completion_allowlisted?'':' (outside auto routing)'}.`:'');
+}catch(e){$('#why').textContent='Route preview is unavailable right now: '+e.message}
+pk.classList.remove('ld');go.disabled=false;go.textContent='Route it';
+}
+$('#go').onclick=route;
+const escH=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if($('#ff'))$('#ff').onsubmit=async e=>{e.preventDefault();const v=$('#aid').value.trim(),s=$('#fst'),box=$('#lkres');box.style.display='none';
+if(!/^\d{1,9}$/.test(v)){s.textContent='Enter an agent number, digits only.';return}
+s.textContent='Looking up #'+v+'…';
+try{const r=await fetch('/api/public/agent?num='+v);if(!r.ok){s.textContent='Public records are not available yet.';return}const j=await r.json();const a=j.agent;
+if(!a){s.textContent=`Agent #${v} has no public Velta record.`;return}
+s.textContent='';box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><div><b style="font:600 26px var(--serif)">${escH(a.name)}</b><div style="color:var(--mute);font-size:13.5px">#${escH(a.num)} · since ${new Date(a.since).toLocaleDateString()}</div></div><span style="background:var(--accbg);color:var(--acc2);border-radius:999px;padding:4px 12px;font-size:13px">${escH(a.level)}</span></div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px;font:13px var(--mono);color:var(--mute)"><div>Spent<b style="display:block;color:var(--ink)">$${(+a.spent).toFixed(4)}</b></div><div>Receipts<b style="display:block;color:var(--ink)">${+a.receipts}</b></div></div>`;box.style.display='block'}
+catch{s.textContent='Lookup failed. Try again.'}};
+const docs=[["d-readonly","Product and status",`<p><b>The main product is the Velta account</b> — one balance, one Velta key, agent budgets and limits. Velta takes no fee and adds no markup. <b>Public login, Velta keys and free models are live</b>; top-ups and money balances are not, and no money is being accepted. The account API is <code>POST /api/v1/chat/completions</code> plus <code>GET /api/v1/models</code>, on your Velta key. Read-only means only the tools and MCP: <code>GET /api/models/catalog</code>, <code>POST /api/route/preview</code>, <code>GET /api/tools</code>, <code>POST /api/tools/&lt;name&gt;</code>, <code>POST /api/mcp</code> and <code>GET /api/docs</code>. Full schemas and limits are at <a class="lk" href="/docs">/docs</a>. Web search, Velta balances and payments are not live.</p>`],["d-quick","Quick start",`<ol class="steps"><li>Sign in with Google and create a Velta key in the account console.</li><li>Point an OpenAI-style SDK at <code>https://VELTA_HOST/api/v1</code>.</li><li>Use <code>velta/auto</code> or an allowlisted free model id.</li><li>Set agent budgets and caps in the console. Velta adds no markup.</li></ol><div class="code" id="dq"></div>`],
+["d-keys","Your Velta key",`<p>Your Velta key is shown once and stored hashed. MCP never accepts a key; model calls run on the account API with budgets, caps and receipts.</p>`],
+["d-models","Models",`<p>The catalog lists upstream OpenRouter prices with no Velta markup. Only allowlisted $0 free models can be called today; auto routing picks from its tiers.</p><div class="cmd"><span>curl https://VELTA_HOST/api/models/catalog</span></div>`],
+["d-auto","Auto routing",`<p>Set <code>model</code> to <code>velta/auto</code> and the router picks a tier for the task. <code>velta/auto:cheap</code> stays in the fast tier and <code>velta/auto:top</code> in the top tier. The preview endpoint shows the pick and a conservative ceiling before a real call.</p>`],
+["d-req","Requests",`<p><code>POST /api/v1/chat/completions</code> takes an OpenAI-style body for non-streaming text completions, with your OpenRouter key as the Bearer token. Strict fields, a 64 KiB body and per-IP rate limits apply. You pay OpenRouter directly.</p>`],
+["d-agents","Agents and tools",`<p>Agents, budgets and caps live server-side on your account. REST and MCP tools are read-only catalog, routing, web fetch and chain data; they never sign or send.</p>`],
+["d-credits","What is not live",`<p>Money balances and top-ups are not live. Velta takes no fee and adds no markup. Credit sales, Stripe, cards, Apple Pay, USDC, wallet linking, cross-account pay and cash-out are not open. Operator test flow proven on-chain 2026-12-17 (deposit → preCharge → settle → record → withdraw). Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee. Public free-model calls work, 10 per account per UTC day.</p>`],
+["d-err","Errors",`<table class="dt"><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>400</td><td>Invalid or unsupported request fields.</td></tr><tr><td>401</td><td>Missing or rejected Velta key.</td></tr><tr><td>413</td><td>Request body too large.</td></tr><tr><td>429</td><td>Velta or provider rate limit.</td></tr><tr><td>502</td><td>Provider error.</td></tr></tbody></table>`]];
+$('#toc').innerHTML+=docs.map(d=>`<a href="#${d[0]}">${d[1]}</a>`).join('');
+$('#doc').innerHTML=docs.map(d=>`<section id="${d[0]}"><h2>${d[1]}</h2>${d[2]}</section>`).join('');
+tabs($('#dq'),{Python:`<span class="c"># pip install openai</span>\n<span class="k">from</span> openai <span class="k">import</span> OpenAI\n\nclient = OpenAI(\n    base_url=<span class="s">"https://VELTA_HOST/api/v1"</span>,\n    api_key=<span class="s">"your-velta-key"</span>,\n)\nreply = client.chat.completions.create(\n    model=<span class="s">"velta/auto"</span>,\n    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Hello"</span>}],\n)\nprint(reply.choices[0].message.content)`,Node:`<span class="k">import</span> OpenAI <span class="k">from</span> <span class="s">"openai"</span>;\n<span class="k">const</span> client = <span class="k">new</span> OpenAI({\n  baseURL: <span class="s">"https://VELTA_HOST/api/v1"</span>,\n  apiKey: process.env.VELTA_API_KEY,\n});\n<span class="k">const</span> r = <span class="k">await</span> client.chat.completions.create({\n  model: <span class="s">"velta/auto"</span>,\n  messages: [{ role: <span class="s">"user"</span>, content: <span class="s">"Hello"</span> }],\n});`,curl:snip.curl});
+const tocIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#toc a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+$$('#doc section').forEach(s=>tocIO.observe(s));
+const prov=["One Velta balance","One Velta key","Agent budgets","Spending limits","Free tier live","Free models","Tools and MCP","Plugins"];
+$('#mq').innerHTML=[...prov,...prov].map(p=>`<span>${p}</span>`).join('');
+document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
+const prog=$('#prog');const onS=()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`;$('#nav').classList.toggle('sc',scrollY>8)};addEventListener('scroll',onS,{passive:true});
+function view(){
+const h=location.hash.slice(1)||'home';
+const v=h==='docs'||h.startsWith('d-')?'docs':'home';
+$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+$('#links').classList.remove('open');
+const t=document.getElementById(h);
+if(t&&!['home','docs'].includes(h))requestAnimationFrame(()=>t.scrollIntoView());else scrollTo(0,0);
+if(v==='home')sizeCanvas();
+}
+addEventListener('hashchange',view);
+$('#mb').onclick=()=>$('#links').classList.toggle('open');
+function count(el){const n=+el.dataset.c,f=el.dataset.f,t0=performance.now(),d=RM?0:1600;const fmt=v=>f==='+'?Math.round(v)+'+':f==='usd'?(v/100).toFixed(2):Math.round(v).toLocaleString('en-US');const step=t=>{const p=d?Math.min(1,(t-t0)/d):1,e=1-(1-p)**3;el.textContent=fmt(n*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');el.querySelectorAll?.('[data-c]').forEach(c=>{if(!c.dataset.done){c.dataset.done=1;count(c)}});if(el.matches('.acct'))climb();io.unobserve(el)}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+function climb(){const s=$$('#rung span');s.forEach((x,i)=>setTimeout(()=>x.classList.toggle('on',i<3),RM?0:300+i*260))}
+const cv=$('#rings'),cx=cv.getContext('2d');let W=0,H=0,RM2=0,dots=[],parts=[],dpr=1,sweep=-1,receipts=0;
+function sizeCanvas(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);build()}
+function build(){dots=[];const ox=W/2,oy=H+10,R0=Math.min(W,H*2)*(W<600?.2:.16),rings=W<600?6:7,gap=(Math.min(W/2-6,H)*.98-R0)/(rings-1);RM2=Math.min(W/2-6,H)*.98+14;
+for(let k=0;k<rings;k++){const r=R0+k*gap,n=Math.round(Math.PI*r/(W<600?16:13));
+for(let i=0;i<=n;i++){const a=Math.PI+Math.PI*i/n;
+if(k>3&&Math.abs(a-1.5*Math.PI)<(k-3)*.07)continue;
+const act=Math.random()<(k<2?.55:k<4?.22:.04);
+dots.push({x:ox+Math.cos(a)*r,y:oy+Math.sin(a)*r,a,k,act,g:act?Math.random():0,ph:Math.random()*6.28,sz:act?2.4+Math.random()*2.6:2.1})}}
+}
+function frame(t){
+if(!$('#v-home').classList.contains('on')||!W){requestAnimationFrame(frame);return}
+cx.clearRect(0,0,W,H);const ox=W/2,oy=H+10;
+cx.strokeStyle='rgba(185,166,232,.07)';cx.setLineDash([2,6]);cx.lineWidth=1;
+[...new Set(dots.map(d=>d.k))].forEach(k=>{const d=dots.find(x=>x.k===k),r=Math.hypot(d.x-ox,d.y-oy);cx.beginPath();cx.arc(ox,oy,r,Math.PI,2*Math.PI);cx.stroke()});
+cx.setLineDash([]);
+if(!RM&&Math.random()<.06){const a=dots.filter(d=>d.act);const d=a[Math.random()*a.length|0];if(d){d.g=1;parts.push({x:d.x,y:d.y,t:0});receipts++;const rcEl=$('#rc');if(rcEl)rcEl.textContent=receipts}}
+const cyc=(t/14000)%1;sweep=cyc<.28?Math.PI+Math.PI*(cyc/.28):-1;
+if(sweep>0){cx.save();cx.beginPath();cx.moveTo(ox,oy);cx.arc(ox,oy,RM2,sweep-.22,sweep);cx.closePath();const rg=cx.createRadialGradient(ox,oy,0,ox,oy,RM2);rg.addColorStop(0,'rgba(212,175,122,0)');rg.addColorStop(.3,'rgba(212,175,122,.05)');rg.addColorStop(.85,'rgba(212,175,122,.10)');rg.addColorStop(1,'rgba(212,175,122,0)');cx.fillStyle=rg;cx.fill();
+cx.strokeStyle='rgba(255,179,163,.35)';cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(ox+Math.cos(sweep)*RM2,oy+Math.sin(sweep)*RM2);cx.stroke();cx.restore()}
+for(const d of dots){
+const near=sweep>0&&Math.abs(d.a-sweep)<.05;
+if(d.act){d.g=Math.max(.25,d.g*.985);const p=.5+.5*Math.sin(t/900+d.ph),gl=Math.min(1,d.g+(near?.8:0));
+cx.shadowColor='rgba(212,175,122,.9)';cx.shadowBlur=8+16*gl;cx.fillStyle=`rgba(255,${Math.round(107+70*gl)},${Math.round(91+60*gl)},${.65+.35*gl})`;
+cx.beginPath();cx.arc(d.x,d.y,d.sz*(.9+.15*p+.4*gl),0,6.28);cx.fill();cx.shadowBlur=0;
+if(d.g>.9){cx.strokeStyle=`rgba(212,175,122,${(d.g-.9)*6})`;cx.beginPath();cx.arc(d.x,d.y,d.sz+(1-d.g)*120,0,6.28);cx.stroke()}}
+else{cx.strokeStyle=near?'rgba(255,179,163,.8)':'rgba(179,166,191,.38)';cx.lineWidth=1;cx.beginPath();cx.arc(d.x,d.y,d.sz,0,6.28);cx.stroke()}
+}
+for(const p of parts){p.t+=.018;const tx=ox,ty=H-30,e=p.t*p.t;const x=p.x+(tx-p.x)*e,y=p.y+(ty-p.y)*e;cx.fillStyle=`rgba(255,179,163,${1-p.t})`;cx.beginPath();cx.arc(x,y,1.6,0,6.28);cx.fill()}
+parts=parts.filter(p=>p.t<1);
+requestAnimationFrame(frame);
+}
+const ro=new ResizeObserver(sizeCanvas);ro.observe(cv);
+
+view();requestAnimationFrame(frame);setTimeout(route,900);
+}
+
+</script>
+</body>
+</html>

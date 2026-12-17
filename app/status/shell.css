@@ -1,0 +1,74 @@
+/* Shared shell for /status, /support, /terms, /privacy and /security.
+   Kept here instead of globals.css so these pages carry their own styling
+   and cannot restyle the landing page or the console. */
+.sh-nav{position:sticky;top:0;z-index:50;background:rgba(22,16,29,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.sh-nav .in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+.sh-nav .brand{font:700 24px var(--serif);flex:none}
+.sh-nav .brand i{color:var(--acc)}
+.sh-nav .links{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sh-nav .links::-webkit-scrollbar{display:none}
+.sh-nav .links a{flex:none;padding:9px 11px;color:var(--mute);font-size:15px;white-space:nowrap;border-radius:10px}
+.sh-nav .links a:hover{color:var(--ink)}
+.sh-nav .links a[aria-current="page"]{color:var(--ink);background:var(--card2)}
+.sh{padding-block:48px 20px;max-width:900px}
+.sh h1{font-size:clamp(38px,6vw,60px);margin:12px 0 14px}
+.sh h1 i{color:var(--acc)}
+.sh h2{font-size:clamp(27px,4vw,36px);margin:44px 0 12px}
+.sh h3{font:600 16.5px var(--sans);margin:24px 0 7px;letter-spacing:0}
+.sh .lede{font-size:18.5px;margin-bottom:10px}
+.sh .mute{color:var(--mute)}
+.sh p+p{margin-top:11px}
+.sh p,.sh li{overflow-wrap:break-word}
+.sh a.lk,.sh p a,.sh li a{color:var(--acc2);text-decoration:underline;text-underline-offset:3px}
+.sh ul,.sh ol{color:var(--mute);display:grid;gap:9px;padding-left:21px;margin:12px 0}
+.sh li b,.sh p b{color:var(--ink);font-weight:600}
+.sh .rows{display:grid;gap:12px;margin-top:16px}
+.sh .row{padding:18px 20px}
+.sh .sig{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;margin-bottom:8px}
+.sh .sig b{font:600 16px var(--sans)}
+.sh .sig code{font-size:13px;color:var(--dim)}
+.sh .meta{font:12.5px var(--mono);color:var(--dim)}
+.sh .note{border:1px solid var(--line);border-left:3px solid var(--acc);background:var(--card);border-radius:14px;padding:16px 18px;margin:20px 0;color:var(--mute)}
+.sh pre{background:#0c0811;border:1px solid var(--line);border-radius:16px;padding:15px 17px;overflow-x:auto;font:13px/1.65 var(--mono);margin:12px 0;white-space:pre}
+.sh .pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:3px 11px;border-radius:999px;background:var(--card2);color:var(--mute);white-space:nowrap}
+.sh .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.sh .pill.responding{background:rgba(110,231,183,.12);color:#8ff0c3}
+.sh .pill.degraded,.sh .pill.unknown,.sh .pill.checking{background:rgba(255,205,120,.13);color:#ffd98a}
+.sh .pill.down{background:var(--accbg);color:var(--acc2)}
+.sh .pill.enabled{background:rgba(185,166,232,.16);color:#cdbcf2}
+.sh .pill.not_live{background:var(--card2);color:var(--mute)}
+.sh .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 4px}
+.sh .draft{display:inline-flex;font:500 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#ffd98a;background:rgba(255,205,120,.13);border-radius:999px;padding:4px 12px}
+.sh-foot{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:56px;padding-block:26px 40px}
+.sh-foot .in{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline}
+.sh-foot a{color:var(--mute);font-size:14.5px;padding:4px 0}
+.sh-foot a:hover{color:var(--ink)}
+.sh-foot .fine{color:var(--dim);font-size:13.5px;margin-top:14px;max-width:720px}
+@media(max-width:760px){
+  .sh-nav .in{flex-wrap:wrap;gap:2px 8px;min-height:0;padding-block:10px 6px}
+  .sh-nav .brand{font-size:26px;line-height:1.1}
+  .sh-nav .links{order:2;flex:1 1 100%;max-width:100%;padding-bottom:4px;gap:0;justify-content:space-between}
+  .sh-nav .links a{padding:8px 4px;font-size:13px}
+}
+@media(max-width:640px){
+  .sh{padding-block:34px 8px}
+  .sh .row{padding:16px}
+  .sh pre{font-size:12px}
+}
+.sh-nav .links{min-width:0}
+.sh{width:100%}
+@media(max-width:640px){.sh-nav .in{gap:8px}.sh h1{font-size:38px}.sh .lede{font-size:17px}}
+html,body{max-width:100vw;overflow-x:hidden}
+.wrap{width:100%}
+.sh-nav .in{max-width:100%}
+
+/* GG polish 2026-12-18 */
+.sh{padding-block:64px 28px}
+.sh h2{position:relative;padding-top:18px}
+.sh h2::before{content:"";position:absolute;top:0;left:0;width:54px;height:2px;border-radius:99px;background:linear-gradient(90deg,var(--gold,#d4af7a),var(--vio,#a78bfa))}
+.sh .row{transition:transform .35s,border-color .35s,box-shadow .35s}
+.sh .row:hover{transform:translateY(-3px);border-color:rgba(212,175,122,.42)}
+.sh .note{background:linear-gradient(135deg,rgba(212,175,122,.10),rgba(124,92,214,.07)),var(--card);border-radius:18px}
+.sh pre{border-radius:18px}
+.sh-nav .brand{display:flex;align-items:center;gap:9px}
+@media(max-width:640px){.sh{padding-block:40px 16px}.sh h2{margin-top:36px}}

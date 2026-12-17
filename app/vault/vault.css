@@ -1,0 +1,22 @@
+/* /vault dashboard shell. Page-local, like shell.css, so it cannot restyle
+   the landing page or the console. */
+.vault .vault-lookup{margin:22px 0 6px}
+.vault .vault-lookup label{display:block;font:600 14.5px var(--sans);margin-bottom:8px}
+.vault .vault-lookup-row{display:flex;gap:10px;flex-wrap:wrap}
+.vault .vault-lookup input{flex:1 1 280px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:14px var(--mono)}
+.vault .vault-lookup input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.vault .vault-lookup button{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 18px;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.vault .vault-lookup button:disabled{opacity:.45;cursor:not-allowed}
+.vault .vault-hint{color:#ffd98a;font-size:14px;margin-top:8px}
+.vault .vault-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.vault .vault-cards .card{display:grid;gap:5px}
+.vault .vault-cards .card b{font:600 26px var(--serif)}
+.sh code{overflow-wrap:anywhere;word-break:break-all}
+@media(max-width:640px){.vault .vault-lookup-row{flex-direction:column}.vault .vault-lookup input{flex:none;width:100%}.vault .vault-lookup button{width:100%}}
+
+/* GG polish 2026-12-18 */
+.vault .vault-cards .card{padding:20px}
+.vault .vault-cards .card b{background:linear-gradient(100deg,#fff,#ecd3a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vault .vault-lookup button{background:linear-gradient(135deg,#ecd3a8,#d4af7a 55%,#b98d52);color:#171207;border-color:transparent;font-weight:700;box-shadow:0 12px 32px rgba(212,175,122,.25);transition:transform .25s}
+.vault .vault-lookup button:hover:not(:disabled){transform:translateY(-2px)}
+.vault .vault-lookup input{border-radius:999px;padding:14px 18px}

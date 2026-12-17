@@ -1,0 +1,45 @@
+{
+  "name": "velta-sdk",
+  "version": "0.2.1",
+  "description": "Dependency-free JS client for Velta: read-only MCP/tools/catalog and BYOK chat on your own OpenRouter key. No Velta fee, ever.",
+  "license": "MIT",
+  "author": {
+    "name": "Velta",
+    "url": "https://www.usevelta.xyz"
+  },
+  "homepage": "https://www.usevelta.xyz/plugins",
+  "keywords": [
+    "velta",
+    "mcp",
+    "openrouter",
+    "byok",
+    "ai-agents",
+    "llm",
+    "read-only-tools"
+  ],
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "prepublishOnly": "node --test tests/*.test.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

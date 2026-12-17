@@ -1,0 +1,8 @@
+@import "../docs/docs.css";
+.plugins .row pre{margin:14px 0}
+.plugins .sha{margin-top:12px;font-size:13px;overflow-wrap:anywhere}
+.plugins > pre{margin-top:14px}
+
+/* GG polish 2026-12-18 */
+.plugins .row pre{border-radius:18px}
+.plugins .sha{color:var(--dim)}
