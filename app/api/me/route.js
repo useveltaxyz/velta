@@ -16,7 +16,7 @@ export async function GET(req) {
       q`SELECT *, CASE WHEN daily_date=(now() AT TIME ZONE 'UTC')::date THEN daily_used ELSE 0 END AS today_used
         FROM agents WHERE user_id=${u.id} ORDER BY created_at`,
       q`SELECT kind,description,amount,created_at FROM ledger WHERE user_id=${u.id} ORDER BY created_at DESC LIMIT 100`,
-      q`SELECT r.id,r.model,r.tier,r.tokens_in,r.tokens_out,r.cost,r.created_at,a.name AS agent FROM receipts r LEFT JOIN agents a ON a.id=r.agent_id WHERE r.user_id=${u.id} ORDER BY r.created_at DESC LIMIT 30`,
+      q`SELECT r.id,r.model,r.tier,r.tokens_in,r.tokens_out,r.cost,r.created_at,a.name AS agent,s.status AS seal_status,s.tx_hash AS seal_tx FROM receipts r LEFT JOIN agents a ON a.id=r.agent_id LEFT JOIN receipt_seals s ON s.id=r.seal_id WHERE r.user_id=${u.id} ORDER BY r.created_at DESC LIMIT 30`,
       q`SELECT to_char(date_trunc('day',created_at AT TIME ZONE 'UTC'),'YYYY-MM-DD') AS d, COALESCE(-SUM(amount),0)::bigint AS s FROM ledger WHERE user_id=${u.id} AND kind='usage' AND created_at > now()-interval '7 days' GROUP BY 1`,
       q`SELECT CASE WHEN daily_date=(now() AT TIME ZONE 'UTC')::date THEN daily_used ELSE 0 END AS today_used FROM users WHERE id=${u.id}`,
     ]);

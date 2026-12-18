@@ -249,9 +249,17 @@ function FreeTier({ d, act }) {
 }
 
 function Records({ d }) {
-  return (<><h2>Records</h2><p className="d">Every completed model call writes a receipt. Public agents can be looked up by number on the home page.</p>
+  const [proof, setProof] = useState(null);
+  const showProof = async (id) => {
+    if (proof?.id === id) { setProof(null); return; }
+    try { setProof({ id, data: await api('/api/seals?receipt=' + encodeURIComponent(id)) }); }
+    catch (e) { setProof({ id, data: { error: e.message } }); }
+  };
+  return (<><h2>Records</h2><p className="d">Every completed model call writes a receipt. Receipts are sealed on Robinhood Chain once their UTC hour ends; a sealed receipt carries a Merkle proof you can check against the seal transaction. Public agents can be looked up by number on the home page.</p>
     <div className="card box"><h3>Agents</h3><div className="scroll">{d.agents.length ? <table className="tb2"><thead><tr><th>Agent</th><th>Level</th><th className="n">Receipts</th><th className="n">Spent</th></tr></thead><tbody>
       {d.agents.map((a) => <tr key={a.id}><td>{a.name}<br /><small style={{ color: 'var(--dim)' }}>#{a.num} · {a.public ? 'public' : 'private'}</small></td><td><span className="lv">{LEVELS.map((_, i) => <i key={i} className={i <= lvl(a) ? 'on' : ''} />)}</span><small style={{ color: 'var(--mute)' }}>{LEVELS[lvl(a)]}</small></td><td className="n">{a.receipts}</td><td className="n">{usd(a.spent)}</td></tr>)}</tbody></table> : <div className="empty">No agents yet.</div>}</div></div>
-    <div className="card box"><h3>Latest receipts</h3><div className="scroll">{d.receipts.length ? <table className="tb2"><thead><tr><th>When</th><th>Model</th><th>Agent</th><th className="n">Tokens</th><th className="n">Cost</th></tr></thead><tbody>
-      {d.receipts.map((r) => <tr key={r.id}><td>{when(r.created_at)}</td><td><code>{r.model}</code></td><td>{r.agent || 'account'}</td><td className="n">{r.tokens_in}/{r.tokens_out}</td><td className="n">{usd(r.cost)}</td></tr>)}</tbody></table> : <div className="empty">No receipts yet.</div>}</div></div></>);
+    <div className="card box"><h3>Latest receipts</h3><div className="scroll">{d.receipts.length ? <table className="tb2"><thead><tr><th>When</th><th>Model</th><th>Agent</th><th className="n">Tokens</th><th className="n">Cost</th><th>Seal</th></tr></thead><tbody>
+      {d.receipts.map((r) => <tr key={r.id}><td>{when(r.created_at)}</td><td><code>{r.model}</code></td><td>{r.agent || 'account'}</td><td className="n">{r.tokens_in}/{r.tokens_out}</td><td className="n">{usd(r.cost)}</td><td>{r.seal_status ? <span className="mini"><span className={'st ' + (r.seal_status === 'confirmed' ? 'on' : 'off')}>sealed{r.seal_status === 'confirmed' ? ' ✓' : ' · ' + r.seal_status}</span><button onClick={() => showProof(r.id)}>{proof?.id === r.id ? 'Hide proof' : 'Proof'}</button></span> : <small style={{ color: 'var(--dim)' }}>pending</small>}</td></tr>)}</tbody></table>
+ : <div className="empty">No receipts yet.</div>}</div>
+      {proof && <div className="out" style={{ marginTop: 12, whiteSpace: 'pre-wrap', wordBreak: 'break-all', fontSize: 12.5 }}>{JSON.stringify(proof.data, null, 2)}</div>}</div></>);
 }

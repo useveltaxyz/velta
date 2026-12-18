@@ -9,14 +9,19 @@ export default function StatusClient() {
   const [results, setResults] = useState(null);
   const [checkedAt, setCheckedAt] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [seals, setSeals] = useState(null);
   const run = useRef(0);
 
   const check = useCallback(async () => {
     const mine = ++run.current;
     setBusy(true);
-    const out = await runChecks();
+    const [out, sealData] = await Promise.all([
+      runChecks(),
+      fetch('/api/seals').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]);
     if (run.current !== mine) return; // a newer run already owns the page
     setResults(out);
+    setSeals(sealData);
     setCheckedAt(new Date());
     setBusy(false);
   }, []);
@@ -58,6 +63,32 @@ export default function StatusClient() {
               <span className={`pill ${c.state}`}>{STATE_LABEL[c.state]}</span>
             </p>
             <p className="mute">{c.detail}</p>
+          </section>
+        ))}
+      </div>
+      <h2>On-chain seals</h2>
+      <p className="mute">
+        Every hour, the receipts from completed UTC hours are hashed into a Merkle tree and the
+        root is written to Robinhood Chain in one zero-value transaction. Only the root goes
+        on-chain: no user, key, agent, prompt or answer. Each row below is one seal, exactly as
+        <code> GET /api/seals</code> returned it just now.
+      </p>
+      <div className="rows">
+        {seals === null ? (
+          <section className="card row"><p className="sig"><b>Waiting for the seals API</b><span className="pill checking">checking</span></p>
+          <p className="mute">Nothing is claimed until it answers.</p></section>
+        ) : !seals.seals?.length ? (
+          <section className="card row"><p className="sig"><b>No seals yet</b><span className="pill not_live">{seals.enabled ? 'enabled' : 'not enabled'}</span></p>
+          <p className="mute">The first seal is written after the first completed UTC hour with receipts.</p></section>
+        ) : seals.seals.map((s) => (
+          <section className="card row" key={s.id}>
+            <p className="sig">
+              <b>Period ending {String(s.period_end).replace('T', ' ').slice(0, 16)} UTC</b>
+              <span className={`pill ${s.status === 'confirmed' ? 'responding' : s.status === 'sent' ? 'degraded' : 'unknown'}`}>{s.status}</span>
+              <span className="meta">{s.receipts} receipt{s.receipts === 1 ? '' : 's'}{s.block_number ? ` · block ${s.block_number}` : ''}</span>
+            </p>
+            <p className="mute">Merkle root <code>{s.root}</code></p>
+            {s.tx_hash ? <p className="mute">Transaction <code>{s.tx_hash}</code> on Robinhood Chain (4663). The calldata is the tag VELTA-SEAL-1, then this root, the receipt count and the period end.</p> : null}
           </section>
         ))}
       </div>
