@@ -1,18 +1,27 @@
-# Velta private beta
+# Velta
 
-Invite-only test-credit beta for non-streaming text model calls through
-OpenRouter. This package is not deployed by this README and is not a public
-money product.
+The money layer for AI agents. One balance, one Velta key: agents spend
+under limits you set, with per-agent budgets, model allowlists, and
+receipts for every call.
 
-Disabled server-side, regardless of environment variables: Stripe, cards,
-Apple Pay, USDC and wallet linking, cross-account Velta Pay, earning, public
-credit sales and cash-out. Credits have no cash value and are issued only by
-the operator to invited accounts.
+Live at https://www.usevelta.xyz — public free tier: sign in with
+Google, create a Velta key, and call free models (10 free
+requests per account per UTC day, up to 5 keys per account). Velta
+charges no fee and adds no markup.
+
+- **No token.** Velta has never launched a token. Any token using the
+  Velta name is not ours.
+- **Top-up is closed.** Money balance, payments, and paid models are
+  not live yet; they open only after an external audit.
+- **On-chain seals.** Receipts are sealed hourly: a Merkle root of
+  each completed hour is written to Robinhood Chain (4663). See
+  https://www.usevelta.xyz/status and `/api/seals`.
+- **Web search** is available through Tavily for agents that need it.
+- Sub-agents with their own limits, an MCP server, and read-only
+  tools are included. BYOK is not supported; calls use your Velta key.
 
 Safety properties in code:
 
-- Google sign-in is rejected unless the verified email is invited. Existing
-  sessions and API keys are checked against the invite list on every request.
 - A small model allowlist, text-only messages, strict request fields, no
   streaming, tools, images or provider passthrough.
 - Verified non-negative catalog pricing. Sentinel, free, incomplete or
@@ -75,20 +84,18 @@ those features are intentionally hard-disabled.
    `https://YOUR-EXACT-PRODUCTION-DOMAIN/api/auth/callback`.
    Put the client ID and secret in `GOOGLE_CLIENT_ID` and
    `GOOGLE_CLIENT_SECRET`. `APP_URL` must be that same origin, with no path.
-4. **Invite list:** put your own Google email in both
-   `VELTA_PRIVATE_BETA_EMAILS` and `VELTA_OPERATOR_EMAILS`. Add only named
-   testers to the private beta list.
+4. **Operator:** put your own Google email in `VELTA_OPERATOR_EMAILS`.
+   Public sign-up is open for the free tier; no invite list is required.
 5. **OpenRouter:** create a dedicated OpenRouter API key, fund the OpenRouter
    account with a deliberately small amount, and set the lowest practical
    key credit limit offered by OpenRouter. Put it only in
    `OPENROUTER_API_KEY`. This key pays the provider; Velta test credits do not
    fund it.
 6. Deploy only after reviewing this package. Keep the kill switch on, sign in
-   as the operator, confirm an uninvited account is rejected, issue yourself
-   a small test-credit grant with a unique reference, then set
+   as the operator, create a Velta key and make a free-tier call, then set
    `VELTA_KILL_SWITCH=0` and redeploy or restart as Vercel requires.
 7. Make one tiny named-model call and verify the receipt, actual charge,
-   returned excess, rate limit and kill switch before inviting anyone else.
+   returned excess, rate limit and kill switch before opening it to anyone else.
 
 ## Local checks
 
