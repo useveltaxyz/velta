@@ -1,9 +1,9 @@
 # VeltaVault — deploy preview packet (NOT deployed, 2026-12-17)
 
-The operator's build order 2026-12-17 20:35 WIB, steps 1–7. **Nothing has been
+The operator's build order 2026-12-17 1:35 PM UTC, steps 1–7. **Nothing has been
 broadcast, signed, or deployed. Top-up is NOT open and no money is being
 accepted.** Deployment needs the operator's per-transaction preview + explicit
-"gas" for that one transaction. **Audit before public top-up** — opening
+approval for that one transaction. **Audit before public top-up** — opening
 top-up before an external audit is off the table (the operator's own order).
 
 ## Design (as built)
@@ -94,14 +94,14 @@ present belong to other projects (Granary/Quiver/Nest/Sotto/Fuelpass)
 and must not be reused for a contract that will hold user USDG.
 **A new dedicated Velta deployer/operator wallet is needed**, funded
 with a small amount of ETH on 4663 for gas, plus a named owner address
-(Safe preferred). Keys are never printed or pasted in chat.
+(Safe preferred). Keys are never printed or shared in messages.
 
 ## Decisions the operator must make before any broadcast
 
 1. Confirm chain **4663** (vs Base).
 2. Name the **owner** address (Safe?) and **operator** address, and
    create/fund the dedicated deployer wallet.
-3. Say **"gas"** for the deploy transaction after seeing its exact
+3. Approve the deploy transaction after seeing its exact
    preview (initcode hash, estimate, max ETH cost). That "gas" covers
    the deploy only — wiring env, opening top-up, and any test deposit
    are separate decisions, and public top-up waits for audit.

@@ -5,7 +5,7 @@ any shortfall, freeze immediately.
 
 ## What runs
 
-`node ~/workspace/velta-v2/scripts/vault-reserves-monitor.mjs`
+`node scripts/vault-reserves-monitor.mjs`
 (read-only, no keys, no broadcast; logic `lib/vault-monitor.js`, state
 via `lib/vault-indexer.js` eth_call reads on Robinhood Chain 4663).
 
@@ -51,9 +51,9 @@ not present in the deployed bytecode. Do not claim it exists.
 
 Create a daily cron (suggested ~09:00 Asia/Jakarta) that:
 
-1. Runs the script above from `~/workspace/velta-v2`.
+1. Runs the script above from the repository root.
 2. Exit 0: stay silent (log only), unless the operator asks for daily reports.
-3. Exit 2: message the operator immediately in main chat with the JSON line,
+3. Exit 2: alert the operator immediately with the JSON line,
    the shortfall amount, and the Safe freeze steps above.
 4. Exit 1: message the operator that reserves are unverified + the error;
    retry once after a short wait before alerting if RPC-flaky, but

@@ -4,7 +4,7 @@
 deposits stay CLOSED and no money is being accepted.** This packet is
 the pre-signing preview for ONE possible deploy transaction on
 Robinhood Chain mainnet 4663. Deployment still needs the operator's explicit
-"gas" for that one transaction, after a fresh re-estimate at signing
+approval for that one transaction, after a fresh re-estimate at signing
 time (gas price, operator nonce, and initcode hash re-checked in the
 signing preview — if any of them changed, this packet is stale).
 Deploying, if it happens, does **not** open top-up, wire billing, or
@@ -62,7 +62,7 @@ VeltaVaultV2(
   9,053 bytes (allowance + per-user cap + hold expiry/reclaim +
   revoke/cancel paths).
 
-## Gas estimate (read-only, 2026-12-17 21:19 WIB, blocks 140,370,434–140,370,575)
+## Gas estimate (read-only, 2026-12-17 2:19 PM UTC, blocks 140,370,434–140,370,575)
 
 Read from the public Robinhood Chain RPC
 (`https://rpc.mainnet.chain.robinhood.com`) with `eth_estimateGas` /
@@ -84,7 +84,7 @@ moved slightly:
   needed for this one transaction at current prices.
 - These are snapshot numbers, not a quote. The signing preview must
   re-run the estimate and name the exact gas limit, max fee per gas,
-  and max total ETH cost before operator says "gas". Actual cost =
+  and max total ETH cost before operator approval. Actual cost =
   `gasUsed` × effective gas price and will differ slightly.
 
 ## Local verification (anvil 31337, mock USDG 6 decimals)
@@ -179,10 +179,10 @@ Unchanged, deliberately or inherently:
 
 ## Decision the operator must make
 
-Say **"gas"** for this one deploy transaction (chain 4663, from the
+Approve this one deploy transaction (chain 4663, from the
 operator address, value 0, initcode sha256
 `d18ba514d1c7274864226730976b8899b4807e7d351aeb6c6b776cbc94f496cd`,
-estimated max ~0.0000479 ETH at 21:19 WIB prices, operator balance
+estimated max ~0.0000479 ETH at 2:19 PM UTC prices, operator balance
 0.000921857648738219 ETH) — after the signing preview re-checks the
 estimate, gas price, nonce, and initcode hash live. That "gas"
 covers the deploy only: any test deposit/flow, env wiring, audit

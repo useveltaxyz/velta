@@ -97,7 +97,7 @@ holder limit cannot exceed the shared free-model pool of 50 requests a day.
 
 1. **Neon:** create a new Neon project and database for this beta. Copy the
    pooled Postgres connection string into `DATABASE_URL` in Vercel. Do not
-   paste it in chat. Tables and Postgres functions are created automatically
+   share it in messages. Tables and Postgres functions are created automatically
    on the first database request.
 2. **Session secret:** generate a random secret of at least 32 bytes and put
    it directly in `SESSION_SECRET`. Do not reuse another project secret.

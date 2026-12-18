@@ -1,6 +1,6 @@
 # VeltaVault — deployed (2026-12-17)
 
-Deployed on the operator's explicit "Gas deploy vault" (2026-12-17 20:46 WIB)
+Deployed on the operator's explicit approval (2026-12-17 1:46 PM UTC)
 after the exact preview. **Top-up / public deposits are NOT open.**
 Operator test flow proven on-chain 2026-12-17 (deposit → preCharge →
 settle → record → withdraw) with the operator's own funds; see test-flow
@@ -55,7 +55,7 @@ each with its own preview + "gas".
 
 ## VeltaVaultV2 — deployed (2026-12-17)
 
-Deployed on the operator's explicit "Gas deploy vault v2" (2026-12-17 21:49 WIB)
+Deployed on the operator's explicit approval (2026-12-17 2:49 PM UTC)
 after the preview in `VAULT_V2_DEPLOY_PREVIEW.md`. **Top-up / public
 deposits are NOT open; external audit of v2 is the gate.**
 

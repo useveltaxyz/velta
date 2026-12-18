@@ -2,10 +2,10 @@
 
 Nothing in this packet has been broadcast. Vault / vCREDIT / on-chain are
 **not live**. Every transaction below needs the operator's own wallet, a fresh
-simulated preview at signing time, and his separate explicit "gas"
-**per transaction** — a "gas" for one row never covers the next, and any
+simulated preview at signing time, and his separate explicit approval
+**per transaction** — approval for one row never covers the next, and any
 changed chain/recipient/amount/argument means re-preview. No key is ever
-pasted in chat; the operator signs personally.
+shared in messages; the operator signs personally.
 
 **NO FEE, FOREVER.** `VCredit.redeemFeeBps` is a compile-time constant
 `0` in the bytecode. There is no fee constructor argument, no fee
@@ -98,7 +98,7 @@ for that one transaction only:
       ETH cost (`gas × gas price`) plus expected balance after
 - [ ] What is irreversible about this row (immutable args, no pause, no
       admin rescue) in one line
-- [ ] the operator's explicit "gas" for **this** row; any change to chain, from,
+- [ ] the operator's explicit approval for **this** row; any change to chain, from,
       arguments or amount voids it and needs a new preview
 
 After broadcast: report tx hash, gas used, remaining balance, and the
@@ -162,7 +162,7 @@ because a stored gas price would be stale by signing time.
 1. `<OPERATOR_DEPLOYER_ADDRESS>` and, for ReceiptAnchor,
    `<OPERATOR_ADDRESS>` — not supplied; no wallet/key is held here.
 2. Gas funding in that deployer wallet (amount set by the live preview).
-3. the operator's separate explicit "gas" per transaction, after each preview.
+3. the operator's separate explicit approval per transaction, after each preview.
 4. Legal/operator review + spend-flow decision before any VCredit deploy
    that would hold other people's USDG; receipts server before
    ReceiptAnchor is useful.

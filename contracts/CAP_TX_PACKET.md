@@ -1,7 +1,7 @@
 # VeltaVault cap reduction — Safe transaction packet (NOT broadcast)
 
 Prepared 2026-12-17 on the operator's order: early-phase cap 1–2 USDG/day per
-key. Chosen: **2 USDG/day**. Cil does not sign or broadcast this; the operator
+key. Chosen: **2 USDG/day**. Automation does not sign or broadcast this; the operator
 executes it via the Velta Safe. Server-side cap already defaults/clamps
 to 2 USDG (`lib/vault-ledger.js`), so server and chain agree once this
 lands; until then the on-chain cap is still 10 USDG and top-up stays
@@ -27,7 +27,7 @@ changes: balances, held, operatorBalance, kill switch, owner, operator
 all untouched. Reversible by the same owner call with a new value
 (hard max 1,000 USDG in contract).
 
-## Simulation (read-only, 2026-12-17 ~21:10 WIB)
+## Simulation (read-only, 2026-12-17 ~2:10 PM UTC)
 
 - Live state before: `dailyCapPerKey = 10000000`, `killSwitch = false`,
   reserves 4000 = operatorBalance 4000, totalBalances/totalHeld 0.
@@ -50,7 +50,7 @@ all untouched. Reversible by the same owner call with a new value
    Any other function/argument: stop, do not sign.
 4. Simulate in Safe if offered, then sign/execute.
 5. After execution, read back `dailyCapPerKey()` — must be `2000000`
-   (dashboard /api/vault state shows it). Report tx hash to cil.
+   (dashboard /api/vault state shows it). Record the transaction hash.
 
 ## Notes
 

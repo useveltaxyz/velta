@@ -53,7 +53,7 @@ still a draft) — until then it stays a direct tarball + `claude mcp add`.
 ## GitHub-ready steps (operator creates the account/repo; nobody else)
 
 - [ ] Create/choose the GitHub account or org, enable 2FA. Credentials never
-      go in chat.
+      be shared in messages.
 - [ ] Create the public repo; decide scope first (packages only, or the
       whole site). If the whole site: audit history and tree for secrets
       before the first push — `.env*` is gitignored at the root, but verify,

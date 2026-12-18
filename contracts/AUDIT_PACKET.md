@@ -1,7 +1,7 @@
 # VeltaVaultV2 — external audit packet (updated 2026-12-17, v2 deployed)
 
 **Audit target is now VeltaVaultV2.** Deployed 2026-12-17 on the operator's
-"Gas deploy vault v2" after the preview in `VAULT_V2_DEPLOY_PREVIEW.md`.
+explicit approval after the preview in `VAULT_V2_DEPLOY_PREVIEW.md`.
 **Public top-up remains closed pending this external audit; no money is
 being accepted and Velta takes no fee.**
 
