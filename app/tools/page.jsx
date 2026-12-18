@@ -40,6 +40,7 @@ const EXAMPLES = {
   velta_unit_convert: { amount: '1.5', from: 'ether', to: 'wei' },
   velta_time: { timezone: 'Asia/Jakarta' },
   velta_fx_convert: { amount: 100, from: 'USD', to: 'IDR' },
+  velta_hey_builder: { address: '0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504' },
 };
 
 const Logo = () => (<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="32" y2="32"><stop offset="0" stopColor="#ecd3a8" /><stop offset=".55" stopColor="#d4af7a" /><stop offset="1" stopColor="#a78bfa" /></linearGradient></defs><path d="M6 27V15.5C6 9.6 10.5 5 16 5s10 4.6 10 10.5V27" fill="none" stroke="url(#vg)" strokeWidth="2.4" strokeLinecap="round" /><path d="M11 12.5 16 22l5-9.5" fill="none" stroke="url(#vg)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="16" cy="26.5" r="1.6" fill="#d4af7a" /></svg>);

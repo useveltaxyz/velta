@@ -274,9 +274,9 @@ test('ENS forward, verified reverse, Unicode refused', async () => {
   await assert.rejects(ensResolve({}), /exactly one/);
 });
 
-test('registry: 22 read-only tools, closed schemas, no search or model call, docs in sync', () => {
-  assert.equal(TOOLS.length, 22);
-  assert.equal(new Set(TOOLS.map((t) => t.name)).size, 22);
+test('registry: 23 read-only tools, closed schemas, no search or model call, docs in sync', () => {
+  assert.equal(TOOLS.length, 23);
+  assert.equal(new Set(TOOLS.map((t) => t.name)).size, 23);
   assert.ok(TOOLS.every((t) => t.inputSchema.additionalProperties === false && t.ratePerMinute > 0));
   assert.ok(!TOOLS.some((t) => /search|ask_model|completion|send|sign|pay|job/i.test(t.name)));
   const d = apiDocs();

@@ -20,7 +20,7 @@ import { VeltaClient } from 'velta-sdk';
 
 const velta = new VeltaClient({ apiKey: process.env.VELTA_API_KEY }); // vk_live_ key
 await velta.status();                       // GET /api/status (public)
-await velta.tools.list();                   // MCP tools/list, 22 read-only tools
+await velta.tools.list();                   // MCP tools/list, 23 read-only tools
 await velta.tools.call('velta_route_preview', { prompt: 'Hello', mode: 'cheap' });
 await velta.catalog({ sort: 'prompt_price', limit: 5 });
 await velta.chatText('Hello');              // Velta key, free models, $0

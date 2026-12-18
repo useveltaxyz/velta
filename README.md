@@ -78,6 +78,14 @@ If `VELTA_ALLOWED_MODELS` is set, every tier model you want usable must also
 be in that allowlist. Do not add Stripe, treasury, wallet or USDC variables;
 those features are intentionally hard-disabled.
 
+HEY Research Lab builder facts (tool `velta_hey_builder`). Works without a
+key; a free key from heyresearch.xyz makes Velta a counted HEY partner.
+Calls send `x-hey-integration: velta`. Server-side only, never shown:
+
+```text
+HEY_API_KEY=hey_...
+```
+
 $VELTA holder tier (off unless both of the first two are set):
 
 ```text
