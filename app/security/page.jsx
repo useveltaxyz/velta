@@ -28,7 +28,7 @@ export default function Security() {
         <li><b>Velta keys:</b> sign in with Google, create a Velta key in the console, and call free models with it. There is no bring-your-own-key path: Velta never asks for your OpenRouter key, seed phrase or private key.</li>
         <li><b>API:</b> your Velta key is read from the Authorization header and checked against your account, agents and limits before a call is made. Callers cannot choose an upstream address.</li>
         <li><b>Receipts and seals:</b> every call writes a receipt. Receipts are sealed hourly: a Merkle root of each completed hour is anchored on Robinhood Chain (4663), listed on the <a href="/status">status page</a> with its transaction hash.</li>
-        <li><b>Strict requests:</b> known fields only, text messages only, bounded message count and length, bounded output tokens, a 64 KiB body, a capped upstream response, and a timeout. Streaming is refused.</li>
+        <li><b>Strict requests:</b> known fields only, text messages only, bounded message count and length, bounded output tokens, a 64 KiB body, a capped upstream response, and a timeout. Streaming is supported and settles the exact cost when the stream ends.</li>
       </ul>
 
       <h2>The read-only surface</h2>
@@ -36,7 +36,7 @@ export default function Security() {
         <li><b>Chain tools</b> talk to fixed public RPCs, and any other fixed public data service named in the <a href="/docs">docs</a>, through read methods written into the code — balances, blocks, fees, transactions and <code>eth_call</code> among them. You cannot supply an RPC address or a method name, and there is no signing, broadcast, debug or trace method to reach. Velta never asks for a seed phrase or private key.</li>
         <li><b>Web fetch</b> is the classic server-side request forgery risk, so it is guarded: public http(s) only, default ports, DNS pinned to the address that was checked, redirects revalidated and capped, size and time limits, text-like content, no cookies or credentials. Robots and sitemap discovery goes through the same guard, and DNS lookups go to one fixed Cloudflare endpoint rather than the server’s own resolver, so internal names are not answerable there. Guarded is not the same as proven.</li>
         <li><b>Rate limits</b> are per IP, in memory, per server instance. That is a floor against one client hammering an instance, not a distributed quota, and a determined abuser with many addresses gets more than the number in the docs.</li>
-        <li><b>Catalog and prices</b> exclude missing, negative and sentinel pricing, and the API proxy fails closed on a stale catalog rather than resolve a model against old data. Browsing may still be served a stale copy: the catalog endpoint flags it and the status page shows it as degraded, though the chat page does not surface that flag today.</li>
+        <li><b>Catalog and prices</b> exclude missing, negative and sentinel pricing, and the API proxy fails closed on a stale catalog rather than resolve a model against old data. Browsing may still be served a stale copy: the catalog endpoint flags it and the status page shows it as degraded.</li>
         <li><b>MCP</b> without a key exposes read-only tools only. With a Velta key it also exposes account tools for that key and its direct sub-agents, under the same limits. Tool output, especially a fetched page, is untrusted data — an agent that treats it as instructions is the agent’s problem to solve, and a real one.</li>
       </ul>
 
@@ -55,7 +55,7 @@ export default function Security() {
         <li><b>A compromised or malicious server.</b> Velta servers see your prompts and key on each call. There is no enclave, attestation or end-to-end encryption here.</li>
         <li><b>The upstream.</b> OpenRouter and the model provider see your prompts. Their security and retention are theirs.</li>
         <li><b>Your own spending.</b> Anyone holding your Velta key can spend within its limits until you revoke it in the console.</li>
-        <li><b>Impostors.</b> There is no Velta token and no deposit address: the Velta vault contract address published on the vault and terms pages is for verification only while public top-up is closed, and no support inbox or social account has been published here. Anything asking you to deposit, connect a wallet, or hand over a key or seed phrase in Velta’s name is not Velta.</li>
+        <li><b>Impostors.</b> There is no Velta token and no deposit address: the Velta vault contract address published on the security, vault and terms pages is for verification only while public top-up is closed, and there is no support inbox; the only official social account is @usevelta, linked in the footer. Anything asking you to deposit, connect a wallet, or hand over a key or seed phrase in Velta’s name is not Velta.</li>
         <li><b>Wrong data.</b> Public RPCs, DexScreener, Routescan, a DNS resolver’s cached view, a daily fiat reference rate and model answers can be stale or wrong, and a token name is only its issuer’s claim. Receipt seals anchor hourly Merkle roots on-chain; that proves a receipt existed in that hour, not that model output was correct.</li>
       </ul>
 

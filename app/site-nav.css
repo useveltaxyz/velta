@@ -1,6 +1,21 @@
 /* Shared site header (app/site-nav.jsx). Builds on nav.top, .logo and .nl in globals.css. */
-.nl a[aria-current="page"]{color:var(--ink);background:rgba(212,175,122,.10);border-radius:999px}
-.nl .btn{min-height:38px;padding:0 18px;margin-left:6px;color:var(--bg)}
+.nl{margin-left:auto}
+.nl a[aria-current="page"]{color:var(--ink);background:rgba(212,175,122,.12);border-radius:999px;box-shadow:inset 0 0 0 1px rgba(212,175,122,.22)}
+.nav-act{display:flex;align-items:center;flex:none}
+.nav-act .btn{min-height:38px;padding:0 18px;margin-left:6px}
+.nav-act .btn.p{color:#171207}
+/* Phones: logo and the action button share the first row, the links scroll
+   on their own row with a fade so it is clear there is more. */
+@media(max-width:760px){
+  nav.top .in{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding-block:10px 4px;height:auto}
+  nav.top .logo{font-size:24px}
+  nav.top .logo svg{width:28px;height:28px}
+  .nav-act{grid-column:2;grid-row:1}
+  .nav-act .btn{min-height:40px;padding:0 16px;margin-left:0;font-size:14px}
+  .nl{grid-column:1/-1;grid-row:2;margin:0 calc(-1 * clamp(16px,3vw,32px));padding:2px clamp(16px,3vw,32px) 8px;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent)}
+  .nl a{padding:7px 12px;font-size:14.5px}
+}
 /* /tools renders its own older header inside the page; the layout's shared one replaces it. */
 .tools-wrap>nav.top{display:none}
 /* Footer disclaimer line (app/layout.jsx). */

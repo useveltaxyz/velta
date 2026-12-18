@@ -32,8 +32,7 @@ export default function Status() {
       <p className="mute">
         Try once more after a minute; rate limits and a cold server instance explain most single
         failures. If it stays red, the <a href="/support">support page</a> lists what each error
-        usually means and what still works without Velta — your OpenRouter key is yours, so calling
-        OpenRouter directly is always an option. There is no support inbox to report an outage to yet.
+        usually means. There is no support inbox yet; report an outage on GitHub or to @usevelta on X.
       </p>
     </Shell>
   );

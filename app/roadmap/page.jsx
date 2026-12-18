@@ -9,12 +9,12 @@ export const metadata = {
 const LIVE = [
   ['Velta keys and velta/auto', 'One OpenAI-compatible key, free models today, routing per request.'],
   ['Agents and sub-agents', 'Budgets, daily caps, per-call limits, model allowlists, pause and a loop breaker, enforced in the database on every call.'],
-  ['Account tools over MCP', 'With a Velta key, agents call models and create, fund and pause their own sub-agents.'],
-  ['Receipts', 'Every call writes a receipt with model, tokens and cost. Hourly on-chain seals switch on with the operator seal wallet.'],
+  ['Account tools over MCP', 'With a Velta key, agents call models and create, set limits for and pause their own sub-agents.'],
+  ['Receipts', "Every call writes a receipt with model, tokens and cost. Receipts are sealed hourly, with each completed hour's Merkle root anchored on Robinhood Chain (4663) and listed on the status page."],
 ];
 const NEXT = [
   ['Paid models (400+)', 'Built and switched off. Opens when the upstream model account is funded.'],
-  ['One balance', 'Top-ups into the audited USDG vault on Robinhood Chain. Opens only after the external audit.'],
+  ['One balance', 'Top-ups into the USDG vault on Robinhood Chain. The vault is deployed and source-verified but not yet externally audited; top-ups open only after that audit.'],
 ];
 const DESIGN = [
   ['Credit token', 'A credit that would be minted only 1:1 against USDG locked in the vault and burned when spent. Design only: it does not exist, has no address and cannot be bought.'],

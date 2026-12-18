@@ -25,8 +25,8 @@ export function SiteNav({ current, action }) {
           {NAV_LINKS.map(([href, label]) => (
             <a key={href} href={href} aria-current={href === current ? 'page' : undefined}>{label}</a>
           ))}
-          {action ?? <a className="btn p" href="/app">Sign in free</a>}
         </div>
+        <div className="nav-act">{action ?? <a className="btn p" href="/app">Sign in free</a>}</div>
       </div>
     </nav>
   );
