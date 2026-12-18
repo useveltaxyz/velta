@@ -1,0 +1,82 @@
+import { Shell } from '../status/shell.jsx';
+import '../status/shell.css';
+
+export const metadata = {
+  title: 'Velta changelog — The money layer for AI agents.',
+  description: 'What shipped in Velta, newest first, with links to the GitHub release and commits.',
+};
+
+const REPO = 'https://github.com/useveltaxyz/velta';
+
+// Newest first. Each entry is something a visitor can check: a page, an
+// endpoint, a commit or a release. Nothing here promises a future feature.
+const ENTRIES = [
+  {
+    version: 'v0.3.0',
+    date: '2026-12-18',
+    release: `${REPO}/releases/tag/v0.3.0`,
+    items: [
+      ['OpenAPI 3.1', <>The public API is described at <a href="/openapi.json"><code>/openapi.json</code></a>, generated from the same source as <a href="/docs">/docs</a>, with every tool input schema.</>],
+      ['Official token', <>The official <b>$VELTA</b> contract is published on the home page and <a href="/security">/security</a>. It is separate from the product: not a balance, not a credit and not a way to pay for calls.</>],
+      ['HEY Research badge', <>Velta is a Verified Builder on <a href="https://heyresearch.xyz/project/velta" target="_blank" rel="noopener noreferrer">HEY Research Lab</a>. The badge is in the site footer and the README.</>],
+      ['Roadmap and security', <>/roadmap, /security, /support and /status now describe the token the same way, and the roadmap keeps the credit-token design apart from $VELTA.</>],
+      ['Console', 'The account console got a cleaner mobile header and layout.'],
+    ],
+  },
+  {
+    version: 'v0.2',
+    date: '2026-12-18',
+    items: [
+      ['Receipt seals', <>Each completed hour of receipts is sealed as a Merkle root on Robinhood Chain (4663). Seals are listed on <a href="/status">/status</a> and at <a href="/api/seals"><code>/api/seals</code></a>.</>],
+      ['Sub-agents and MCP account tools', 'With a Velta key, agents call models over MCP and create, fund, limit and pause their own sub-agents, never above their own limits.'],
+      ['Paid models, built and off', 'The 400+ paid-model path is built and switched off until the upstream model account is funded.'],
+      ['Audit pass', 'Removed the old bring-your-own-key packages, internal references and stale claims across the site.'],
+    ],
+  },
+  {
+    version: 'v0.1',
+    date: 'launch',
+    items: [
+      ['Public free tier', 'Google sign-in, Velta keys and verified $0 free models, 10 requests per account per UTC day. Velta takes no fee and adds no markup.'],
+      ['Vault deployed', <>The Velta vault is deployed on Robinhood Chain and source-verified. Public top-up stays closed until an external audit; see <a href="/vault">/vault</a>.</>],
+      ['Tools and MCP', 'Read-only tools over REST and MCP: model catalog, route preview, web fetch and chain reads. No key needed.'],
+    ],
+  },
+];
+
+export default function Changelog() {
+  return (
+    <Shell current="/changelog">
+      <p className="eb">Velta changelog</p>
+      <h1>What shipped, <i>newest first.</i></h1>
+      <p className="lede">
+        Every entry points to something you can check: a page, an endpoint or the code on{' '}
+        <a href={REPO} target="_blank" rel="noopener noreferrer">GitHub</a>. What is switched on right
+        now is on the <a href="/status">status page</a>; what is planned is on the <a href="/roadmap">roadmap</a>.
+      </p>
+      {ENTRIES.map((e) => (
+        <section key={e.version}>
+          <h2>
+            {e.version} <span className="mute">· {e.date}</span>
+          </h2>
+          <div className="rows">
+            {e.items.map(([t, d]) => (
+              <section className="card row" key={t}>
+                <p className="sig"><b>{t}</b></p>
+                <p className="mute">{d}</p>
+              </section>
+            ))}
+          </div>
+          {e.release ? (
+            <p className="mute">
+              <a href={e.release} target="_blank" rel="noopener noreferrer">Release notes on GitHub ↗</a>
+            </p>
+          ) : null}
+        </section>
+      ))}
+      <p className="mute">
+        Full history: <a href={`${REPO}/commits/main`} target="_blank" rel="noopener noreferrer">commits on GitHub ↗</a>
+      </p>
+    </Shell>
+  );
+}
