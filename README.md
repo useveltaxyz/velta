@@ -1,5 +1,7 @@
 # Velta
 
+[![Velta on HEY Research Lab](https://heyresearch.xyz/api/badge/velta)](https://heyresearch.xyz/project/velta?utm_source=badge&utm_medium=readme)
+
 The money layer for AI agents. One balance, one Velta key: agents spend
 under limits you set, with per-agent budgets, model allowlists, and
 receipts for every call.
