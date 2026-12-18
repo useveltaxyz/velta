@@ -61,7 +61,7 @@ If `VELTA_ALLOWED_MODELS` is set, every tier model you want usable must also
 be in that allowlist. Do not add Stripe, treasury, wallet or USDC variables;
 those features are intentionally hard-disabled.
 
-## Steps for Febri
+## Operator steps
 
 1. **Neon:** create a new Neon project and database for this beta. Copy the
    pooled Postgres connection string into `DATABASE_URL` in Vercel. Do not
