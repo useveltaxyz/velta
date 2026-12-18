@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState, useCallback } from 'react';
+import { SiteNav } from '../site-nav.jsx';
 
 const usd = (n) => { n = +n || 0; const a = Math.abs(n); return (n < 0 ? '-$' : '$') + (a === 0 ? '0.00' : a < 0.01 ? a.toFixed(5) : a < 0.1 ? a.toFixed(4) : a.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); };
 const when = (t) => { const s = (Date.now() - new Date(t)) / 1000; return s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' h ago' : new Date(t).toLocaleDateString(); };
@@ -15,7 +16,6 @@ async function api(path, method = 'GET', body) {
   return j;
 }
 
-const Logo = () => (<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="32" y2="32"><stop offset="0" stopColor="#ecd3a8" /><stop offset=".55" stopColor="#d4af7a" /><stop offset="1" stopColor="#a78bfa" /></linearGradient></defs><path d="M6 27V15.5C6 9.6 10.5 5 16 5s10 4.6 10 10.5V27" fill="none" stroke="url(#vg)" strokeWidth="2.4" strokeLinecap="round" /><path d="M11 12.5 16 22l5-9.5" fill="none" stroke="url(#vg)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="16" cy="26.5" r="1.6" fill="#d4af7a" /></svg>);
 const Tile = ({ l, v, e, a }) => (<div className="card tile"><small>{l}</small><b className={a ? 'a' : ''}>{v}</b><em>{e}</em></div>);
 
 export default function Console() {
@@ -39,15 +39,11 @@ export default function Console() {
   const act = async (fn, ok) => { setErr(''); try { const r = await fn(); if (ok) say(typeof ok === 'function' ? ok(r) : ok); await load(); return r; } catch (e) { setErr(e.message); } };
 
   return (<>
-    <nav className="top"><div className="wrap in">
-      <a className="logo" href="/"><Logo />Velta</a>
-      <div className="nl"><a className="h" href="/#docs">Docs</a><a className="h" href="/#home-models">Models</a>
-        {d?.user
-          ? <button className="btn" style={{ minHeight: 38, padding: '0 16px' }} onClick={async () => { await fetch('/api/auth/logout', { method: 'POST' }); location.href = '/'; }}>Sign out</button>
-          : d?.config?.signInReady
-            ? <a href="/api/auth/google" className="btn p" style={{ minHeight: 38, padding: '0 16px' }}>Sign in</a>
-            : <a href="/status" className="btn p" style={{ minHeight: 38, padding: '0 16px' }}>Live status</a>}</div>
-    </div></nav>
+    <SiteNav current="/app" action={d?.user
+      ? <button className="btn" style={{ minHeight: 38, padding: '0 16px', marginLeft: 6 }} onClick={async () => { await fetch('/api/auth/logout', { method: 'POST' }); location.href = '/'; }}>Sign out</button>
+      : d?.config?.signInReady
+        ? <a href="/api/auth/google" className="btn p">Sign in</a>
+        : <a href="/status" className="btn p">Live status</a>} />
     <main className="wrap cs">
       <div className="eb">Console</div><h1>Velta <i>console.</i></h1><p style={{ color: 'var(--mute)' }}>Live public free tier. Sign in with Google, create a Velta key, and call free models: 10 free requests per account per UTC day. Top-ups and money balances are not live yet.</p>
       {err && <div className="err" role="alert" style={{ marginTop: 14 }}>{err}</div>}

@@ -20,3 +20,4 @@
 .vault .vault-lookup button{background:linear-gradient(135deg,#ecd3a8,#d4af7a 55%,#b98d52);color:#171207;border-color:transparent;font-weight:700;box-shadow:0 12px 32px rgba(212,175,122,.25);transition:transform .25s}
 .vault .vault-lookup button:hover:not(:disabled){transform:translateY(-2px)}
 .vault .vault-lookup input{border-radius:999px;padding:14px 18px}
+.vault .vault-cards .card b.vault-wait{font:500 16px var(--sans);background:none;color:var(--mute)}

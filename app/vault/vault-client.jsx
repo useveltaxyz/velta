@@ -37,9 +37,11 @@ function eventAmount(e) {
 export default function VaultClient() {
   const [input, setInput] = useState('');
   const [state, setState] = useState({ phase: 'idle', data: null, error: null });
+  const [addr, setAddr] = useState('');
 
   async function load(address) {
     setState({ phase: 'loading', data: null, error: null });
+    setAddr(address);
     try {
       const res = await fetch(`/api/vault?address=${encodeURIComponent(address)}`);
       const data = await res.json().catch(() => null);
@@ -66,6 +68,14 @@ export default function VaultClient() {
 
   const { phase, data, error } = state;
   const valid = ADDRESS_RE.test(input.trim());
+  // A figure only means something for a looked-up address. Before that, or
+  // while reading, say so in words instead of a bare dash or a zero.
+  const figure = (v) => {
+    if (phase === 'loading' || (phase === 'idle' && !data)) return <b className="vault-wait">Reading…</b>;
+    if (!data) return <b className="vault-wait">Unavailable</b>;
+    if (!addr) return <b className="vault-wait">Enter an address</b>;
+    return <b>{`${fmtUsdg(v)} USDG`}</b>;
+  };
 
   return (
     <section className="vault" aria-label="Vault balance, spend and history">
@@ -105,17 +115,17 @@ export default function VaultClient() {
       <div className="vault-cards">
         <div className="row card">
           <span className="meta">Balance</span>
-          <b>{data ? `${fmtUsdg(data.balance)} USDG` : '—'}</b>
+          {figure(data?.balance)}
           <span className="meta">Deposited minus withdrawn, pre-charged and settled</span>
         </div>
         <div className="row card">
           <span className="meta">Spent</span>
-          <b>{data ? `${fmtUsdg(data.spent)} USDG` : '—'}</b>
+          {figure(data?.spent)}
           <span className="meta">Sum of settled call costs, no Velta fee added</span>
         </div>
         <div className="row card">
           <span className="meta">Reserved</span>
-          <b>{data ? `${fmtUsdg(data.reserved)} USDG` : '—'}</b>
+          {figure(data?.reserved)}
           <span className="meta">Pre-charged for calls not yet settled or refunded</span>
         </div>
       </div>
@@ -129,7 +139,7 @@ export default function VaultClient() {
           owner {short(data.state.owner)} · operator {short(data.state.operator)}
         </p>
       )}
-      {data?.deployed && data.history.length === 0 && (
+      {addr && data?.deployed && data.history.length === 0 && (
         <p className="mute">No vault events for this address yet.</p>
       )}
       {data?.history?.length > 0 && (
