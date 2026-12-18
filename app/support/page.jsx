@@ -78,7 +78,7 @@ export default function Support() {
         hold a money balance, take a payment, move funds, or prove a
         call on-chain. Public sign-up, Velta keys and free models are live. A Velta vault contract is
         deployed, but public top-up is closed pending external audit: there is no deposit to make,
-        no money balance or payment path open, and no vCREDIT or other token — the{' '}
+        no money balance or payment path open, and no vCREDIT. The only official token is $VELTA (0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504); it is not a way to pay for Velta. The{' '}
         <a href="/status">status page</a> says so from the server’s own answer, and if that ever
         changes it will change there first. Velta charges no fee and adds no markup, ever.
       </p>

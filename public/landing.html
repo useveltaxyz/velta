@@ -103,7 +103,18 @@ h1,h2{letter-spacing:-.035em;text-wrap:balance}
 header{box-shadow:0 18px 50px rgba(0,0,0,.35)}
 @media(prefers-reduced-motion:reduce){.card:hover{transform:none}.btn::after{display:none}}
 </style>
-</head>
+<style>
+.btn.buy{border-color:rgba(167,139,250,.55);background:linear-gradient(135deg,rgba(167,139,250,.18),rgba(212,175,122,.10));color:var(--ink)}
+.btn.buy:hover{border-color:#a78bfa;background:linear-gradient(135deg,rgba(167,139,250,.30),rgba(212,175,122,.16))}
+.tok{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:26px auto 0;width:100%;max-width:760px;min-width:0;box-sizing:border-box}
+.tok .btn.buy{min-height:46px}
+.ca{display:flex;align-items:center;gap:10px;flex:1 1 420px;min-width:0;max-width:520px;margin:0;box-sizing:border-box;padding:6px 6px 6px 14px;border-radius:999px;border:1px solid rgba(212,175,122,.28);background:rgba(12,10,18,.55);backdrop-filter:blur(8px)}
+.ca-l{font:600 11px var(--mono);letter-spacing:.14em;color:#d4af7a;padding:3px 8px;border-radius:999px;background:rgba(212,175,122,.12);flex:none}
+.ca-v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px var(--mono);color:var(--ink);background:none;border:0;padding:0;text-align:left}
+.ca-c{flex:none;min-height:34px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:600 13px var(--sans);cursor:pointer}
+.ca-c:hover{border-color:#d4af7a;color:#ecd3a8}
+@media(max-width:600px){.tok{display:grid;grid-template-columns:minmax(0,1fr);max-width:calc(100vw - 32px)}.ca{flex:none;max-width:none;width:100%;overflow:hidden}.ca-v{width:0}.tok .btn.buy{justify-content:center}.ca-v{font-size:12px}}
+</style></head>
 <body>
 <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="prog" id="prog"></div>
 <style>
@@ -168,6 +179,7 @@ nav .in{display:flex;align-items:center;justify-content:space-between;height:66p
 <header class="hero wrap" id="home">
 <h1 class="rv">The agent economy, <i class="shine">kept on file.</i></h1>
 <p class="sub rv">Velta is the money layer for AI agents: one balance they spend from, with a budget and a receipt for every call. The free tier is live today; the balance opens after an external audit.</p>
+<div class="tok rv"><div class="ca"><span class="ca-l">CA</span><code class="ca-v" title="0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504">0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504</code><button type="button" class="ca-c" onclick="navigator.clipboard&&navigator.clipboard.writeText('0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504');this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1400)">Copy</button></div><a class="btn buy" href="https://ponsfamily.com/launchpad/0xb37c1b649cc8898bcef2dfc5172f7b36fa1d6504" target="_blank" rel="noopener noreferrer">Buy $VELTA <span class="ar">↗</span></a></div>
 <div class="stage rv">
 <canvas id="rings" aria-label="Agents arranged in rings glow as their receipts arrive."></canvas>
 <a class="seal" href="#home-records"><div class="r1"><b>Receipts flowing</b></div><div class="n"><span id="rc">0</span><small>receipts</small></div></a>

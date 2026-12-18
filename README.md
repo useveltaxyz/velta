@@ -9,8 +9,10 @@ Google, create a Velta key, and call free models (10 free
 requests per account per UTC day, up to 5 keys per account). Velta
 charges no fee and adds no markup.
 
-- **No token.** Velta has never launched a token. Any token using the
-  Velta name is not ours.
+- **Official token.** $VELTA is the only Velta token, contract
+  `0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504` on Robinhood Chain (4663). Any other token using the Velta
+  name is not ours. The token is separate from the product: it is not
+  a payment method, credit or balance inside Velta.
 - **Top-up is closed.** Money balance, payments, and paid models are
   not live yet; they open only after an external audit.
 - **On-chain seals.** Receipts are sealed hourly: a Merkle root of
