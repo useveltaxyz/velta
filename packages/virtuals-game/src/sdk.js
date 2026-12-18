@@ -1,8 +1,7 @@
 // Velta SDK — dependency-free, distributed as a tarball from Velta's own
 // site (not on npm yet). Read-only tools/MCP/catalog need no account.
 // chat() uses a Velta key (vk_live_) on the public free tier: free models
-// only, no fee and no markup, ever. byokChat() uses your own OpenRouter
-// key instead: you pay OpenRouter directly and Velta stores nothing.
+// only, no fee and no markup, ever.
 // Top-ups, money balance and payments are not live; no money is accepted.
 
 export const DEFAULT_BASE_URL = 'https://www.usevelta.xyz';
@@ -18,8 +17,6 @@ export const DEFAULT_ENDPOINTS = Object.freeze({
   routePreview: '/api/route/preview',
   mcp: '/api/mcp', // JSON-RPC 2.0 POST, stateless, no SSE
   tools: '/api/tools', // GET list, POST /api/tools/<name>
-  byokModels: '/api/byok/v1/models',
-  byokChat: '/api/byok/v1/chat/completions',
 });
 
 export class VeltaError extends Error {
@@ -48,7 +45,6 @@ export class VeltaClient {
    * @param {object} [opts]
    * @param {string} [opts.baseUrl]
    * @param {string} [opts.apiKey] Velta key (vk_live_) for the free tier
-   * @param {string} [opts.openRouterKey] YOUR OpenRouter key; sent only to the BYOK chat endpoint, never to read-only calls
    * @param {typeof fetch} [opts.fetch] injectable for tests
    * @param {object} [opts.endpoints] partial overrides of DEFAULT_ENDPOINTS
    * @param {object} [opts.headers] extra headers on every request
@@ -57,7 +53,6 @@ export class VeltaClient {
   constructor(opts = {}) {
     this.baseUrl = String(opts.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
     this.apiKey = opts.apiKey || null;
-    this.openRouterKey = opts.openRouterKey || null;
     this.fetch = opts.fetch || globalThis.fetch;
     if (typeof this.fetch !== 'function') throw new VeltaError('No fetch available; pass opts.fetch');
     this.endpoints = { ...DEFAULT_ENDPOINTS, ...(opts.endpoints || {}) };
@@ -117,7 +112,7 @@ export class VeltaClient {
   }
 
   /**
-   * POST /api/v1/chat/completions — Velta-key free tier (free models, no fee). Needs a Velta apiKey; use byokChat() for your own OpenRouter key.
+   * POST /api/v1/chat/completions — Velta-key free tier (free models, no fee). Needs a Velta apiKey (vk_live_). The key is sent only to this endpoint, never to read-only calls.
    * OpenAI-shaped body: { model, messages, ... }. Extra fields pass through
    * untouched; the server decides what it accepts. May throw VeltaError
    * 503 completions_disabled while the kill switch is on.
@@ -175,7 +170,7 @@ export class VeltaClient {
   }
 
   /** MCP initialize handshake (protocolVersion, capabilities, serverInfo). */
-  mcpInitialize(clientInfo = { name: 'velta-sdk', version: '0.2.0' }, opts) {
+  mcpInitialize(clientInfo = { name: 'velta-sdk', version: '0.2.2' }, opts) {
     return this.mcpRequest('initialize',
       { protocolVersion: '2025-03-26', capabilities: {}, clientInfo }, opts);
   }
@@ -188,34 +183,6 @@ export class VeltaClient {
     if (!name) throw new VeltaError('restToolCall() needs a tool name', { code: 'invalid_input' });
     return this.request(`${this.endpoints.tools}/${encodeURIComponent(name)}`,
       { ...opts, method: 'POST', body: args, auth: false });
-  }
-
-  /** GET /api/byok/v1/models — velta/auto aliases + broad catalog, keyless. */
-  byokModels(opts) { return this.request(this.endpoints.byokModels, { ...opts, auth: false }); }
-
-  /**
-   * POST /api/byok/v1/chat/completions — BYOK, the live chat path.
-   * Your own OpenRouter key (opts.openRouterKey or the constructor's) is
-   * sent as the Bearer token to this endpoint only. You pay OpenRouter
-   * directly; Velta adds no fee and stores nothing. Body:
-   * { model? ('velta/auto' default), messages, temperature?, top_p?,
-   *   max_tokens?, stop? }. No streaming.
-   */
-  byokChat(body, { openRouterKey, ...opts } = {}) {
-    if (!body || !Array.isArray(body.messages) || !body.messages.length)
-      throw new VeltaError('byokChat() needs { messages: [...] }', { code: 'invalid_input' });
-    const key = openRouterKey || this.openRouterKey;
-    if (!key) throw new VeltaError('byokChat() needs your own OpenRouter key (openRouterKey)', { code: 'missing_openrouter_key' });
-    return this.request(this.endpoints.byokChat, { ...opts, method: 'POST', body, auth: false,
-      headers: { ...(opts.headers || {}), Authorization: `Bearer ${key}` } });
-  }
-
-  /** BYOK convenience: one user prompt in, assistant text out ('' if none). */
-  async byokChatText(prompt, { model, system, openRouterKey, ...rest } = {}) {
-    const messages = [...(system ? [{ role: 'system', content: system }] : []),
-      { role: 'user', content: String(prompt) }];
-    const data = await this.byokChat({ ...(model ? { model } : {}), messages, ...rest }, { openRouterKey });
-    return data?.choices?.[0]?.message?.content ?? '';
   }
 }
 

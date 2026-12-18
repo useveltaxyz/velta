@@ -1,7 +1,7 @@
 {
   "name": "velta-elizaos-plugin",
-  "version": "0.2.1",
-  "description": "ElizaOS plugin for Velta: read-only tools plus BYOK chat on your own OpenRouter key. No Velta fee, ever.",
+  "version": "0.2.2",
+  "description": "ElizaOS plugin for Velta: read-only tools plus Velta-key chat on the public free tier. No Velta fee, ever.",
   "license": "MIT",
   "author": {
     "name": "Velta",
@@ -13,7 +13,7 @@
     "elizaos",
     "plugin",
     "mcp",
-    "byok",
+    "free-tier",
     "ai-agents"
   ],
   "type": "module",

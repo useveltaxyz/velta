@@ -18,7 +18,7 @@ charges no fee and adds no markup.
   https://www.usevelta.xyz/status and `/api/seals`.
 - **Web search** is available through Tavily for agents that need it.
 - Sub-agents with their own limits, an MCP server, and read-only
-  tools are included. BYOK is not supported; calls use your Velta key.
+  tools are included. Calls use your Velta key.
 
 Safety properties in code:
 
@@ -110,7 +110,7 @@ Neon migration, Google OAuth configuration, OpenRouter funding or deployment.
 ## Publishing the packages (plugins)
 
 Packages live in `packages/` (SDK, ElizaOS plugin, Virtuals GAME worker,
-Claude Code plugin), version 0.2.1, MIT-licensed, and are distributed as
+Claude Code plugin), version 0.2.2, MIT-licensed, and are distributed as
 tarballs on Velta's own site (`/plugins`, with SHA-256 manifest). Velta
 charges no fee and adds no markup — not now, not later — including in these
 packages. Top-ups, money balance and payments are not live and no money is

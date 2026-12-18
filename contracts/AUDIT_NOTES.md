@@ -54,7 +54,7 @@ boundary where seconds of validator drift change nothing material, and the
 2. **No pause (VCredit), deliberately.** Holders can always redeem; the cost
    is that a bug found later cannot stop new deposits on-chain, only in the
    front end. A deposit-only pause guardian is the alternative design and is
-   febri's decision to make *before* deployment, not a silent default.
+   the operator's decision to make *before* deployment, not a silent default.
 3. **Own ERC-20 implementation, no OpenZeppelin, no permit.** Small and
    tested, but this is the first thing an external reviewer should read.
 4. **USDG itself.** It is a proxy with an issuer: freeze, pause, upgrade or
@@ -99,7 +99,7 @@ boundary where seconds of validator drift change nothing material, and the
   `totalSupply == reserves`, `redeemFeeBps == 0`, full payout. Gas numbers
   are in `DEPLOYMENT_PACKET.md`.
 
-## VeltaVault (added 2026-12-17, febri build order steps 1-7)
+## VeltaVault (added 2026-12-17, operator build order steps 1-7)
 
 `src/VeltaVault.sol`: vault + internal USDG ledger (not a token, no fee
 anywhere), deposit/withdraw + EIP-712 signed withdraw (nonce/deadline),

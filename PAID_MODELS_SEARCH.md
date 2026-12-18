@@ -1,6 +1,6 @@
 # Paid models + web search (gaps 4–5, 2026-12-17)
 
-Velta fee is **0 forever**. No OpenRouter credits were bought (febri
+Velta fee is **0 forever**. No OpenRouter credits were bought (the operator
 rejected buying credits); the upstream key is free-only. Nothing here
 enables a paid call. Deployed 2026-12-17 (velta-lc4k15v4i-1up2) with
 every flag off: live `/api/status` paidModelsEnabled/webSearchEnabled
@@ -75,7 +75,7 @@ Implementation (`lib/tools-web.js`, `lib/policy.js webSearchConfig`):
 - Verified live through the real code path from the VM 2026-12-17:
   default env → `503 search_disabled`; `VELTA_WEB_SEARCH=1` ddg-lite →
   3 real results. Production egress is the unproven part — that is why
-  the flag stays off until a deploy check from production, or febri
+  the flag stays off until a deploy check from production, or the operator
   supplies a Tavily key (free, no card; signup is his manual step).
 - MCP tools still have no search tool; `/api/tools`, `/api/docs` and
   `/api/status` (`features.web_search`, synced 2026-12-17 integration)

@@ -11,15 +11,19 @@
 // needs your own GAME API key, so that part is yours to test. Without
 // injection you get plain descriptors with the same fields.
 //
-// Read-only functions need no account. velta_chat is BYOK: your own
-// OpenRouter key, paid to OpenRouter directly. Velta accounts/balance/
-// payments are not live. Nothing signs or moves funds.
+// Read-only functions need no account. velta_chat uses a Velta key
+// (apiKey option or VELTA_API_KEY env, vk_live_) on the public free tier:
+// free models only, no fee. Money balance/payments are not live. Nothing
+// signs or moves funds.
 import { VeltaClient } from './sdk.js';
 
 export { VeltaClient };
 
+const makeClient = (opts) => opts.client
+  || new VeltaClient({ ...opts, apiKey: opts.apiKey ?? process.env.VELTA_API_KEY });
+
 export function createVeltaGameFunctions(opts = {}) {
-  const client = opts.client || new VeltaClient(opts);
+  const client = makeClient(opts);
   const { GameFunction, ExecutableGameFunctionResponse, ExecutableGameFunctionStatus } = opts;
   const done = (feedback) => ExecutableGameFunctionResponse
     ? new ExecutableGameFunctionResponse(ExecutableGameFunctionStatus.Done, feedback)
@@ -35,17 +39,17 @@ export function createVeltaGameFunctions(opts = {}) {
   const defs = [
     { name: 'velta_status', description: 'Check Velta status (public, read-only, no account).',
       args: [], executable: wrap(async () => JSON.stringify(await client.status())) },
-    { name: 'velta_models', description: 'List the velta/auto aliases and allowlisted models (public, read-only). BYOK chat can name any catalog model.',
+    { name: 'velta_models', description: 'List the velta/auto aliases and allowlisted free models (public, read-only).',
       args: [], executable: wrap(async () => JSON.stringify((await client.models())?.data || [])) },
     { name: 'velta_chat',
-      description: 'Ask a model through Velta BYOK on your own OpenRouter key (OpenRouter bills you directly, Velta adds no fee). Model defaults to velta/auto.',
+      description: 'Ask a model through Velta on the public free tier with a Velta key (VELTA_API_KEY, vk_live_); free models only, Velta adds no fee. Model defaults to velta/auto.',
       args: [
         { name: 'prompt', description: 'The prompt to send', type: 'string' },
-        { name: 'model', description: 'Optional model id, e.g. velta/auto:cheap or a catalog model id', type: 'string', optional: true },
+        { name: 'model', description: 'Optional model id, e.g. velta/auto:cheap (free models only)', type: 'string', optional: true },
       ],
       executable: wrap(async (a) => {
         if (!a.prompt) throw new Error('prompt is required');
-        return (await client.byokChatText(a.prompt, { model: a.model || undefined })) || '(empty Velta response)';
+        return (await client.chatText(a.prompt, { model: a.model || undefined })) || '(empty Velta response)';
       }) },
     { name: 'velta_tool_call',
       description: 'Call one read-only Velta MCP tool by name (model catalog, route preview, public web fetch, chain reads). No account, no writes.',
@@ -63,11 +67,11 @@ export function createVeltaGameFunctions(opts = {}) {
 }
 
 export function createVeltaGameWorker(opts = {}) {
-  const client = opts.client || new VeltaClient(opts);
+  const client = makeClient(opts);
   const def = {
     id: 'velta_worker',
     name: 'Velta worker',
-    description: 'Velta: read-only model catalog, route preview, web and chain tools, plus BYOK chat on your own OpenRouter key.',
+    description: 'Velta: read-only model catalog, route preview, web and chain tools, plus Velta-key chat on the public free tier (free models).',
     functions: createVeltaGameFunctions({ ...opts, client }),
     getEnvironment: async () => {
       try { return { velta_status: await client.status() }; }

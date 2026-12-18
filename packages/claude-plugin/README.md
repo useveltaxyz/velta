@@ -16,8 +16,8 @@ claude mcp add --transport http velta https://www.usevelta.xyz/api/mcp
 ## Or as a plugin
 
 ```sh
-curl -LO https://www.usevelta.xyz/plugins/velta-claude-plugin-0.2.1.tar.gz
-tar -xzf velta-claude-plugin-0.2.1.tar.gz
+curl -LO https://www.usevelta.xyz/plugins/velta-claude-plugin-0.2.2.tar.gz
+tar -xzf velta-claude-plugin-0.2.2.tar.gz
 claude --plugin-dir ./velta
 ```
 
@@ -38,5 +38,5 @@ privacy page is still a draft, which is why this is a direct download.
 
 MIT — see `LICENSE`. Read-only MCP only: no account, no key, no model
 calls, no writes, nothing that signs or moves funds. Velta charges no fee
-and adds no markup, ever; the public free tier and BYOK live on the site,
-not in this plugin, and top-ups / money balance are not live.
+and adds no markup, ever; the public free tier lives on the site, not in
+this plugin, and top-ups / money balance are not live.

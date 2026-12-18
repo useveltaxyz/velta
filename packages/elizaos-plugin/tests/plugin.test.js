@@ -14,7 +14,7 @@ function fakeClient() {
     return { ok: true, status: 200, headers: { get: () => 'application/json' },
       text: async () => JSON.stringify(json) };
   };
-  return { client: new VeltaClient({ fetch: fetchFn, openRouterKey: 'sk-or-test' }), calls };
+  return { client: new VeltaClient({ fetch: fetchFn, apiKey: 'vk_live_test' }), calls };
 }
 const action = (p, n) => p.actions.find((a) => a.name === n);
 
@@ -37,25 +37,28 @@ test('actions really call the SDK and report through callback', async () => {
   assert.equal(chat.text, 'velta says hi');
   assert.match((await action(p, 'VELTA_TOOL_CALL').handler(null, {}, null, { parameters: { tool: 't', arguments_json: '{"a":1}' } }, cb)).text, /"ok":true/);
   assert.deepEqual(calls.map((c) => new URL(c.url).pathname),
-    ['/api/v1/models', '/api/byok/v1/chat/completions', '/api/mcp']);
+    ['/api/v1/models', '/api/v1/chat/completions', '/api/mcp']);
   assert.equal(seen.length, 3);
 });
 
 test('VELTA_CHAT validate needs a key; provider is empty when down', async () => {
   const noKey = createVeltaPlugin({ client: new VeltaClient({ fetch: async () => { throw new Error('down'); } }) });
-  delete process.env.OPENROUTER_API_KEY;
+  delete process.env.VELTA_API_KEY;
   assert.equal(await action(noKey, 'VELTA_CHAT').validate(null), false);
+  process.env.VELTA_API_KEY = 'vk_live_env';
+  assert.equal(await action(noKey, 'VELTA_CHAT').validate(null), true);
+  delete process.env.VELTA_API_KEY;
   assert.equal((await noKey.providers[0].get(null)).text, '');
   const failed = await action(noKey, 'VELTA_STATUS').handler(null, {}, null, {}, null);
   assert.equal(failed.success, false);
 });
 
-test('chat key goes only to BYOK; read-only calls carry no Authorization', async () => {
+test('Velta key goes only to chat; read-only calls carry no Authorization', async () => {
   const { client, calls } = fakeClient();
   const p = createVeltaPlugin({ client });
   await action(p, 'VELTA_STATUS').handler(null, {}, null, {}, null);
   await action(p, 'VELTA_CHAT').handler(null, { content: { text: 'hi' } }, null, {}, null);
   assert.equal(calls[0].init.headers.Authorization, undefined);
-  assert.equal(calls[1].init.headers.Authorization, 'Bearer sk-or-test');
+  assert.equal(calls[1].init.headers.Authorization, 'Bearer vk_live_test');
   assert.ok(action(p, 'VELTA_TOOL_CALL').parameters.every((x) => x.schema.type === 'string'));
 });

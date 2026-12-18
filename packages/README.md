@@ -1,24 +1,25 @@
 # Velta packages
 
-Version 0.2.1, MIT-licensed (a `LICENSE` file ships in every tarball).
+Version 0.2.2, MIT-licensed (a `LICENSE` file ships in every tarball).
 Published as tarballs on Velta's own site — https://www.usevelta.xyz/plugins
 (`public/plugins/` + `manifest.json` with SHA-256). **Not on npm yet**, no
 GitHub repo, no marketplace listing. Read-only tools/MCP/catalog need no
-account; chat is either a Velta key on the public free tier (free models) or
-BYOK on the caller's own OpenRouter key. Velta charges no fee and adds no
+account; chat uses a Velta key (`vk_live_`, `VELTA_API_KEY` in the
+plugins) on the public free tier (free models only). Velta charges no fee
+and adds no
 markup — not now, not later. Top-ups, money balance and payments are not
 live, and no money is accepted.
 
 | Package | Runtime-tested 2026-12-17 |
 |---|---|
-| `sdk/` | Live read-only smoke (`live-smoke.mjs`): status, MCP tools live at test time, REST chain status, catalog 447, BYOK models 450, malformed key 401 |
+| `sdk/` | Live read-only smoke (`live-smoke.mjs`): status, MCP tools live at test time, REST chain status, catalog 447 |
 | `claude-plugin/` | Claude Code 2.1.350 `plugin validate` passed; `--plugin-dir` MCP Connected; official MCP SDK 1.32.2 listed the tools live at test time + live call |
 | `elizaos-plugin/` | Real `@elizaos/core` 2.0.5 `AgentRuntime.registerPlugin`, live handler + callback + provider |
 | `virtuals-game/` | Real `@virtuals-protocol/game` 0.1.14 `GameWorker`/`GameFunction.execute()` live call |
 
-Unproven everywhere: a successful paid BYOK completion (needs a real
-OpenRouter key), a full GAME agent run (GAME API key), an ElizaOS model
-choosing actions itself.
+Unproven everywhere: a successful chat completion through these packages
+(needs a real Velta key), a full GAME agent run (GAME API key), an ElizaOS
+model choosing actions itself.
 
 Adapters vendor `sdk/src/index.js` as `src/sdk.js` so each tarball installs
 standalone; `build-tarballs.mjs` re-syncs the copies, packs, verifies no

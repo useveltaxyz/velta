@@ -10,7 +10,7 @@ class ExecutableGameFunctionResponse { constructor(status, feedback) { this.stat
 const ExecutableGameFunctionStatus = { Done: 'done', Failed: 'failed' };
 const game = { GameFunction, GameWorker, ExecutableGameFunctionResponse, ExecutableGameFunctionStatus };
 
-function fakeClient(key = 'sk-or-test') {
+function fakeClient(key = 'vk_live_test') {
   const calls = [];
   const fetchFn = async (url, init = {}) => {
     calls.push({ url, init });
@@ -21,7 +21,7 @@ function fakeClient(key = 'sk-or-test') {
     return { ok: true, status: 200, headers: { get: () => 'application/json' },
       text: async () => JSON.stringify(json) };
   };
-  return { client: new VeltaClient({ fetch: fetchFn, openRouterKey: key }), calls };
+  return { client: new VeltaClient({ fetch: fetchFn, apiKey: key }), calls };
 }
 
 test('plain descriptors without GAME classes injected', async () => {
@@ -50,6 +50,23 @@ test('failures come back as Failed feedback, not throws', async () => {
   const fns = createVeltaGameFunctions({ ...game, ...fakeClient(null) });
   const out = await fns.find((f) => f.name === 'velta_chat').executable({ prompt: 'x' });
   assert.equal(out.status, 'failed');
-  assert.match(out.feedback, /missing_openrouter_key/);
+  assert.match(out.feedback, /missing_api_key/);
   assert.equal((await fns.find((f) => f.name === 'velta_chat').executable({})).status, 'failed');
+});
+
+test('VELTA_API_KEY env supplies the chat key when no apiKey option is given', async () => {
+  const calls = [];
+  const fetchFn = async (url, init = {}) => {
+    calls.push({ url, init });
+    return { ok: true, status: 200, headers: { get: () => 'application/json' },
+      text: async () => JSON.stringify({ choices: [{ message: { content: 'env hi' } }] }) };
+  };
+  process.env.VELTA_API_KEY = 'vk_live_env';
+  try {
+    const fns = createVeltaGameFunctions({ fetch: fetchFn });
+    const out = await fns.find((f) => f.name === 'velta_chat').executable({ prompt: 'x' });
+    assert.equal(out.feedback, 'env hi');
+    assert.equal(new URL(calls[0].url).pathname, '/api/v1/chat/completions');
+    assert.equal(calls[0].init.headers.Authorization, 'Bearer vk_live_env');
+  } finally { delete process.env.VELTA_API_KEY; }
 });

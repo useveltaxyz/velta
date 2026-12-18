@@ -1,6 +1,6 @@
 {
   "name": "velta",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Velta read-only MCP tools: model catalog, route preview, public web fetch, and chain reads. No account, no key, no writes.",
   "author": {
     "name": "Velta",

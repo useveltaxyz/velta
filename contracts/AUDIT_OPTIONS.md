@@ -5,20 +5,20 @@ Robinhood Chain 4663, single Solidity contract (660 lines incl.
 comments; ~500 nSLOC class), USDG underlying, operator-custodial within
 user allowance + 2 USDG/day per-user cap. Packet: `AUDIT_PACKET.md`.
 Public top-up stays closed until an external review is done and
-findings addressed (febri's order). No one has been contacted; no
+findings addressed (the operator's order). No one has been contacted; no
 signup, no payment. Prices below are public ranges, not quotes.
 
 ## Ranked options
 
 ### 1. HeyResearch (HEY Research Lab) — independent paid review
 
-- Known reviewer: reviewed Quiver v6 and governance v1–v4 for febri,
-  free rounds closed 2026-12-06. Paid pricing quoted to febri
+- Known reviewer: reviewed Quiver v6 and governance v1–v4 for the operator,
+  free rounds closed 2026-12-06. Paid pricing quoted to the operator
   2026-12-06: Diff $250 / **Small $800** / Medium $2,000 / Large from
   $4,000, fixed quote, one retest included, 25% off if paid in $HEY.
-  (Source: febri's own records, `~/memory/people/heyresearch.md`.)
+  (Source: the operator's own records, `~/memory/people/heyresearch.md`.)
 - Fit: a single small vault is plausibly "Small" ($800, or $600 in
-  $HEY); they know Robinhood Chain and febri's code style; turnaround
+  $HEY); they know Robinhood Chain and the operator's code style; turnaround
   on past rounds was days.
 - Honest limit: they are an independent reviewer, **not a formal
   auditor** (their own clarification). Public wording must stay
@@ -81,7 +81,7 @@ top-up shows real deposits, step up to a boutique firm audit
 (Pashov-class) before raising caps or opening public top-up; a
 contest only makes sense once TVL justifies a $20K+ pool.
 
-## What every option needs from febri
+## What every option needs from the operator
 
 1. Frozen scope: `VeltaVaultV2.sol` at the deployed address, source
    verified (Sourcify exact_match), `AUDIT_PACKET.md`, test suite.

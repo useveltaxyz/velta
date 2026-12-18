@@ -1,6 +1,6 @@
 # VeltaVaultV2 — external audit packet (updated 2026-12-17, v2 deployed)
 
-**Audit target is now VeltaVaultV2.** Deployed 2026-12-17 on febri's
+**Audit target is now VeltaVaultV2.** Deployed 2026-12-17 on the operator's
 "Gas deploy vault v2" after the preview in `VAULT_V2_DEPLOY_PREVIEW.md`.
 **Public top-up remains closed pending this external audit; no money is
 being accepted and Velta takes no fee.**
@@ -242,7 +242,7 @@ documentation, deliberately: partial wiring would be worse than none.
 
 Plus the standing gates: external audit report with findings addressed
 (§9), a small-value pilot with explicit per-transaction operator
-confirmation, and an explicit enable decision by febri naming amounts,
+confirmation, and an explicit enable decision by the operator naming amounts,
 caps, and the exact contract address. Env flags alone never enable
 anything (S-L2).
 

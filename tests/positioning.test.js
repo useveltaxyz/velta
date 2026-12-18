@@ -28,7 +28,7 @@ test('the Velta account is the face of the site, no BYOK', () => {
 });
 
 test('public free tier and not-live money status are prominent and nothing fake is sold', () => {
-  // Febri removed the hero status banner; factual status stays on /status.
+  // The operator removed the hero status banner; factual status stays on /status.
   assert.doesNotMatch(landing, /live-status/);
   assert.doesNotMatch(landing, /Live now: anyone can sign in with Google/);
   assert.match(status.replace(/\s+/g, ' '), /free models are live on the public free tier; top-ups and money balances are not live yet\.<\/b> The Velta vault has been tested end to end on-chain by the operator \(deposit, allowance, charge, settle, withdraw\)\. Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee/);

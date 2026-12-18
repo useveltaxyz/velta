@@ -1,17 +1,16 @@
-// Live, read-only smoke test against production. No account, no real key,
-// no spend: the only chat call uses a deliberately malformed key and must be
-// rejected by Velta itself before anything reaches OpenRouter.
+// Live, read-only smoke test against production. No account, no key, no
+// spend, and no chat call: read-only endpoints and tools only.
 //   node packages/live-smoke.mjs
 import assert from 'node:assert/strict';
 import { VeltaClient } from './sdk/src/index.js';
 import { createVeltaPlugin } from './elizaos-plugin/src/index.js';
 import { createVeltaGameFunctions } from './virtuals-game/src/index.js';
 
+delete process.env.VELTA_API_KEY; // velta_chat below must fail cleanly, keyless
 const c = new VeltaClient();
 const log = (k, v) => console.log(k, JSON.stringify(v));
 
 const st = await c.status(); log('status', st);
-assert.equal(st.byokEnabled, true);
 const init = await c.mcpInitialize(); log('mcp initialize', init.serverInfo);
 assert.equal(init.serverInfo.name, 'velta-read-only');
 const tools = (await c.tools.list()).tools; log('mcp tools', tools.map((t) => t.name));
@@ -22,14 +21,8 @@ assert.ok(!preview.isError && preview.content?.length);
 const rest = await c.restToolCall('velta_chain_status', { chain: 'robinhood' });
 log('rest velta_chain_status', rest.result ?? rest);
 const cat = await c.catalog({ limit: 3 }); log('catalog', { total: cat.total, catalog_models: cat.catalog_models });
-const bm = await c.byokModels(); log('byok models', bm.data.length);
-assert.ok(bm.data.some((m) => m.id === 'velta/auto'));
-
-// Malformed key: rejected by Velta, never forwarded, nothing spent.
-try {
-  await c.byokChat({ messages: [{ role: 'user', content: 'hi' }] }, { openRouterKey: 'not-a-real-key' });
-  assert.fail('malformed key was accepted');
-} catch (e) { log('byok malformed key', { status: e.status, code: e.code }); assert.equal(e.status, 401); }
+const models = await c.models(); log('models', models.data.length);
+assert.ok(models.data.some((m) => m.id === 'velta/auto'));
 
 const p = createVeltaPlugin();
 const a = (n) => p.actions.find((x) => x.name === n);

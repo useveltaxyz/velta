@@ -43,7 +43,7 @@ pragma solidity 0.8.26;
 ///         within the vault's rules, and a market shortfall lands on share
 ///         holders. Who bears that shortfall, what liquidity buffer stays
 ///         idle, and whether the operator may lawfully invest customer
-///         funds are decisions febri has not made. An adapter written
+///         funds are decisions the operator has not made. An adapter written
 ///         before those answers would be a custodial contract in search of
 ///         a policy, so this file stops at the verified interface.
 library VerifiedRobinhood {

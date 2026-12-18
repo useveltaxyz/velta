@@ -1,10 +1,10 @@
 # VeltaVault — deploy preview packet (NOT deployed, 2026-12-17)
 
-Febri's build order 2026-12-17 20:35 WIB, steps 1–7. **Nothing has been
+The operator's build order 2026-12-17 20:35 WIB, steps 1–7. **Nothing has been
 broadcast, signed, or deployed. Top-up is NOT open and no money is being
-accepted.** Deployment needs febri's per-transaction preview + explicit
+accepted.** Deployment needs the operator's per-transaction preview + explicit
 "gas" for that one transaction. **Audit before public top-up** — opening
-top-up before an external audit is off the table (febri's own order).
+top-up before an external audit is off the table (the operator's own order).
 
 ## Design (as built)
 
@@ -38,8 +38,8 @@ top-up before an external audit is off the table (febri's own order).
 ```
 VeltaVault(
   underlying = 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168,  # USDG, 4663
-  owner      = <FEBRI_OWNER_ADDRESS>,     # ideally a Safe; two-step rotation
-  operator   = <FEBRI_OPERATOR_ADDRESS>   # hot billing key, cap-bounded
+  owner      = <OPERATOR_OWNER_ADDRESS>,     # ideally a Safe; two-step rotation
+  operator   = <OPERATOR_ADDRESS>   # hot billing key, cap-bounded
 )
 value = 0 ETH
 ```
@@ -96,7 +96,7 @@ and must not be reused for a contract that will hold user USDG.
 with a small amount of ETH on 4663 for gas, plus a named owner address
 (Safe preferred). Keys are never printed or pasted in chat.
 
-## Decisions febri must make before any broadcast
+## Decisions the operator must make before any broadcast
 
 1. Confirm chain **4663** (vs Base).
 2. Name the **owner** address (Safe?) and **operator** address, and

@@ -84,5 +84,5 @@ uses, and contracts are plain Solidity 0.8.26 (no OpenZeppelin).
 - Anchoring needs a receipts server first, then an operator wallet, a
   schedule, and decisions on empty hours (currently: not anchored) and on
   where receipts/salts are kept.
-- Any deploy needs febri's explicit per-transaction confirmation with a
+- Any deploy needs the operator's explicit per-transaction confirmation with a
   simulated preview, per the standing on-chain rules.

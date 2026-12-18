@@ -3,8 +3,9 @@
 export interface VeltaPluginOverrides {
   /** Pre-built VeltaClient (vendored SDK) — overrides key/baseUrl settings. */
   client?: unknown;
-  /** Your own OpenRouter key, only for VELTA_CHAT (BYOK). */
-  openRouterKey?: string;
+  /** Velta key (vk_live_), only for VELTA_CHAT. Falls back to the
+   *  VELTA_API_KEY runtime setting / environment variable. */
+  apiKey?: string;
   baseUrl?: string;
   fetch?: typeof fetch;
   endpoints?: Record<string, string>;

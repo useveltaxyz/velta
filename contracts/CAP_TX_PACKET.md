@@ -1,7 +1,7 @@
 # VeltaVault cap reduction — Safe transaction packet (NOT broadcast)
 
-Prepared 2026-12-17 on febri's order: early-phase cap 1–2 USDG/day per
-key. Chosen: **2 USDG/day**. Cil does not sign or broadcast this; febri
+Prepared 2026-12-17 on the operator's order: early-phase cap 1–2 USDG/day per
+key. Chosen: **2 USDG/day**. Cil does not sign or broadcast this; the operator
 executes it via the Velta Safe. Server-side cap already defaults/clamps
 to 2 USDG (`lib/vault-ledger.js`), so server and chain agree once this
 lands; until then the on-chain cap is still 10 USDG and top-up stays
@@ -40,7 +40,7 @@ all untouched. Reversible by the same owner call with a new value
 - Non-owner callers revert `NotOwner` (covered by forge test
   `testDailyCapPerKeyAndNextDayReset`).
 
-## Signing steps for febri (Safe UI, phone)
+## Signing steps for the operator (Safe UI, phone)
 
 1. Open the Velta Safe on Robinhood Chain, New transaction →
    Contract interaction.

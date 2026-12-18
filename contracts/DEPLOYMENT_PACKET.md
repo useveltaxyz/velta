@@ -1,11 +1,11 @@
 # Velta contracts — deployment packet (NOT deployed, refreshed 2026-12-17)
 
 Nothing in this packet has been broadcast. Vault / vCREDIT / on-chain are
-**not live**. Every transaction below needs febri's own wallet, a fresh
+**not live**. Every transaction below needs the operator's own wallet, a fresh
 simulated preview at signing time, and his separate explicit "gas"
 **per transaction** — a "gas" for one row never covers the next, and any
 changed chain/recipient/amount/argument means re-preview. No key is ever
-pasted in chat; febri signs himself.
+pasted in chat; the operator signs personally.
 
 **NO FEE, FOREVER.** `VCredit.redeemFeeBps` is a compile-time constant
 `0` in the bytecode. There is no fee constructor argument, no fee
@@ -21,13 +21,13 @@ until the spend flow and the legal question in `AUDIT_NOTES.md` are
 answered. Deploying either one now, just to have an address, is not
 recommended.
 
-## Inputs febri must supply (exact list — all currently missing)
+## Inputs the operator must supply (exact list — all currently missing)
 
 1. Chain confirmation: Robinhood Chain mainnet 4663 (or a named testnet).
-2. Deployer wallet **address** `<FEBRI_DEPLOYER_ADDRESS>` (his, funded with
+2. Deployer wallet **address** `<OPERATOR_DEPLOYER_ADDRESS>` (his, funded with
    gas; never a key).
 3. ReceiptAnchor only: operator wallet address
-   `<FEBRI_OPERATOR_ADDRESS>` (can differ from deployer; this key is the
+   `<OPERATOR_ADDRESS>` (can differ from deployer; this key is the
    whole trust model) and `earliestHourId` — proposed default: the UTC
    hour of deployment, computed and shown in the preview.
 4. VCredit only: his explicit choice on no-pause (current code) vs a
@@ -36,10 +36,10 @@ recommended.
 5. Optional real-flow test: the exact small USDG amount of his own money he
    wants used, or "no real-flow test".
 
-## Constructor arguments (placeholders until febri supplies addresses)
+## Constructor arguments (placeholders until the operator supplies addresses)
 
 ```
-ReceiptAnchor(operator = <FEBRI_OPERATOR_ADDRESS>,
+ReceiptAnchor(operator = <OPERATOR_ADDRESS>,
               earliestHourId = <DEPLOY_HOUR_UTC>)
 VCredit(underlying = 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168)  # USDG, re-verify at preview
 # VCredit.redeemFeeBps = 0  (constant in bytecode; not an argument, cannot be set)
@@ -66,13 +66,13 @@ preview before signing — a different hash is a different contract):
 | # | Tx | From | Notes |
 |---|---|---|---|
 | 0 | *(read-only)* re-verify chain id 4663, USDG code/symbol/decimals, deployer balance, fresh `eth_estimateGas` + gas price for row 1/3 | — | No signature |
-| 1 | Deploy `ReceiptAnchor(<FEBRI_OPERATOR_ADDRESS>, <DEPLOY_HOUR_UTC>)`, value 0 | `<FEBRI_DEPLOYER_ADDRESS>` | Only when receipts exist to anchor |
+| 1 | Deploy `ReceiptAnchor(<OPERATOR_ADDRESS>, <DEPLOY_HOUR_UTC>)`, value 0 | `<OPERATOR_DEPLOYER_ADDRESS>` | Only when receipts exist to anchor |
 | 2 | *(read-only)* read back `operator()` / `earliestHourId()`, verify source on the explorer | — | Source verification is not a chain tx |
-| 3 | Deploy `VCredit(0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168)`, value 0 | `<FEBRI_DEPLOYER_ADDRESS>` | Separate decision; see above |
+| 3 | Deploy `VCredit(0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168)`, value 0 | `<OPERATOR_DEPLOYER_ADDRESS>` | Separate decision; see above |
 | 4 | *(read-only)* read back `underlying()` / `redeemFeeBps()==0` / `totalSupply()==0` / `reserves()==0`, verify source | — | `redeemFeeBps` must read 0 |
-| 5 | Optional: USDG `approve(VCredit, amount)` — exact amount only, never unlimited | febri's own wallet | Amount he names |
-| 6 | Optional: `deposit(amount)` | febri's own wallet | Simulated first; stop on any revert |
-| 7 | Optional: `redeem(amount)` | febri's own wallet | Pays out the full amount; no fee exists to accrue or claim |
+| 5 | Optional: USDG `approve(VCredit, amount)` — exact amount only, never unlimited | the operator's own wallet | Amount he names |
+| 6 | Optional: `deposit(amount)` | the operator's own wallet | Simulated first; stop on any revert |
+| 7 | Optional: `redeem(amount)` | the operator's own wallet | Pays out the full amount; no fee exists to accrue or claim |
 
 No ERC-8004 registration and no Morpho transaction is in this packet:
 interfaces/constants only, no order to register an agent or move funds into
@@ -80,11 +80,11 @@ a vault.
 
 ## Exact per-transaction preview checklist
 
-Before febri signs **any** row above, the preview shown to him must state,
+Before the operator signs **any** row above, the preview shown to him must state,
 for that one transaction only:
 
 - [ ] Chain: Robinhood Chain mainnet, chain id 4663 (re-read live, not assumed)
-- [ ] From: `<FEBRI_DEPLOYER_ADDRESS>` (or his named wallet for rows 5–7),
+- [ ] From: `<OPERATOR_DEPLOYER_ADDRESS>` (or his named wallet for rows 5–7),
       and its current ETH balance
 - [ ] Action in plain words + decoded calldata/initcode: contract name,
       every constructor/function argument in human-readable form
@@ -98,7 +98,7 @@ for that one transaction only:
       ETH cost (`gas × gas price`) plus expected balance after
 - [ ] What is irreversible about this row (immutable args, no pause, no
       admin rescue) in one line
-- [ ] febri's explicit "gas" for **this** row; any change to chain, from,
+- [ ] the operator's explicit "gas" for **this** row; any change to chain, from,
       arguments or amount voids it and needs a new preview
 
 After broadcast: report tx hash, gas used, remaining balance, and the
@@ -159,10 +159,10 @@ because a stored gas price would be stale by signing time.
 
 ## Blockers (exact, current)
 
-1. `<FEBRI_DEPLOYER_ADDRESS>` and, for ReceiptAnchor,
-   `<FEBRI_OPERATOR_ADDRESS>` — not supplied; no wallet/key is held here.
+1. `<OPERATOR_DEPLOYER_ADDRESS>` and, for ReceiptAnchor,
+   `<OPERATOR_ADDRESS>` — not supplied; no wallet/key is held here.
 2. Gas funding in that deployer wallet (amount set by the live preview).
-3. febri's separate explicit "gas" per transaction, after each preview.
+3. the operator's separate explicit "gas" per transaction, after each preview.
 4. Legal/operator review + spend-flow decision before any VCredit deploy
    that would hold other people's USDG; receipts server before
    ReceiptAnchor is useful.

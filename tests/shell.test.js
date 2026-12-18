@@ -41,7 +41,7 @@ test('every shell page exists, uses the shared shell, and is English public copy
     assert.match(PAGES[name], /export const metadata/, name);
     assert.doesNotMatch(PAGES[name], /\b(belum|sudah|kamu|jangan|halaman|kontak)\b/i, name);
   }
-  // Header nav stays; the footer link block was removed at febri's order.
+  // Header nav stays; the footer link block was removed at the operator's order.
   assert.match(PAGES.shell, /SiteNav/);
   assert.doesNotMatch(PAGES.shell, /sh-foot|There is no token/);
 });

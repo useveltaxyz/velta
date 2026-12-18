@@ -113,21 +113,21 @@ test('defaults are the actual read-only server paths', async () => {
   assert.equal(f.calls[1].url, DEFAULT_BASE_URL + '/api/route/preview');
 });
 
-test('BYOK: key only on byokChat, never on read-only/MCP/route preview', async () => {
+test('Velta key only on chat, never on read-only/MCP/route preview', async () => {
   const f = mockFetch((url) => url.includes('/api/mcp')
     ? { json: { jsonrpc: '2.0', id: 1, result: { tools: [] } } }
-    : { json: { choices: [{ message: { content: 'byok hi' } }], data: [] } });
-  const c = new VeltaClient({ fetch: f, openRouterKey: 'sk-or-test', apiKey: 'beta' });
-  assert.equal(await c.byokChatText('yo'), 'byok hi');
-  assert.equal(f.calls[0].url, DEFAULT_BASE_URL + '/api/byok/v1/chat/completions');
-  assert.equal(f.calls[0].init.headers.Authorization, 'Bearer sk-or-test');
-  await c.byokModels(); await c.routePreview({ prompt: 'x' }); await c.tools.list();
+    : { json: { choices: [{ message: { content: 'free hi' } }], data: [] } });
+  const c = new VeltaClient({ fetch: f, apiKey: 'vk_live_test' });
+  assert.equal(await c.chatText('yo'), 'free hi');
+  assert.equal(f.calls[0].url, DEFAULT_BASE_URL + '/api/v1/chat/completions');
+  assert.equal(f.calls[0].init.headers.Authorization, 'Bearer vk_live_test');
+  await c.models(); await c.routePreview({ prompt: 'x' }); await c.tools.list();
   await c.restToolsList(); await c.restToolCall('velta_route_preview', { prompt: 'x' });
   await c.mcpInitialize();
   for (const call of f.calls.slice(1)) assert.equal(call.init.headers.Authorization, undefined, call.url);
   assert.equal(f.calls[4].url, DEFAULT_BASE_URL + '/api/tools');
   assert.equal(f.calls[5].url, DEFAULT_BASE_URL + '/api/tools/velta_route_preview');
   assert.equal(f.calls[6].body.method, 'initialize');
-  assert.throws(() => new VeltaClient({ fetch: f }).byokChat({ messages: [{ role: 'user', content: 'x' }] }),
-    (e) => e.code === 'missing_openrouter_key');
+  assert.throws(() => new VeltaClient({ fetch: f }).chat({ messages: [{ role: 'user', content: 'x' }] }),
+    (e) => e.code === 'missing_api_key');
 });

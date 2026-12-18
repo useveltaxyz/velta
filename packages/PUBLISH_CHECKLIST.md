@@ -1,11 +1,11 @@
 # Velta packages — publish & GitHub checklist (nothing published yet)
 
-State at 2026-12-17: four packages, version 0.2.1, MIT, distributed as
+State at 2026-12-18: four packages, version 0.2.2, MIT, distributed as
 tarballs on Velta's own site (`/plugins` + SHA-256 manifest). **Not on npm,
 no GitHub repo, no marketplace/directory listing, no accounts created.**
-Velta charges no fee and adds no markup, ever. Chat is the public free tier
-(Velta key, verified $0 free models) or BYOK on the caller's own OpenRouter
-key; top-ups, money balance and payments are not live, public top-up is
+Velta charges no fee and adds no markup, ever. Chat is the public free
+tier (Velta key `vk_live_`, verified $0 free models only); top-ups, money
+balance and payments are not live, public top-up is
 closed pending external audit, and no money is accepted. No README, listing
 or package description may claim otherwise.
 
@@ -13,7 +13,7 @@ or package description may claim otherwise.
 
 | Field | `velta-sdk` | `velta-elizaos-plugin` | `velta-virtuals-game` |
 |---|---|---|---|
-| name / version | ✅ 0.2.1 | ✅ 0.2.1 | ✅ 0.2.1 |
+| name / version | ✅ 0.2.2 | ✅ 0.2.2 | ✅ 0.2.2 |
 | description / keywords / author / homepage | ✅ | ✅ | ✅ |
 | license (+ `LICENSE` file in tarball) | ✅ MIT | ✅ MIT | ✅ MIT |
 | `files` allowlist (`src`, `README.md`, `LICENSE`) | ✅ | ✅ | ✅ |
@@ -45,7 +45,7 @@ still a draft) — until then it stays a direct tarball + `claude mcp add`.
       version` etc.; 404 = still free). A 2026-12-17 check saw all three
       names unregistered — that reserves nothing. If taken, use a scope
       (`@<scope>/velta-sdk`) and update `name` + every README install line.
-- [ ] Decide version: publishing 0.2.1 as-is, or bump all four packages
+- [ ] Decide version: publishing 0.2.2 as-is, or bump all four packages
       together (the tarball builder refuses a version mismatch).
 - [ ] Run the checks below and read the `npm pack --dry-run` file lists —
       no `.env*`, keys, secrets, tests or stray files in any tarball.
@@ -59,7 +59,7 @@ still a draft) — until then it stays a direct tarball + `claude mcp add`.
       before the first push — `.env*` is gitignored at the root, but verify,
       and never push operator keys, wallet files or `.vercel/`.
 - [ ] Add root `LICENSE` (MIT, same holder line), a repo README that keeps
-      the no-fee / free-tier / BYOK / top-up-closed wording, and
+      the no-fee / free-tier / top-up-closed wording, and
       `.gitignore` coverage for `node_modules`, `.next`, `.env*`.
 - [ ] Add the real `repository` field to each `package.json` (above), add
       `bugs`/`homepage` only if they point at real, monitored places.

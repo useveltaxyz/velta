@@ -51,11 +51,11 @@ const meta = (file) => ({
 
 const packages = [];
 for (const [dir, blurb, tested] of [
-  ['sdk', 'Dependency-free JS client: read-only MCP, tools and catalog, plus BYOK chat on your own OpenRouter key.',
-   'Live read-only smoke against production; malformed key rejected 401. Paid completion unproven.'],
-  ['elizaos-plugin', 'ElizaOS plugin: VELTA_STATUS, VELTA_MODELS, VELTA_CHAT (BYOK), VELTA_TOOL_CALL, status provider.',
+  ['sdk', 'Dependency-free JS client: read-only MCP, tools and catalog, plus Velta-key chat.',
+   'Live read-only smoke against production. Chat completion unproven in smoke.'],
+  ['elizaos-plugin', 'ElizaOS plugin: VELTA_STATUS, VELTA_MODELS, VELTA_CHAT, VELTA_TOOL_CALL, status provider.',
    'Real @elizaos/core 2.0.5 AgentRuntime: registerPlugin, live handler, callback, provider.'],
-  ['virtuals-game', 'Virtuals GAME worker: velta_status, velta_models, velta_chat (BYOK), velta_tool_call.',
+  ['virtuals-game', 'Virtuals GAME worker: velta_status, velta_models, velta_chat, velta_tool_call.',
    'Real @virtuals-protocol/game 0.1.14 GameWorker and GameFunction.execute() live call. Full GameAgent run needs your GAME API key.'],
 ]) {
   const pkg = JSON.parse(readFileSync(path.join(here, dir, 'package.json'), 'utf8'));
@@ -80,8 +80,8 @@ packages.push({ id: 'claude-plugin', name: 'velta (Claude Code plugin)', version
 
 const manifest = {
   name: 'Velta plugins', site: SITE, version: VERSION, license: 'MIT',
-  published: 'Tarballs on Velta\'s own site only. Not on npm yet, no GitHub repo, no marketplace or plugin-directory listing. Package names inside the tarballs are local install names until an npm publish happens.',
-  auth: 'Read-only tools, MCP and catalog need no account. Chat is either a Velta key on the public free tier (free models) or BYOK on your own OpenRouter key, billed by OpenRouter directly. Velta charges no fee and adds no markup — not now, not later.',
+  published: 'Tarballs on Velta\'s own site, with source in packages/ of github.com/useveltaxyz/velta. Not on npm yet, and no marketplace or plugin-directory listing. Package names inside the tarballs are local install names until an npm publish happens.',
+  auth: 'Read-only tools, MCP and catalog need no account. Chat uses a Velta key on the public free tier (free models). Velta charges no fee and adds no markup — not now, not later.',
   not_live: 'Public Velta login, keys and free models are live; top-ups, money balance and payments are not live and no money is accepted. Nothing here signs transactions or moves funds.',
   mcp: { url: `${SITE}/api/mcp`, transport: 'JSON-RPC 2.0 over HTTP (POST), stateless, no SSE', tools: 22, auth: 'none' },
   packages,

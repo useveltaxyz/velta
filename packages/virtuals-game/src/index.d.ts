@@ -3,9 +3,8 @@
 export interface VeltaGameOptions {
   /** Pre-built VeltaClient (vendored SDK). */
   client?: unknown;
-  /** Your own OpenRouter key, only for velta_chat (BYOK). */
-  openRouterKey?: string;
-  /** Velta key (vk_live_) for read-only/model calls on the free tier. */
+  /** Velta key (vk_live_), only for velta_chat on the free tier. Falls
+   *  back to the VELTA_API_KEY environment variable. */
   apiKey?: string;
   baseUrl?: string;
   fetch?: typeof fetch;

@@ -3,7 +3,7 @@
 **Nothing has been signed, broadcast, or deployed. Top-up / public
 deposits stay CLOSED and no money is being accepted.** This packet is
 the pre-signing preview for ONE possible deploy transaction on
-Robinhood Chain mainnet 4663. Deployment still needs febri's explicit
+Robinhood Chain mainnet 4663. Deployment still needs the operator's explicit
 "gas" for that one transaction, after a fresh re-estimate at signing
 time (gas price, operator nonce, and initcode hash re-checked in the
 signing preview — if any of them changed, this packet is stale).
@@ -84,7 +84,7 @@ moved slightly:
   needed for this one transaction at current prices.
 - These are snapshot numbers, not a quote. The signing preview must
   re-run the estimate and name the exact gas limit, max fee per gas,
-  and max total ETH cost before febri says "gas". Actual cost =
+  and max total ETH cost before operator says "gas". Actual cost =
   `gasUsed` × effective gas price and will differ slightly.
 
 ## Local verification (anvil 31337, mock USDG 6 decimals)
@@ -162,13 +162,13 @@ Unchanged, deliberately or inherently:
 
 - v2 is **local, unaudited code**. Internal tests (60/60) and the
   anvil flow are evidence to re-run, not a review. **External audit
-  of v2 before any public top-up** remains the gate (febri's standing
+  of v2 before any public top-up** remains the gate (the operator's standing
   order); deploying v2 does not change that, and top-up/deposits/
   billing/x402 stay closed and unwired until the audit and the
   server-side pre-enable gates in `AUDIT_PACKET.md` §8 (authorization
   binding, receipt proof, durable journal, signer isolation, caps,
   monitoring, legal/disclosure) are closed and re-reviewed.
-- If febri orders the deploy before the audit, it is a test
+- If operator orders the deploy before the audit, it is a test
   deployment like v1: operator's own funds only for any test flow,
   each test transaction its own preview + "gas", source verification
   (Sourcify) right after deploy, and the deployed address pinned in
@@ -177,7 +177,7 @@ Unchanged, deliberately or inherently:
 - Whether operating this vault is lawful is a legal question this
   packet does not answer.
 
-## Decision febri must make
+## Decision the operator must make
 
 Say **"gas"** for this one deploy transaction (chain 4663, from the
 operator address, value 0, initcode sha256

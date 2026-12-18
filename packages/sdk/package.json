@@ -1,7 +1,7 @@
 {
   "name": "velta-sdk",
-  "version": "0.2.1",
-  "description": "Dependency-free JS client for Velta: read-only MCP/tools/catalog and BYOK chat on your own OpenRouter key. No Velta fee, ever.",
+  "version": "0.2.2",
+  "description": "Dependency-free JS client for Velta: read-only MCP/tools/catalog and Velta-key chat on the public free tier. No Velta fee, ever.",
   "license": "MIT",
   "author": {
     "name": "Velta",
@@ -11,8 +11,7 @@
   "keywords": [
     "velta",
     "mcp",
-    "openrouter",
-    "byok",
+    "free-tier",
     "ai-agents",
     "llm",
     "read-only-tools"

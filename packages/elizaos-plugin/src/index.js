@@ -7,9 +7,9 @@
 // ActionResult {success, text}) and registered into a real AgentRuntime in
 // tests done at packaging time; it still imports nothing from @elizaos/core.
 //
-// Read-only actions need no account. VELTA_CHAT is BYOK: the agent operator's
-// own OpenRouter key (OPENROUTER_API_KEY), paid to OpenRouter directly.
-// Velta accounts/balance/payments are not live. Nothing signs or moves funds.
+// Read-only actions need no account. VELTA_CHAT uses a Velta key
+// (VELTA_API_KEY, vk_live_) on the public free tier: free models only, no
+// fee. Money balance/payments are not live. Nothing signs or moves funds.
 import { VeltaClient } from './sdk.js';
 
 export { VeltaClient };
@@ -20,8 +20,7 @@ const setting = (runtime, key) =>
 export function clientFromRuntime(runtime, overrides = {}) {
   if (overrides.client) return overrides.client;
   return new VeltaClient({
-    openRouterKey: overrides.openRouterKey ?? setting(runtime, 'OPENROUTER_API_KEY'),
-    apiKey: overrides.apiKey,
+    apiKey: overrides.apiKey ?? setting(runtime, 'VELTA_API_KEY'),
     baseUrl: overrides.baseUrl ?? setting(runtime, 'VELTA_BASE_URL'),
     fetch: overrides.fetch, endpoints: overrides.endpoints,
   });
@@ -60,7 +59,7 @@ export function createVeltaPlugin(overrides = {}) {
     },
     {
       name: 'VELTA_MODELS', similes: ['LIST_VELTA_MODELS'],
-      description: 'List the velta/auto aliases and allowlisted models (public, read-only). BYOK chat can name any model in the broad catalog at /api/byok/v1/models.',
+      description: 'List the velta/auto aliases and allowlisted free models (public, read-only).',
       validate: async () => true,
       handler: async (runtime, _m, _s, _o, callback) => {
         try {
@@ -74,19 +73,19 @@ export function createVeltaPlugin(overrides = {}) {
     },
     {
       name: 'VELTA_CHAT', similes: ['ASK_VELTA'],
-      description: 'Ask a model through Velta BYOK. Needs the operator\'s own OPENROUTER_API_KEY; OpenRouter bills that key directly, Velta adds no fee and stores nothing. Model defaults to velta/auto.',
+      description: 'Ask a model through Velta on the public free tier. Needs a Velta key (VELTA_API_KEY, vk_live_); free models only, Velta adds no fee. Model defaults to velta/auto.',
       parameters: [
         strParam('prompt', 'The prompt to send. Defaults to the message text.'),
-        strParam('model', 'Optional model id, e.g. velta/auto, velta/auto:cheap, or a catalog model id.'),
+        strParam('model', 'Optional model id, e.g. velta/auto or velta/auto:cheap (free models only).'),
       ],
-      validate: async (runtime) => Boolean(overrides.openRouterKey ?? overrides.client?.openRouterKey ?? setting(runtime, 'OPENROUTER_API_KEY')),
+      validate: async (runtime) => Boolean(overrides.apiKey ?? overrides.client?.apiKey ?? setting(runtime, 'VELTA_API_KEY')),
       handler: async (runtime, message, _s, options, callback) => {
         try {
           const p = params(options);
           const prompt = p.prompt ?? message?.content?.text ?? '';
           if (!prompt) return failReply(callback, new Error('no prompt text'), 'VELTA_CHAT');
           const model = p.model ?? setting(runtime, 'VELTA_MODEL') ?? undefined;
-          const text = await client(runtime).byokChatText(prompt, { model, system: p.system });
+          const text = await client(runtime).chatText(prompt, { model, system: p.system });
           return reply(callback, text || '(empty Velta response)', 'VELTA_CHAT');
         } catch (e) { return failReply(callback, e, 'VELTA_CHAT'); }
       },
@@ -127,7 +126,7 @@ export function createVeltaPlugin(overrides = {}) {
 
   return {
     name: 'velta',
-    description: 'Velta: read-only model catalog, route preview, web and chain tools, plus BYOK chat on your own OpenRouter key. No Velta account, balance or payments.',
+    description: 'Velta: read-only model catalog, route preview, web and chain tools, plus Velta-key chat on the public free tier (free models). No money balance or payments.',
     init: async () => {},
     actions, providers,
   };
