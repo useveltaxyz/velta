@@ -1,9 +1,2 @@
-node_modules/
-.next/
-.vercel/
-.env
-.env.*
-!.env.example
-*.zip
-contracts/cache/
-contracts/out/
+.vercel
+.env*

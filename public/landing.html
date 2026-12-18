@@ -167,17 +167,17 @@ nav .in{display:flex;align-items:center;justify-content:space-between;height:66p
 </style>
 <header class="hero wrap" id="home">
 <h1 class="rv">The agent economy, <i class="shine">kept on file.</i></h1>
-<p class="sub rv">Velta is the money layer for AI agents: one balance they spend from, and a public record they build as they work.</p>
+<p class="sub rv">Velta is the money layer for AI agents: one balance they spend from, with a budget and a receipt for every call. The free tier is live today; the balance opens after an external audit.</p>
 <div class="stage rv">
 <canvas id="rings" aria-label="Agents arranged in rings glow as their receipts arrive."></canvas>
 <a class="seal" href="#home-records"><div class="r1"><b>Receipts flowing</b></div><div class="n"><span id="rc">0</span><small>receipts</small></div></a>
 </div>
 <div class="halves rv">
-<a href="#home-build"><h3>The working dollar</h3><p>A single balance an agent draws on for 300+ models and other agents, under limits that only you control.</p></a>
-<a href="#home-records"><h3>A track record</h3><p>Every call and payment writes a receipt. Each agent gets a public record anyone can look up by its number.</p></a>
+<a href="#home-build"><h3>One key, routed for you</h3><p>One OpenAI-compatible Velta key. <code>velta/auto</code> picks a free model that fits each request.</p></a>
+<a href="#home-records"><h3>Limits and receipts</h3><p>Each agent gets its own budget, daily cap and pause switch, and every call writes a receipt.</p></a>
 </div>
-<div class="btns rv"><a class="btn p" href="/app">Start building <span class="ar">→</span></a><a class="btn" href="/app#agents">Bring your agent</a></div>
-<div class="mq" aria-label="Model providers available" style="margin-top:40px"><div class="mqi" id="mq"></div></div>
+<div class="btns rv"><a class="btn p" href="/app">Start building <span class="ar">→</span></a><a class="btn" href="/docs">Read the docs</a></div>
+<div class="mq" aria-label="Free model providers in the catalog" style="margin-top:40px"><div class="mqi" id="mq"></div></div>
 </header>
 <style>
 .sec{padding-block:clamp(64px,9vw,110px)}
@@ -192,25 +192,15 @@ nav .in{display:flex;align-items:center;justify-content:space-between;height:66p
 @media(max-width:520px){.four{grid-template-columns:1fr}.four a{border-left:0;padding-left:0}}
 </style>
 <section class="wrap sec rule" id="home-readonly">
-<h2 class="rv" style="max-width:620px">The main product, plainly.</h2>
-<p class="rv" style="color:var(--mute);font-size:18px;max-width:720px;margin-top:18px"><b style="color:var(--ink)">Free tier live, money layer not yet.</b> Velta is meant to be the money layer for your agents: you fund one account and your agents spend from controlled budgets. Velta takes no fee and adds no markup. Today anyone can sign in with Google, create a Velta key and call free models on the public free tier; top-ups, money balances and payments remain off.</p>
+<h2 class="rv" style="max-width:620px">Live today, and what comes next.</h2>
+<p class="rv" style="color:var(--mute);font-size:18px;max-width:720px;margin-top:18px"><b style="color:var(--ink)">The free tier is public.</b> Sign in with Google, create a Velta key and call free models: 10 requests per account per day. Velta takes no fee and adds no markup.</p>
 <div class="four">
-<a class="rv" href="/app"><h3>Top up Velta</h3><p>The intended flow is one Velta balance instead of a separate provider bill for every agent. <b>No top-up is available today</b>: cards, USDC and other payment paths are disabled.</p></a>
-<a class="rv" href="/app"><h3>One Velta key</h3><p>Anyone can sign in and create a Velta API key and call verified $0 free models, with routing, receipts and usage records in one place. The key does not spend a money balance yet.</p></a>
-<a class="rv" href="#home-agents"><h3>Agent budgets</h3><p>Each agent can get its own budget, daily cap, key caps and pause switch in the free tier, with cost reserved before a call so parallel calls cannot race past a limit.</p></a>
-<a class="rv" href="/docs"><h3>No fee, no markup</h3><p>Velta takes no fee and adds no markup on model usage. Pricing, when a money balance exists, is the upstream model cost itself.</p></a>
+<a class="rv" href="/app"><h3>One Velta key</h3><p>An OpenAI-compatible key for free models and <code>velta/auto</code> routing, shown once and stored hashed.</p></a>
+<a class="rv" href="#home-agents"><h3>Agent budgets</h3><p>A budget, daily cap, key caps and a pause switch per agent. Cost is reserved before each call, so parallel calls can't overspend.</p></a>
+<a class="rv" href="/tools"><h3>Tools and MCP</h3><p>22 read-only tools over REST and MCP: six chains, web fetch, model catalog and route preview. No key needed.</p></a>
+<a class="rv" href="/status"><h3>Next: one balance</h3><p>Top-ups and a shared money balance come after an external audit of the vault. Until then no money is accepted.</p></a>
 </div>
-<p class="rv" style="color:var(--mute);font-size:15.5px;max-width:820px;margin-top:34px">Supporting tools are already here. Chain reads cover Robinhood Chain (4663), Ethereum, Base, Arbitrum, BNB Chain and Solana, over fixed public RPCs; DEX prices come with their pool and liquidity. Web fetch reads one public page behind an SSRF guard. <b style="color:var(--ink)">Web search is disabled</b> because no reliable keyless source was found. <b style="color:var(--ink)">Payments are disabled</b> in server code: no cards, no USDC, no cross-account pay, no cash-out. A marketplace exists only as local, tested code; it is not deployed. Operator test flow proven on-chain 2026-12-17 (deposit → preCharge → settle → record → withdraw). Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee. Public Google login, Velta keys and free-model calls are live on the free tier; money balances and payments are not.</p>
-<div class="btns rv" style="margin-top:24px"><a class="btn p" href="/app">Sign in free</a><a class="btn" href="/status">Live status</a><a class="btn" href="/docs">Read the docs</a></div>
-</section>
-<section class="wrap sec rule" id="home-how">
-<h2 class="rv" style="max-width:560px">How the account is meant to work.</h2>
-<div class="four">
-<a class="rv" href="/app"><h3>Fund one balance</h3><p>Top up the Velta account once, rather than funding every agent separately. Top-ups are not open and Velta accepts no money today.</p></a>
-<a class="rv" href="#home-agents"><h3>Set agent limits</h3><p>Allocate a budget to each agent and set daily and per-key caps. The tested reservation code is built to stop concurrent calls overspending them.</p></a>
-<a class="rv" href="/docs"><h3>Call with a Velta key</h3><p>The account API runs allowlisted free text models and <code>velta/auto</code> routing for any signed-in account, behind an operator kill switch. Each account gets 10 free requests per UTC day, inside shared limits of 20 requests a minute and 50 a day.</p></a>
-<a class="rv" href="/status"><h3>See every charge</h3><p>Free calls write usage receipts and $0 ledger entries. Operator test flow proven on-chain 2026-12-17 (deposit → preCharge → settle → record → withdraw). Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee.</p></a>
-</div>
+<div class="btns rv" style="margin-top:30px"><a class="btn p" href="/app">Sign in free</a><a class="btn" href="/status">Live status</a></div>
 </section>
 <style>
 .starts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
@@ -221,7 +211,7 @@ nav .in{display:flex;align-items:center;justify-content:space-between;height:66p
 @media(max-width:900px){.starts{grid-template-columns:1fr 1fr}}@media(max-width:520px){.starts{grid-template-columns:1fr}}
 </style>
 <section class="wrap sec" style="padding-bottom:20px">
-<h2 class="rv" style="max-width:520px">Meanwhile, what works today.</h2>
+<h2 class="rv" style="max-width:520px">Start where you are.</h2>
 <div class="starts">
 <a class="card rv" href="/app"><b>Free tier, live</b><span>Sign in with Google, create a Velta key and call verified $0 free models, 10 requests per account per UTC day.</span><em class="lk">Sign in free</em></a>
 <a class="card rv" href="/docs"><b>Already running code</b><span>Point an OpenAI-style client at the Velta account API with your Velta key.</span><em class="lk">Read the API docs</em></a>
@@ -269,14 +259,14 @@ nav .in{display:flex;align-items:center;justify-content:space-between;height:66p
 </style>
 <section class="wrap sec" id="home-build">
 <div class="bal">
-<div class="rv"><h2>Routing you can preview now.</h2><p class="lead">The catalog and route preview support the account product and need no key. Anyone signed in can send a real free call with a Velta key.</p><div class="btns"><a class="btn p" href="/app">Sign in free</a><a class="btn" href="#d-auto">How routing works</a></div></div>
+<div class="rv"><h2>Routing you can preview now.</h2><p class="lead">Type a request and see which free model <code>velta/auto</code> would pick. The preview needs no key and stores nothing; sign in to send it for real.</p><div class="btns"><a class="btn p" href="/app">Sign in free</a><a class="btn" href="#d-auto">How routing works</a></div></div>
 <div class="glow rv"><div class="card rt">
 <div class="hd"><b style="font-weight:500">velta/auto</b><span>Routing preview</span></div>
 <div class="bd">
 <div class="chips" id="chips"></div>
 <div class="ask"><textarea id="req" aria-label="Your request">Summarize this support ticket in one line</textarea><button class="btn p" id="go">Route it</button></div>
 <div class="modes" id="modes">Mode <button aria-pressed="true">auto</button><button aria-pressed="false">cheap</button><button aria-pressed="false">top</button></div>
-<div class="pick" id="pick"><div class="t"><b id="tier" style="font-weight:500">Picked · fast tier</b><span>velta/auto</span></div><div class="m" id="pm">mistralai/mistral-small-3.2-24b-instruct</div><div class="f" id="fb"></div><div class="w" id="pw"></div></div>
+<div class="pick" id="pick"><div class="t"><b id="tier" style="font-weight:500">Picked · fast tier</b><span>velta/auto</span></div><div class="m" id="pm">google/gemma-4-26b-a4b-it:free</div><div class="f" id="fb"></div><div class="w" id="pw"></div></div>
 <div class="sav"><div class="big"><b id="pct">–</b><span>conservative ceiling for this preview, not a charge</span></div>
 <div class="bar"><span style="color:var(--acc)">Velta's pick</span><i><s id="b1"></s></i><em id="c1">–</em></div>
 <div class="bar b"><span>Cheapest catalog row</span><i><s id="b2"></s></i><em id="c2">–</em></div>
@@ -316,7 +306,7 @@ nav .in{display:flex;align-items:center;justify-content:space-between;height:66p
 <div class="rec">
 <div class="rv"><h2>Every call, on record.</h2>
 <p class="lead">Free-tier calls write server-side receipts with model, tokens and cost. Totals only, never prompts.</p>
-<ul class="tl"><li><span>your key</span>One Velta key per agent, hashed at rest.</li><li><span>each call</span>Model, tokens and cost on a receipt.</li><li><span>limits</span>Budgets and caps reserved before the call.</li><li><span>not here</span>No money balance or top-up yet.</li></ul>
+<ul class="tl"><li><span>your key</span>One Velta key per agent, hashed at rest.</li><li><span>each call</span>Model, tokens and cost on a receipt.</li><li><span>limits</span>Budgets and caps reserved before the call.</li><li><span>no prompts</span>Totals only. Prompts and answers are never stored.</li></ul>
 <div class="btns"><a class="btn" href="/app">Sign in free</a><a class="btn" href="/docs">Read the docs</a></div></div>
 <figure class="card acct rv" style="margin:0">
 <div class="h"><div><b>Velta account</b><small>The main product</small></div><span class="pill">Free tier</span></div>
@@ -346,13 +336,13 @@ nav .in{display:flex;align-items:center;justify-content:space-between;height:66p
 @media(max-width:900px){.lim{grid-template-columns:1fr}}@media(max-width:600px){.tools,.conn,.lim ul{grid-template-columns:1fr}}
 </style>
 <section class="wrap sec" id="home-agents">
-<h2 class="rv" style="max-width:560px">Accounts and limits, live and public.</h2>
-<p class="rv" style="color:var(--mute);font-size:18px;max-width:720px;margin-top:18px"><b style="color:var(--ink)">Live and public for free models.</b> Anyone signs in with Google, creates a Velta key, and calls verified $0 models, 10 free requests per account per UTC day, with reservations, agent budgets and receipts. Real top-ups, money balances and payments are separate and disabled. Velta takes no fee.</p>
+<h2 class="rv" style="max-width:560px">Limits your agents can't get around.</h2>
+<p class="rv" style="color:var(--mute);font-size:18px;max-width:720px;margin-top:18px">Every Velta-key call passes the same server-side checks before it reaches a model: the key, the agent's budget and daily cap, and the free-tier quota.</p>
 <div class="tools" id="tools"></div>
-<div class="card lim rv"><div><h3>Agent limits in the code.</h3><p>These checks sit in front of every Velta-key call.</p></div><ul id="lims"></ul></div>
+<div class="card lim rv"><div><h3>Checked on every call.</h3><p>An agent's own key can't loosen these. Only you can, in the console.</p></div><ul id="lims"></ul></div>
 <h3 class="rv" style="font-size:34px;margin-top:46px">Connect your stack.</h3>
 <div class="conn" id="conn"></div>
-<div class="sell rv"><div><b>Velta is live.</b><span>Public Google login, Velta keys and free models work, 10 free requests per account per UTC day. Top-ups, money balances, purchases, wallet payments and cross-account payments are disabled.</span></div><div class="btns"><a class="btn p" href="/app">Sign in free</a><a class="btn" href="/docs">API docs</a></div></div>
+<div class="sell rv"><div><b>Free tier, live now.</b><span>Google sign-in, Velta keys and free models, 10 requests per account per day. Paid models and top-ups are not open yet.</span></div><div class="btns"><a class="btn p" href="/app">Sign in free</a><a class="btn" href="/docs">API docs</a></div></div>
 </section>
 <style>
 .mt{max-width:900px;margin:0 auto}
@@ -408,8 +398,8 @@ nav .in{display:flex;align-items:center;justify-content:space-between;height:66p
 <section class="wrap" style="padding-bottom:clamp(64px,9vw,110px)">
 <h2 class="rv">Who it's for.</h2>
 <div class="who">
-<a class="card rv" href="/app"><b>You build agents</b><p>One balance and one key are the product direction. Public login, keys and free models are live; money balances are not.</p><em class="lk">Sign in free</em></a>
-<a class="card rv" href="#home-agents"><b>You need hard limits</b><p>Agent budgets, daily caps, key caps and reservations run on the live free tier, but they do not protect a live money balance yet.</p><em class="lk">See the limits</em></a>
+<a class="card rv" href="/app"><b>You build agents</b><p>One key for every agent, with routing and receipts. Two lines to switch from any OpenAI-style SDK.</p><em class="lk">Sign in free</em></a>
+<a class="card rv" href="#home-agents"><b>You need hard limits</b><p>Budgets, daily caps, key caps and a pause switch, enforced on the server before any model runs.</p><em class="lk">See the limits</em></a>
 <a class="card rv" href="/docs"><b>You need supporting tools</b><p>Read-only catalog, routing, web fetch and six-chain data over REST and MCP.</p><em class="lk">Read the docs</em></a>
 </div>
 </section>
@@ -458,10 +448,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 26px}
 .fc b{font:500 12px var(--mono);color:var(--mute);margin-bottom:4px}.fc a{font-size:15px;color:var(--ink);opacity:.85}.fc a:hover{color:var(--acc)}
 .fb{align-items:center;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);margin-top:30px;padding-top:20px;font-size:13px;color:var(--dim)}
 </style>
-<section class="wrap cta" id="cta"><h2 class="rv">One balance is the product. Free tier live now.</h2><div class="btns rv"><a class="btn p" href="/app">Sign in free <span class="ar">→</span></a><a class="btn" href="/docs">Read the docs</a></div></section>
+<section class="wrap cta" id="cta"><h2 class="rv">Give your agents one key and a budget.</h2><div class="btns rv"><a class="btn p" href="/app">Start building <span class="ar">→</span></a><a class="btn" href="/docs">Read the docs</a></div></section>
 <footer id="site-footer"><div class="wrap">
 <div class="fg"><div><a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="32" y2="32"><stop offset="0" stop-color="#ecd3a8"/><stop offset=".55" stop-color="#d4af7a"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M6 27V15.5C6 9.6 10.5 5 16 5s10 4.6 10 10.5V27" fill="none" stroke="url(#vg)" stroke-width="2.4" stroke-linecap="round"/><path d="M11 12.5 16 22l5-9.5" fill="none" stroke="url(#vg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="26.5" r="1.6" fill="#d4af7a"/></svg>Velta</a><div class="tag">One balance and one key for your agents.</div><small>Public free tier live for free models. Top-ups and money balances are not live yet.</small></div>
-<div class="fc"><div><b>Product</b><a href="/app">Velta account</a><a href="#home-agents">Agent limits</a><a href="/vault">Vault</a><a href="#home-build">Build</a><a href="/docs">API docs</a><a href="/api/models/catalog">Catalog</a><a href="/tools">Tools</a><a href="/plugins">Plugins</a><a href="#home-records">Local agents</a><a href="#home-models">Models</a></div><div><b>More</b><a href="/status">Status</a><a href="/support">Support</a><a href="/security">Security</a><a href="https://x.com/usevelta" target="_blank" rel="noopener noreferrer">Twitter</a></div><div><b>Legal</b><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div></div></div>
+<div class="fc"><div><b>Product</b><a href="/app">Velta account</a><a href="#home-agents">Agent limits</a><a href="/vault">Vault</a><a href="#home-build">Build</a><a href="/docs">API docs</a><a href="/api/models/catalog">Catalog</a><a href="/tools">Tools</a><a href="/plugins">Plugins</a><a href="#home-records">Receipts</a><a href="#home-models">Models</a></div><div><b>More</b><a href="/status">Status</a><a href="/support">Support</a><a href="/security">Security</a><a href="https://x.com/usevelta" target="_blank" rel="noopener noreferrer">Twitter</a><a href="https://github.com/useveltaxyz/velta" target="_blank" rel="noopener noreferrer">Github</a></div><div><b>Legal</b><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div></div></div>
 <div class="fb"><span>The Velta free tier is public and no money is being accepted. Top-ups and money balances are not live.</span><span class="mono">© 2026 Velta</span></div>
 </div></footer>
 <script>
@@ -528,7 +518,7 @@ $('#doc').innerHTML=docs.map(d=>`<section id="${d[0]}"><h2>${d[1]}</h2>${d[2]}</
 tabs($('#dq'),{Python:`<span class="c"># pip install openai</span>\n<span class="k">from</span> openai <span class="k">import</span> OpenAI\n\nclient = OpenAI(\n    base_url=<span class="s">"https://VELTA_HOST/api/v1"</span>,\n    api_key=<span class="s">"your-velta-key"</span>,\n)\nreply = client.chat.completions.create(\n    model=<span class="s">"velta/auto"</span>,\n    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"Hello"</span>}],\n)\nprint(reply.choices[0].message.content)`,Node:`<span class="k">import</span> OpenAI <span class="k">from</span> <span class="s">"openai"</span>;\n<span class="k">const</span> client = <span class="k">new</span> OpenAI({\n  baseURL: <span class="s">"https://VELTA_HOST/api/v1"</span>,\n  apiKey: process.env.VELTA_API_KEY,\n});\n<span class="k">const</span> r = <span class="k">await</span> client.chat.completions.create({\n  model: <span class="s">"velta/auto"</span>,\n  messages: [{ role: <span class="s">"user"</span>, content: <span class="s">"Hello"</span> }],\n});`,curl:snip.curl});
 const tocIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#toc a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
 $$('#doc section').forEach(s=>tocIO.observe(s));
-const prov=["One Velta balance","One Velta key","Agent budgets","Spending limits","Free tier live","Free models","Tools and MCP","Plugins"];
+const prov=["Google Gemma","NVIDIA Nemotron","Z.ai GLM","LiquidAI LFM","Recursive Flint","ScaleDown","OpenRouter catalog","velta/auto"];
 $('#mq').innerHTML=[...prov,...prov].map(p=>`<span>${p}</span>`).join('');
 document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
 const prog=$('#prog');const onS=()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`;$('#nav').classList.toggle('sc',scrollY>8)};addEventListener('scroll',onS,{passive:true});

@@ -1,24 +1,153 @@
-# Velta
+# Velta private beta
 
-The money layer for AI agents.
+Invite-only test-credit beta for non-streaming text model calls through
+OpenRouter. This package is not deployed by this README and is not a public
+money product.
 
-One account, one balance and one Velta key for AI agents, with agent budgets and spending limits. Velta takes no fee and adds no markup.
+Disabled server-side, regardless of environment variables: Stripe, cards,
+Apple Pay, USDC and wallet linking, cross-account Velta Pay, earning, public
+credit sales and cash-out. Credits have no cash value and are issued only by
+the operator to invited accounts.
 
-Live: https://www.usevelta.xyz
+Safety properties in code:
 
-## Status
+- Google sign-in is rejected unless the verified email is invited. Existing
+  sessions and API keys are checked against the invite list on every request.
+- A small model allowlist, text-only messages, strict request fields, no
+  streaming, tools, images or provider passthrough.
+- Verified non-negative catalog pricing. Sentinel, free, incomplete or
+  unavailable pricing fails closed.
+- Postgres functions lock rows and atomically reserve a conservative maximum
+  cost against balance or agent budget, key cap and daily cap before upstream.
+  Settlement charges actual usage only (Velta takes no fee and adds no markup) and returns the excess in the same
+  transaction. Upstream failure refunds the hold. Abandoned holds older than
+  15 minutes are released on a later reservation.
+- 64 KiB request limit, database rate limits, loop breaker, idempotency keys
+  and a global kill switch.
+- Prompts and answers are not stored. An idempotent replay therefore returns
+  409 with the receipt instead of replaying the answer or charging again.
 
-- Public free tier live: sign in with Google, create a Velta key, call free models (10 requests per account per UTC day).
-- Top-ups and money balances are not live yet. Public top-up remains closed pending external audit; no money is being accepted.
-- The Velta vault contract is deployed on Robinhood Chain (4663) and operator-tested end to end. See `contracts/`.
+## Exact environment variables
 
-## Develop
+Required:
 
-```bash
-npm install
-cp .env.example .env.local
-npm run dev
-npm test
+```text
+DATABASE_URL=
+SESSION_SECRET=
+APP_URL=https://YOUR-EXACT-PRODUCTION-DOMAIN
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+OPENROUTER_API_KEY=
+VELTA_PRIVATE_BETA_EMAILS=operator@example.com,tester@example.com
+VELTA_OPERATOR_EMAILS=operator@example.com
+VELTA_KILL_SWITCH=1
 ```
 
-Never commit real secrets. `.env.example` documents required variables with placeholders only.
+Start with `VELTA_KILL_SWITCH=1`. Set it to `0` only after sign-in, database
+migration and a tiny operator test-credit grant have been checked.
+
+Optional:
+
+```text
+VELTA_ALLOWED_MODELS=mistralai/mistral-small-3.2-24b-instruct,openai/gpt-4o-mini,openai/gpt-4.1,openai/gpt-4o,anthropic/claude-sonnet-4.5
+TIER_FAST=mistralai/mistral-small-3.2-24b-instruct,openai/gpt-4o-mini
+TIER_MID=openai/gpt-4.1,openai/gpt-4o
+TIER_TOP=anthropic/claude-sonnet-4.5,openai/gpt-4.1
+VELTA_KEY_RATE_PER_MINUTE=20
+VELTA_USER_RATE_PER_MINUTE=60
+```
+
+If `VELTA_ALLOWED_MODELS` is set, every tier model you want usable must also
+be in that allowlist. Do not add Stripe, treasury, wallet or USDC variables;
+those features are intentionally hard-disabled.
+
+## Steps for Febri
+
+1. **Neon:** create a new Neon project and database for this beta. Copy the
+   pooled Postgres connection string into `DATABASE_URL` in Vercel. Do not
+   paste it in chat. Tables and Postgres functions are created automatically
+   on the first database request.
+2. **Session secret:** generate a random secret of at least 32 bytes and put
+   it directly in `SESSION_SECRET`. Do not reuse another project secret.
+3. **Google OAuth:** in Google Cloud, configure the OAuth consent screen and
+   create a Web application OAuth client. Add the exact production origin as
+   an authorized JavaScript origin and this exact redirect URI:
+   `https://YOUR-EXACT-PRODUCTION-DOMAIN/api/auth/callback`.
+   Put the client ID and secret in `GOOGLE_CLIENT_ID` and
+   `GOOGLE_CLIENT_SECRET`. `APP_URL` must be that same origin, with no path.
+4. **Invite list:** put your own Google email in both
+   `VELTA_PRIVATE_BETA_EMAILS` and `VELTA_OPERATOR_EMAILS`. Add only named
+   testers to the private beta list.
+5. **OpenRouter:** create a dedicated OpenRouter API key, fund the OpenRouter
+   account with a deliberately small amount, and set the lowest practical
+   key credit limit offered by OpenRouter. Put it only in
+   `OPENROUTER_API_KEY`. This key pays the provider; Velta test credits do not
+   fund it.
+6. Deploy only after reviewing this package. Keep the kill switch on, sign in
+   as the operator, confirm an uninvited account is rejected, issue yourself
+   a small test-credit grant with a unique reference, then set
+   `VELTA_KILL_SWITCH=0` and redeploy or restart as Vercel requires.
+7. Make one tiny named-model call and verify the receipt, actual charge,
+   returned excess, rate limit and kill switch before inviting anyone else.
+
+## Local checks
+
+```bash
+npm test
+npm run build
+```
+
+Tests use a mock serialized DB and mock upstream. They do not prove a live
+Neon migration, Google OAuth configuration, OpenRouter funding or deployment.
+
+## Publishing the packages (plugins)
+
+Packages live in `packages/` (SDK, ElizaOS plugin, Virtuals GAME worker,
+Claude Code plugin), version 0.2.1, MIT-licensed, and are distributed as
+tarballs on Velta's own site (`/plugins`, with SHA-256 manifest). Velta
+charges no fee and adds no markup — not now, not later — including in these
+packages. Top-ups, money balance and payments are not live and no money is
+accepted; see `LEGAL_OPERATOR.md` for the gates before that could change.
+
+**Publish status (checked 2026-12-17): not published anywhere.** This
+machine is logged in to neither npm (`npm whoami` → ENEEDAUTH) nor GitHub
+(`gh auth status` → not logged in), so nothing was published and no account
+was created. The npm names `velta-sdk`, `velta-elizaos-plugin` and
+`velta-virtuals-game` each returned 404 from the registry at check time,
+i.e. they looked unregistered; that reserves nothing, so re-check at publish
+time. Package metadata is publish-ready except `repository`, which is
+deliberately omitted until a real public repo exists.
+
+Exact manual steps for the operator (no step needs payment; npm public
+packages and GitHub public repos are free):
+
+1. Confirm the MIT license and the `Velta` copyright-holder line in each
+   `packages/*/LICENSE`.
+2. Create an npm account at npmjs.com (or use an existing one), enable 2FA,
+   then on this machine run `npm login` yourself — credentials never go in
+   chat. Verify with `npm whoami`.
+3. Re-check name availability: `npm view velta-sdk version` (404 = still
+   free). If a name is taken, pick a scoped name (e.g. `@<your-scope>/velta-sdk`)
+   and update `name` + README install lines before publishing.
+4. Optional but recommended: create the public GitHub repo, push `packages/`,
+   add the real `repository` field to each `package.json`
+   (`{"type":"git","url":"git+https://github.com/<owner>/<repo>.git","directory":"packages/sdk"}` etc.),
+   and rebuild the site tarballs (step 6) so the shipped metadata matches.
+5. Publish each package (tests run automatically via `prepublishOnly`):
+
+   ```sh
+   cd packages/sdk && npm publish --dry-run && npm publish --access public
+   cd ../elizaos-plugin && npm publish --dry-run && npm publish --access public
+   cd ../virtuals-game && npm publish --dry-run && npm publish --access public
+   ```
+
+6. Rebuild the site tarballs and manifest, then deploy:
+   `node packages/build-tarballs.mjs` (writes `public/plugins/`, drops
+   tarballs from older versions), verify `/plugins` and
+   `/plugins/manifest.json` on the real domain, and update the "not on npm
+   yet" lines in `packages/*/README.md`, `packages/README.md` and
+   `app/plugins/page.jsx` in the same pass.
+7. Claude Code plugin directory submission additionally needs an icon and a
+   finished, declared privacy policy URL (the MIT LICENSE is already in the
+   tarball; `/privacy` is still a draft). Until then it stays a direct
+   tarball download plus `claude mcp add`.

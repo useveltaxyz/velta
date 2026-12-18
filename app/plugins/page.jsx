@@ -1,5 +1,6 @@
 import manifest from '@/public/plugins/manifest.json';
 import './plugins.css';
+import { SiteNav } from '../site-nav.jsx';
 
 export const metadata = {
   title: 'Velta plugins — The money layer for AI agents.',
@@ -7,7 +8,8 @@ export const metadata = {
 };
 
 export default function Plugins() {
-  return (
+  return (<>
+    <SiteNav current="/plugins" />
     <main className="wrap docs plugins">
       <p className="eb">Velta plugins · {manifest.version}</p>
       <h1>Install Velta, <i>honestly labelled.</i></h1>
@@ -37,9 +39,9 @@ export default function Plugins() {
         <li>A successful completion through these packages with a real Velta key. Live tests used read-only calls only. Your first real call is the proof.</li>
         <li>A full Virtuals GAME agent run — that needs your own GAME API key. The worker and functions were tested with the real GAME SDK.</li>
         <li>An ElizaOS model choosing these actions by itself in conversation. Registration, handler, callback and provider were tested in the real runtime.</li>
-        <li>Any registry listing. These are not on npm, GitHub, a marketplace or Anthropic&apos;s plugin directory yet. Every tarball now carries an MIT LICENSE, but there is no plugin icon yet, and Anthropic&apos;s directory requires one. Publishing to npm also still needs the operator&apos;s own npm account login — the packages are publish-ready, not published.</li>
+        <li>Any registry listing. These are not on npm, a marketplace or Anthropic&apos;s plugin directory yet; the source is on GitHub. Every tarball now carries an MIT LICENSE, but there is no plugin icon yet, and Anthropic&apos;s directory requires one. Publishing to npm also still needs the operator&apos;s own npm account login — the packages are publish-ready, not published.</li>
       </ul>
       <p className="mute foot"><a href="/">← Velta</a> · <a href="/docs">API docs</a> · <a href="/tools">Tools</a> · <a href="/vault">Vault</a></p>
     </main>
-  );
+  </>);
 }

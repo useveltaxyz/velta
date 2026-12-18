@@ -1,0 +1,5 @@
+/* Shared site header (app/site-nav.jsx). Builds on nav.top, .logo and .nl in globals.css. */
+.nl a[aria-current="page"]{color:var(--ink);background:rgba(212,175,122,.10);border-radius:999px}
+.nl .btn{min-height:38px;padding:0 18px;margin-left:6px;color:var(--bg)}
+/* /tools renders its own older header inside the page; the layout's shared one replaces it. */
+.tools-wrap>nav.top{display:none}

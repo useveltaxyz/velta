@@ -1,13 +1,15 @@
 import { apiDocs } from '@/lib/tools-docs';
 import './docs.css';
+import { SiteNav } from '../site-nav.jsx';
 
 export const metadata = { title: 'Velta API docs — The money layer for AI agents.', description: 'API docs for Velta, the money layer for AI agents. Public login, Velta keys and free models are live; top-ups and money balances are not. No fee, ever.' };
 
-const LABEL = { read_only: 'read-only · no account', live: 'Velta account · live free tier' };
+const LABEL = { read_only: 'read-only · no account', live: 'Velta account · live free tier', disabled: 'off by default' };
 
 export default function Docs() {
   const d = apiDocs();
-  return (
+  return (<>
+    <SiteNav current="/docs" />
     <main className="wrap docs">
       <p className="eb">Velta API · {d.version}</p>
       <h1>Docs, <i>honestly labelled.</i></h1>
@@ -18,7 +20,7 @@ export default function Docs() {
       <div className="rows">
         {d.endpoints.map((e) => (
           <section className="card row" key={`${e.method} ${e.path}`}>
-            <p className="sig"><b>{e.method}</b> <code>{e.path}</code> <span className={e.status === 'free_tier' ? 'st' : 'st on'}>{LABEL[e.status]}</span></p>
+            <p className="sig"><b>{e.method}</b> <code>{e.path}</code> <span className={e.status === 'disabled' ? 'st off' : 'st on'}>{LABEL[e.status] || e.status}</span></p>
             <p className="mute">{e.description}</p>
           </section>
         ))}
@@ -74,5 +76,5 @@ export default function Docs() {
       <ul className="notes">{d.limits.map((l) => <li key={l}>{l}</li>)}</ul>
       <p className="mute foot"><a href="/">← Velta</a> · <a href="/app">Account status</a> · <a href="/status">Status</a> · <a href="/vault">Vault</a></p>
     </main>
-  );
+  </>);
 }

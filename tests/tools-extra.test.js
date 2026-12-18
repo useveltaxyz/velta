@@ -166,7 +166,7 @@ test('model compare, cheapest and batch preview stay price-honest', () => {
   assert.equal(modelsCheapest(CATALOG, { input_tokens: 100, output_tokens: 100 }).models[0].id, 'someone/tiny');
   assert.equal(modelsCheapest(CATALOG, { completion_allowlisted: true }).models.every((m) => m.completion_allowlisted), true);
 
-  const batch = routePreviewBatch(CATALOG, { prompts: ['hello there', 'Analyze this code and prove there is no race condition: ```js function f(){}```'] }, {});
+  const batch = routePreviewBatch(CATALOG, { prompts: ['hello there', 'Analyze this code and prove there is no race condition: ```js function f(){}```'] }, { VELTA_PAID_MODELS: '1', VELTA_UPSTREAM_FUNDED: '1' });
   assert.equal(batch.count, 2);
   assert.equal(batch.results[0].tier, 'fast');
   assert.equal(batch.results[1].tier, 'top');

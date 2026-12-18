@@ -42,19 +42,19 @@ test('every shell page exists, uses the shared shell, and is English public copy
     assert.doesNotMatch(PAGES[name], /\b(belum|sudah|kamu|jangan|halaman|kontak)\b/i, name);
   }
   // Header nav stays; the footer link block was removed at febri's order.
-  for (const href of ['/status', '/support', '/tools', '/docs']) {
-    assert.ok(PAGES.shell.includes(`'${href}'`), href);
-  }
+  assert.match(PAGES.shell, /SiteNav/);
   assert.doesNotMatch(PAGES.shell, /sh-foot|There is no token/);
 });
 
 test('no invented contact, entity, jurisdiction, audit, uptime or social account', () => {
   assert.doesNotMatch(ALL, /mailto:|[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
-  assert.doesNotMatch(ALL, /github\.com|twitter\.com|x\.com|discord|telegram|t\.me/i);
+  assert.doesNotMatch(ALL, /twitter\.com|discord|telegram|t\.me/i);
+  assert.match(ALL, /github\.com\/useveltaxyz\/velta/);
+  assert.match(ALL, /x\.com\/usevelta/);
   assert.doesNotMatch(ALL, /\b(Inc\.|Ltd\.?|LLC|GmbH|Pte|PT\.? [A-Z])\b/);
   assert.doesNotMatch(ALL, /governed by the laws|jurisdiction of|courts of/i);
   assert.doesNotMatch(ALL, /99\.\d+\s*%|uptime of|SLA of|SOC ?2|ISO ?27001|audited by|penetration tested by/i);
-  assert.doesNotMatch(ALL, /https?:\/\/(?!<this-host>)/i); // no external address is claimed at all
+  assert.doesNotMatch(ALL.replace(/https:\/\/(github\.com\/useveltaxyz\/velta|x\.com\/usevelta)/g,''), /https?:\/\/(?!<this-host>)/i);
   assert.doesNotMatch(PAGES.support, /no support contact yet/i);
   assert.match(PAGES.security, /No audit, and no reporting channel yet/);
   assert.match(PAGES.status, /no uptime percentage/i);

@@ -16,6 +16,12 @@ export default function Support() {
     <Shell current="/support">
       <p className="eb">Velta support</p>
       <h1>Help, <i>without a help desk.</i></h1>
+      <div className="note">
+        <b>Need a person?</b> Report a bug or ask a question on{' '}
+        <a href="https://github.com/useveltaxyz/velta" target="_blank" rel="noopener noreferrer">GitHub</a>{' '}
+        or message <a href="https://x.com/usevelta" target="_blank" rel="noopener noreferrer">@usevelta</a> on X.
+        Never post a Velta key, password or seed phrase anywhere, including there.
+      </div>
       <h2>Your Velta account</h2>
       <ol>
         <li>Sign in with Google and create a Velta key in the <a href="/app">account console</a>. The key is shown once and stored hashed.</li>
@@ -32,7 +38,7 @@ export default function Support() {
       <pre>{CURL}</pre>
       <ul>
         <li><b>Models:</b> <code>velta/auto</code>, <code>velta/auto:cheap</code>, <code>velta/auto:top</code>, or any allowlisted id in <code>GET /api/v1/models</code>. Auto routing is a plain heuristic over your last user message, not a quality ranking.</li>
-        <li><b>Shape:</b> non-streaming text only. 1 to 50 messages, 20,000 characters each, <code>max_tokens</code> up to 4,096, a 64 KiB body, and only the documented fields — an unknown field is refused rather than ignored.</li>
+        <li><b>Shape:</b> text only, with or without <code>stream: true</code>. 1 to 50 messages, 20,000 characters each, <code>max_tokens</code> up to 4,096, a 64 KiB body, and only the documented fields — an unknown field is refused rather than ignored.</li>
         <li><b>Limits:</b> 10 free requests per account per UTC day, inside shared limits of 20 requests a minute and 50 a day.</li>
         <li><b>Prices:</b> free-tier calls cost $0. Catalog prices are OpenRouter public list prices, cached for ten minutes. Velta takes no fee and adds no markup.</li>
       </ul>
@@ -58,7 +64,7 @@ export default function Support() {
         <li><b>403.</b> The account or model is not allowed for this call, or the operator kill switch is on.</li>
         <li><b>429.</b> A rate limit or your daily free quota. The error says which. Wait a minute; do not retry in a loop.</li>
         <li><b>400, model not in catalog.</b> The id is not in the live catalog with valid text pricing. Models with missing, negative or sentinel pricing are excluded on purpose. Check <code>GET /api/v1/models</code>.</li>
-        <li><b>400, unsupported field or streaming.</b> Send only the documented fields, and omit <code>stream</code> or set it to false.</li>
+        <li><b>400, unsupported field.</b> Send only the documented fields: <code>model</code>, <code>messages</code>, <code>max_tokens</code>, <code>temperature</code>, <code>top_p</code>, <code>stop</code>, <code>seed</code> and <code>stream</code>.</li>
         <li><b>413.</b> Your request body is too large — shorten the conversation. On the web tool, the page itself is over 1 MiB.</li>
         <li><b>503, catalog unavailable.</b> The live model list could not be refreshed and the call fails closed. Try again shortly.</li>
         <li><b>502, upstream.</b> The fixed service behind that call — OpenRouter, a public chain RPC, DexScreener, Cloudflare DNS, Routescan or Frankfurter, depending on the tool — did not answer usefully, or rate-limited Velta (a provider 429 is reported as <code>upstream_rate_limited</code>, with no retry). Velta reports that instead of inventing a number. Public services are rate-limited by their operators and do go down.</li>
@@ -72,7 +78,7 @@ export default function Support() {
         hold a money balance, take a payment, move funds, or prove a
         call on-chain. Public sign-up, Velta keys and free models are live. A Velta vault contract is
         deployed, but public top-up is closed pending external audit: there is no deposit to make,
-        no money balance or payment path open, and no vCREDIT or other token — the
+        no money balance or payment path open, and no vCREDIT or other token — the{' '}
         <a href="/status">status page</a> says so from the server’s own answer, and if that ever
         changes it will change there first. Velta charges no fee and adds no markup, ever.
       </p>

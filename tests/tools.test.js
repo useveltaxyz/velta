@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { queryCatalog, routePreview, sanitizeBroadCatalog } from '../lib/tools-catalog.js';
+import { sanitizeFreeCatalog } from '../lib/policy.js';
 import { extractText, isPublicIp, parseFetchUrl, webFetch } from '../lib/tools-web.js';
 import { base58Bytes, chainBalance, chainStatus, chainTx, decodeAbiString, evmCall, formatUnits, tokenPrice } from '../lib/tools-chain.js';
 import { TOOLS, handleMcp } from '../lib/tools.js';
@@ -56,15 +57,16 @@ test('catalog query filters, sorts and pages, and refuses unknown fields', () =>
   assert.throws(() => queryCatalog(CATALOG, { admin: true }), /Unknown field/);
 });
 
-test('route preview is deterministic, allowlist-only and stores nothing', () => {
-  const simple = routePreview(CATALOG, { prompt: 'hello there' }, {});
+const PAID = { VELTA_PAID_MODELS: '1', VELTA_UPSTREAM_FUNDED: '1' };
+test('route preview is deterministic, allowlist-only and stores nothing (paid models enabled)', () => {
+  const simple = routePreview(CATALOG, { prompt: 'hello there' }, PAID);
   assert.equal(simple.tier, 'fast');
   assert.equal(simple.pick.id, 'mistralai/mistral-small-3.2-24b-instruct');
   assert.equal(simple.stored, false);
   assert.ok(simple.estimated_max_usd > 0);
-  assert.deepEqual(routePreview(CATALOG, { prompt: 'hello there' }, {}), simple);
+  assert.deepEqual(routePreview(CATALOG, { prompt: 'hello there' }, PAID), simple);
 
-  const hard = routePreview(CATALOG, { prompt: 'Analyze this code and prove there is no race condition: ```js function f(){}```' }, {});
+  const hard = routePreview(CATALOG, { prompt: 'Analyze this code and prove there is no race condition: ```js function f(){}```' }, PAID);
   assert.equal(hard.tier, 'top');
   assert.equal(hard.pick.id, 'anthropic/claude-sonnet-4.5');
   assert.equal(hard.pick.completion_allowlisted, true);
@@ -72,10 +74,24 @@ test('route preview is deterministic, allowlist-only and stores nothing', () => 
   assert.equal(hard.catalog_alternatives_by_price[0].id, 'someone/tiny');
   assert.equal(hard.catalog_alternatives_by_price[0].completion_allowlisted, false);
 
-  assert.equal(routePreview(CATALOG, { prompt: 'x', mode: 'cheap' }, {}).tier, 'fast');
+  assert.equal(routePreview(CATALOG, { prompt: 'x', mode: 'cheap' }, PAID).tier, 'fast');
   assert.throws(() => routePreview(CATALOG, { prompt: 'x'.repeat(8001) }, {}), /8000/);
   assert.throws(() => routePreview([], { prompt: 'hi' }, {}), /verified pricing/);
   assert.throws(() => routePreview(CATALOG, { prompt: 'hi', stream: true }, {}), /Unknown field/);
+});
+
+test('route preview on the free tier only picks verified $0 models a free call can use', () => {
+  const FREE = sanitizeFreeCatalog([
+    { id: 'google/gemma-4-26b-a4b-it:free', name: 'Gemma', context_length: 32000, pricing: { prompt: '0', completion: '0', request: '0' } },
+    { id: 'z-ai/glm-5.3:free', name: 'GLM', context_length: 32000, pricing: { prompt: '0', completion: '0', request: '0' } },
+  ]);
+  const simple = routePreview(CATALOG, { prompt: 'hello there' }, {}, FREE);
+  assert.equal(simple.pick.id, 'google/gemma-4-26b-a4b-it:free');
+  assert.equal(simple.estimated_max_usd, 0);
+  const hard = routePreview(CATALOG, { prompt: 'Analyze this code and prove there is no race condition: ```js function f(){}```' }, {}, FREE);
+  assert.equal(hard.tier, 'top');
+  assert.equal(hard.pick.id, 'z-ai/glm-5.3:free');
+  assert.throws(() => routePreview(CATALOG, { prompt: 'hi' }, {}), /verified pricing/);
 });
 
 test('SSRF: public address check covers private, metadata and reserved ranges', () => {

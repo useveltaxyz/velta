@@ -3,7 +3,7 @@
   "site": "https://www.usevelta.xyz",
   "version": "0.2.1",
   "license": "MIT",
-  "published": "Tarballs on Velta's own site only. Not on npm yet, no GitHub repo, no marketplace or plugin-directory listing. Package names inside the tarballs are local install names until an npm publish happens.",
+  "published": "Tarballs on Velta's own site, with source in packages/ of github.com/useveltaxyz/velta. Not on npm yet, and no marketplace or plugin-directory listing. Package names inside the tarballs are local install names until an npm publish happens.",
   "auth": "Read-only tools, MCP and catalog need no account. Chat is either a Velta key on the public free tier (free models) or BYOK on your own OpenRouter key, billed by OpenRouter directly. Velta charges no fee and adds no markup — not now, not later.",
   "not_live": "Public Velta login, keys and free models are live; top-ups, money balance and payments are not live and no money is accepted. Nothing here signs transactions or moves funds.",
   "mcp": {
