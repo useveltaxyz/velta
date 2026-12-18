@@ -54,3 +54,18 @@ test('docs and status put the account first and keep money not live', () => {
   assert.deepEqual(rows.slice(0, 4).map((r) => r.id),
     ['accounts', 'payments', 'custodial', 'vault']);
 });
+
+test('security page states key custody that can be checked on-chain', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const sec = await readFile(new URL('../app/security/page.jsx', import.meta.url), 'utf8');
+  assert.match(sec, /Vault owner: a 2-of-3 Safe/);
+  assert.match(sec, /0xf128e7c11ac38a718b5f404803ae0f937824bc4d/);
+  for (const a of ['0xfdf16061358fa4b9098de253f2d7e73d08836e60', '0x566c2ab1c6dc69c7d8416101bd8e3670cce98625', '0x4e9ddcf5c40c35292aca2a380d0737d7d3da8f51']) assert.ok(sec.includes(a), a);
+  // The hot keys are named as single keys, never folded into the multisig claim.
+  // Who holds the signers is said plainly, so 2-of-3 is not read as independent control.
+  assert.match(sec, /the founder, all three/);
+  assert.match(sec, /not against one person&apos;s decision/);
+  assert.match(sec, /Vault operator: one hot key/);
+  assert.match(sec, /Receipt seals: one hot key/);
+  assert.doesNotMatch(sec, /all (of our|Velta) keys are (in a )?multisig/i);
+});

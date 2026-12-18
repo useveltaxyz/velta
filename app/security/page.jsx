@@ -80,6 +80,35 @@ export default function Security() {
           deposit function is stuck forever. None of this is insured.</li>
       </ul>
 
+      <h2>Who holds which key</h2>
+      <p className="mute">
+        Read every line below yourself on <a href="/tools">/tools</a> with “EVM contract read” on
+        Robinhood Chain: nothing here is asked of you on trust.
+      </p>
+      <ul>
+        <li><b>Vault owner: a 2-of-3 Safe.</b> The vault&apos;s <code>owner()</code> is the Velta Safe{' '}
+          <code>0xf128e7c11ac38a718b5f404803ae0f937824bc4d</code>. Its <code>getThreshold()</code> returns 2 and{' '}
+          <code>getOwners()</code> returns three signers:{' '}
+          <code>0xfdf16061358fa4b9098de253f2d7e73d08836e60</code>,{' '}
+          <code>0x566c2ab1c6dc69c7d8416101bd8e3670cce98625</code> and{' '}
+          <code>0x4e9ddcf5c40c35292aca2a380d0737d7d3da8f51</code>. Every owner action (rotating the
+          operator, changing the daily cap within its hard maximum, the kill switch, withdrawing
+          settled operator costs) needs two of the three to sign. The owner can never move user balances.</li>
+        <li><b>Who holds the three signers today: the founder, all three.</b> So the 2-of-3 guards
+          against one lost or stolen key, not against one person&apos;s decision. Moving signers to
+          independent holders comes before public top-up opens, and that change will be on the{' '}
+          <a href="/changelog">changelog</a> and visible on-chain through <code>getOwners()</code>.</li>
+        <li><b>Vault operator: one hot key.</b> <code>0xE781Ce8577FccE85092C8F324FC071E0d169Fcb6</code> would
+          pre-charge and settle billing holds. It is a single key by design, bounded by each user&apos;s own
+          allowance and the per-user daily cap, and the Safe can revoke it at once. It is not wired to
+          this site while top-up is closed.</li>
+        <li><b>Receipt seals: one hot key.</b> <code>0xfe40ee1de86f7066f75f5eff5dcea5ccfd636362</code> writes
+          the hourly Merkle roots. It holds only gas money and has no power over any balance; a
+          compromised seal key could write a false root, which is why each seal is public and checkable.</li>
+        <li><b>Selectors, if you want to check by hand:</b> <code>owner()</code> 0x8da5cb5b,{' '}
+          <code>getThreshold()</code> 0xe75235b8, <code>getOwners()</code> 0xa0e67e2b.</li>
+      </ul>
+
       <h2>If you think your key leaked</h2>
       <p className="mute">
         Revoke it in the Velta console first — that stops further calls with it — then check your
