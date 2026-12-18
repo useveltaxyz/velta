@@ -14,7 +14,7 @@ export default function Docs() {
       <p className="eb">Velta API · {d.version}</p>
       <h1>Docs, <i>honestly labelled.</i></h1>
       <p className="lede">{d.summary}</p>
-      <p className="mute">This page and <a href="/api/docs"><code>GET /api/docs</code></a> come from the same source, so they cannot disagree. <b>The Velta account endpoints come first because that is the main product. Public login, Velta keys and free models are live;</b> top-ups and money balances are not, and no money is being accepted. Tools, MCP and plugins support the account. Disabled means off in server code.</p>
+      <p className="mute">This page, <a href="/api/docs"><code>GET /api/docs</code></a> and the <a href="/openapi.json">OpenAPI 3.1 spec</a> come from the same source, so they cannot disagree. <b>The Velta account endpoints come first because that is the main product. Public login, Velta keys and free models are live;</b> top-ups and money balances are not, and no money is being accepted. Tools, MCP and plugins support the account. Disabled means off in server code.</p>
 
       <h2>Endpoints</h2>
       <div className="rows">

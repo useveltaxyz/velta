@@ -23,11 +23,15 @@ charges no fee and adds no markup.
 - **Web search** is available through Tavily for agents that need it.
 - Sub-agents with their own limits, an MCP server, and read-only
   tools are included. Calls use your Velta key.
+- **API description.** OpenAPI 3.1 at
+  https://www.usevelta.xyz/openapi.json, generated from the same source as
+  `/docs` and `GET /api/docs`.
 
 Safety properties in code:
 
 - A small model allowlist, text-only messages, strict request fields, no
-  streaming, tools, images or provider passthrough.
+  tools, images or provider passthrough. Streaming settles the exact cost
+  when the stream ends.
 - Verified non-negative catalog pricing. Sentinel, free, incomplete or
   unavailable pricing fails closed.
 - Postgres functions lock rows and atomically reserve a conservative maximum
