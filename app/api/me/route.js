@@ -1,4 +1,5 @@
-import { balanceFor, requireUser, db, fail, status, fromMicro, sessionUid, isOperator } from '@/lib/core';
+import { balanceFor, requireUser, db, fail, status, fromMicro, sessionUid, isOperator, holderStore } from '@/lib/core';
+import { holderConfig, holderDailyLimit } from '@/lib/holder';
 import { FREE_LIMITS } from '@/lib/policy';
 export const dynamic = 'force-dynamic';
 const m = (x) => (x == null ? null : fromMicro(x));
@@ -30,7 +31,9 @@ export async function GET(req) {
         id: u.id, email: u.email, name: u.name, picture: u.picture, balance: m(u.balance),
         status: u.status, isOperator: isOperator(u.email),
         today: m(me?.today_used || 0),
-        freeToday: Number(fq?.count || 0), freeDailyLimit: FREE_LIMITS.perAccountPerDay,
+        freeToday: Number(fq?.count || 0), freeDailyLimit: holderConfig(process.env).enabled
+          ? await holderDailyLimit(u.id, { store: await holderStore() })
+          : FREE_LIMITS.perAccountPerDay,
       },
       keys: keys.map((k) => ({
         ...k, cap: m(k.cap), daily_cap: m(k.daily_cap), spent: m(k.spent),

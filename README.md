@@ -78,6 +78,21 @@ If `VELTA_ALLOWED_MODELS` is set, every tier model you want usable must also
 be in that allowlist. Do not add Stripe, treasury, wallet or USDC variables;
 those features are intentionally hard-disabled.
 
+$VELTA holder tier (off unless both of the first two are set):
+
+```text
+VELTA_HOLDER_TIER=1
+VELTA_HOLDER_MIN=1000          # whole $VELTA tokens a linked wallet must hold
+VELTA_HOLDER_DAILY=30          # free requests per day for holders (11-50)
+VELTA_HOLDER_HOLD_HOURS=24     # how long the balance must be held first
+VELTA_HOLDER_RECHECK_HOURS=6   # how often the balance is re-read
+```
+
+Linking is a signature only (no transaction, no gas); Velta reads the
+balance of the official contract and moves nothing. One wallet per account.
+If the balance cannot be read, the account gets the normal free limit. The
+holder limit cannot exceed the shared free-model pool of 50 requests a day.
+
 ## Operator steps
 
 1. **Neon:** create a new Neon project and database for this beta. Copy the

@@ -14,6 +14,7 @@ const LIVE = [
 ];
 const NEXT = [
   ['Paid models (400+)', 'Built and switched off. Opens when the upstream model account is funded.'],
+  ['$VELTA holder tier', 'Built and switched off. Holding $VELTA in a linked wallet would raise the daily free-request limit after a holding period. Linking is a signature only: no transaction, no gas, nothing moved; Velta only reads the balance.'],
   ['One balance', 'Top-ups into the USDG vault on Robinhood Chain. The vault is deployed and source-verified but not yet externally audited; top-ups open only after that audit.'],
 ];
 const DESIGN = [

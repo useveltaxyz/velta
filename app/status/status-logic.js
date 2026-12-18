@@ -49,6 +49,7 @@ export function buildStatusPayload(config) {
       onchain_records: false,
       streaming: config.streamingEnabled === true,
       web_search: config.webSearchEnabled === true,
+      holder_tier: config.holderTierEnabled === true,
     },
   };
 }
@@ -215,6 +216,9 @@ export function componentStates(status) {
     ['onchain', 'On-chain records and receipts', 'The Velta vault has been tested end to end on-chain by the operator (deposit, allowance, charge, settle, withdraw). Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee. Billing is fail-closed, so no public call records are being written.'],
     ['streaming', 'Streaming completions', streamingDetail],
     ['search', 'Web search', searchDetail],
+    ['holder', '$VELTA holder tier', f0.holder_tier === true
+      ? 'Holding $VELTA in a linked wallet raises the daily free-request limit after a holding period. Linking is a signature only: no transaction, no gas, nothing moved; Velta only reads the balance.'
+      : 'Built and switched off. When it is on, holding $VELTA in a linked wallet raises the daily free-request limit. Read-only: no transaction, nothing moved.'],
   ];
   if (!isObj(status) || !isObj(status.features)) {
     return rows.map(([id, name, detail]) => ({
@@ -232,6 +236,7 @@ export function componentStates(status) {
     onchain: f.onchain_records,
     streaming: f.streaming,
     search: f.web_search,
+    holder: f.holder_tier,
   };
   return rows.map(([id, name, detail]) => {
     if (typeof on[id] !== 'boolean') return { id, name, state: 'unknown', detail };
