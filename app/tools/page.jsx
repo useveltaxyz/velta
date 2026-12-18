@@ -324,7 +324,7 @@ export default function Tools() {
 
       <section className="card box tools-mcp" id="mcp">
         <div className="tools-status-head">
-          <div><h3>MCP server</h3><p className="tools-note">Stateless JSON-RPC 2.0 over HTTP. {mcpTools.length || Object.keys(EXAMPLES).length} read-only tools, no account or key. MCP never accepts a model API key; model calls run on the <a href="/app">Velta account</a>.</p></div>
+          <div><h3>MCP server</h3><p className="tools-note">Stateless JSON-RPC 2.0 over HTTP. {mcpTools.length || Object.keys(EXAMPLES).length} read-only tools, no account or key. Send your <a href="/app">Velta key</a> as a bearer token and the same server also calls models and manages your agent's sub-agents, inside every limit.</p></div>
           <span className={`st ${mcpTools.length ? 'on' : 'off'}`}>{mcpTools.length ? `${mcpTools.length} tools live` : 'Checking…'}</span>
         </div>
         <div className="addr"><span>{endpoint}</span><button className="sbtn" onClick={() => copy('endpoint', endpoint)}>{copied === 'endpoint' ? 'Copied' : 'Copy'}</button></div>
@@ -348,7 +348,7 @@ export default function Tools() {
             <pre className="tools-result">{configs.cursor}</pre>
           </div>
         </div>
-        <p className="tools-note">Rate limits are per IP and per tool. MCP never accepts an OpenRouter key, calls a model, moves funds, or signs anything. Full schemas are in <a href="/docs">the docs</a>.</p>
+        <p className="tools-note">Rate limits are per IP and per tool. MCP never asks for an OpenRouter key or a wallet, and nothing over MCP signs a transaction or moves money off Velta. Full schemas are in <a href="/docs">the docs</a>.</p>
       </section>
     </main>
   </>;

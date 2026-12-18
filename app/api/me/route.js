@@ -41,6 +41,7 @@ export async function GET(req) {
         per_pay: m(a.per_pay), status: a.status, spent: m(a.spent), earned: m(a.earned),
         receipts: a.receipts, public: a.public, created_at: a.created_at,
         parent_agent_id: a.parent_agent_id, depth: a.depth, today: m(a.today_used),
+        allowed_models: a.allowed_models || null,
       })),
       ledger: ledger.map((l) => ({ ...l, amount: m(l.amount) })),
       receipts: receipts.map((r) => ({ ...r, cost: m(r.cost) })),

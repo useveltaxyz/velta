@@ -285,5 +285,6 @@ test('registry: 22 read-only tools, closed schemas, no search or model call, doc
   const off = d.disabled.map((x) => x.feature).join(' ');
   assert.match(off, /Address history on Robinhood/);
   assert.match(off, /Async jobs/);
-  assert.match(off, /ask_model/);
+  assert.doesNotMatch(off, /ask_model/);
+  assert.match(d.endpoints.find((e) => e.path === '/api/mcp').description, /velta_ask_model/);
 });

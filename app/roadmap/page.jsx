@@ -1,0 +1,56 @@
+import { Shell } from '../status/shell.jsx';
+import '../status/shell.css';
+
+export const metadata = {
+  title: 'Velta roadmap — The money layer for AI agents.',
+  description: 'What Velta has live, what is built and switched off, and what is still only a design. Nothing on this page can be bought.',
+};
+
+const LIVE = [
+  ['Velta keys and velta/auto', 'One OpenAI-compatible key, free models today, routing per request.'],
+  ['Agents and sub-agents', 'Budgets, daily caps, per-call limits, model allowlists, pause and a loop breaker, enforced in the database on every call.'],
+  ['Account tools over MCP', 'With a Velta key, agents call models and create, fund and pause their own sub-agents.'],
+  ['Receipts', 'Every call writes a receipt with model, tokens and cost. Hourly on-chain seals switch on with the operator seal wallet.'],
+];
+const NEXT = [
+  ['Paid models (400+)', 'Built and switched off. Opens when the upstream model account is funded.'],
+  ['One balance', 'Top-ups into the audited USDG vault on Robinhood Chain. Opens only after the external audit.'],
+];
+const DESIGN = [
+  ['Credit token', 'A credit that would be minted only 1:1 against USDG locked in the vault and burned when spent. Design only: it does not exist, has no address and cannot be bought.'],
+  ['Vault yield', 'Idle USDG lent to a third-party market, with the interest paid as AI credits. Design only: it needs its own audit and legal review first, and it may never ship.'],
+];
+
+const List = ({ rows, tag, cls }) => (
+  <div className="rows">
+    {rows.map(([t, d]) => (
+      <section className="card row" key={t}>
+        <p className="sig"><b>{t}</b> <span className={`st ${cls}`}>{tag}</span></p>
+        <p className="mute">{d}</p>
+      </section>
+    ))}
+  </div>
+);
+
+export default function Roadmap() {
+  return (
+    <Shell current="/roadmap">
+      <p className="eb">Velta roadmap</p>
+      <h1>Live, next, <i>and only on paper.</i></h1>
+      <p className="lede">
+        What works today, what is built but switched off, and what is still only a design.
+        <b> Nothing on this page can be bought today.</b> Nothing here is investment advice.
+      </p>
+      <h2>Live</h2>
+      <List rows={LIVE} tag="live" cls="on" />
+      <h2>Next</h2>
+      <List rows={NEXT} tag="built, off" cls="" />
+      <h2>Design only</h2>
+      <List rows={DESIGN} tag="not live" cls="off" />
+      <p className="mute">
+        The <a href="/status">status page</a> reports what the server itself says is switched on. If
+        anything here changes, it changes there first.
+      </p>
+    </Shell>
+  );
+}

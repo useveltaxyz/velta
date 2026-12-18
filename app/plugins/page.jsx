@@ -18,7 +18,7 @@ export default function Plugins() {
       <p className="mute">Machine-readable copy of this page, with SHA-256 for every tarball: <a href="/plugins/manifest.json"><code>GET /plugins/manifest.json</code></a>.</p>
 
       <h2>MCP, no install at all</h2>
-      <p className="mute">{manifest.mcp.tools} read-only tools at <code>{manifest.mcp.url}</code> — {manifest.mcp.transport}, auth: {manifest.mcp.auth}. Model catalog, route preview, public web fetch, and chain reads. No model calls, no writes, and no web-search MCP tool (REST search at POST /api/search is env-gated and off by default).</p>
+      <p className="mute">{manifest.mcp.tools} read-only tools at <code>{manifest.mcp.url}</code> — {manifest.mcp.transport}, auth: {manifest.mcp.auth}. Model catalog, route preview, public web fetch, and chain reads. Without a key: no model calls and no writes. With your Velta key as a bearer token: model calls and sub-agent management, inside your limits. No web-search MCP tool (REST search at POST /api/search is env-gated and off by default).</p>
       <pre>{`claude mcp add --transport http velta ${manifest.mcp.url}`}</pre>
 
       <h2>Tarballs</h2>

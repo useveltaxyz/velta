@@ -187,20 +187,34 @@ function Keys({ d, act }) {
     </tbody></table> : <div className="empty">No keys yet.</div>}</div></div></>);
 }
 
+function AgentLimits({ a, act, done }) {
+  const [v, setV] = useState({ daily_cap: String(a.daily_cap || 0), per_pay: String(a.per_pay || 0), allowed_models: (a.allowed_models || []).join(', ') });
+  const save = async (e) => { e.preventDefault(); const r = await act(() => api('/api/agents', 'PATCH', { id: a.id, action: 'limits', daily_cap: v.daily_cap, per_pay: v.per_pay, allowed_models: v.allowed_models.trim() ? v.allowed_models : null }), 'Limits saved'); if (r) done(); };
+  return (<form className="f" onSubmit={save} style={{ marginTop: 12 }}>
+    <label>Daily cap (0 = {a.parent_agent_id ? 'inherit parent' : 'none'})<input type="number" min="0" step="0.01" value={v.daily_cap} onChange={(e) => setV({ ...v, daily_cap: e.target.value })} /></label>
+    <label>Max per call (0 = {a.parent_agent_id ? 'inherit parent' : 'none'})<input type="number" min="0" step="0.0001" value={v.per_pay} onChange={(e) => setV({ ...v, per_pay: e.target.value })} /></label>
+    <label>Allowed models (empty = any)<input value={v.allowed_models} onChange={(e) => setV({ ...v, allowed_models: e.target.value })} placeholder="comma separated model ids" /></label>
+    <button className="btn p">Save limits</button></form>);
+}
+
 function Agents({ d, act }) {
-  const [f, setF] = useState({ name: '', daily_cap: '1', parent_agent_id: '' });
+  const [f, setF] = useState({ name: '', daily_cap: '1', per_pay: '', allowed_models: '', parent_agent_id: '' });
   const [amt, setAmt] = useState({});
+  const [edit, setEdit] = useState(null);
   const add = async (e) => { e.preventDefault(); const r = await act(() => api('/api/agents', 'POST', f), (r) => `Agent added as #${r.num}`); if (r) setF({ ...f, name: '' }); };
   return (<><h2>Agents</h2><p className="d">Each agent has its own budget and limits, allocated from your credits. Bind a key to an agent in API keys so its calls spend the agent's budget.</p>
     <div className="card box"><h3>New agent</h3><form className="f" onSubmit={add}>
       <label>Name<input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} maxLength={32} placeholder="e.g. researcher-01" required /></label>
       <label>Parent agent<select value={f.parent_agent_id} onChange={(e) => setF({ ...f, parent_agent_id: e.target.value })}><option value="">None (top-level agent)</option>{d.agents.filter((a) => (a.depth || 1) < 3).map((a) => <option key={a.id} value={a.id}>Sub-agent of {a.name}</option>)}</select></label>
       <label>Daily cap (credits, 0 = {f.parent_agent_id ? 'inherit parent' : 'none'})<input type="number" min="0" step="0.01" value={f.daily_cap} onChange={(e) => setF({ ...f, daily_cap: e.target.value })} /></label>
+      <label>Max per call (credits, 0 = {f.parent_agent_id ? 'inherit parent' : 'none'})<input type="number" min="0" step="0.0001" value={f.per_pay} onChange={(e) => setF({ ...f, per_pay: e.target.value })} placeholder="0" /></label>
+      <label>Allowed models (comma separated, empty = any)<input value={f.allowed_models} onChange={(e) => setF({ ...f, allowed_models: e.target.value })} placeholder="e.g. z-ai/glm-5.3:free" /></label>
       <button className="btn p">Add agent</button></form>
-      <p style={{ color: 'var(--mute)', fontSize: 13.5, marginTop: 10 }}>A sub-agent's budget comes out of its parent's budget, its spend counts against every parent's daily cap and the account daily cap, and pausing a parent pauses the whole subtree. No agent can raise its own limits.</p></div>
+      <p style={{ color: 'var(--mute)', fontSize: 13.5, marginTop: 10 }}>A sub-agent's budget comes out of its parent's budget, its spend counts against every parent's daily cap and the account daily cap, its per-call limit and model allowlist can only narrow its parent's, and pausing a parent pauses the whole subtree. Repeating the same step 20 times in 10 minutes trips the loop breaker. No agent can raise its own limits; an agent key can create and fund its own sub-agents over MCP.</p></div>
     {d.agents.length ? <div className="agents">{d.agents.map((a) => <div key={a.id} className="card ag">
       <div className="h"><div><b>{a.name}</b><div style={{ fontSize: 13, color: 'var(--mute)' }}>#{a.num} · {LEVELS[lvl(a)]} · {a.public ? 'public record' : 'private'}{a.parent_agent_id ? ` · sub-agent of ${d.agents.find((x) => x.id === a.parent_agent_id)?.name || '?'}` : ''}</div></div><span className={'st ' + (a.status === 'active' ? 'on' : 'off')}>{a.status}</span></div>
       <dl><div><dt>Budget</dt><dd>{usd(a.budget)}</dd></div><div><dt>Spent</dt><dd>{usd(a.spent)}</dd></div><div><dt>Receipts</dt><dd>{a.receipts}</dd></div></dl>
+      <div style={{ fontSize: 12.5, color: 'var(--mute)', marginBottom: 6 }}>Per call {a.per_pay ? `≤ ${usd(a.per_pay)}` : 'no limit'} · Models {a.allowed_models?.length ? a.allowed_models.join(', ') : 'any callable'}</div>
       <div style={{ fontSize: 12.5, color: 'var(--mute)', display: 'flex', justifyContent: 'space-between' }}><span>Today {usd(a.today)}{a.daily_cap ? ` of ${usd(a.daily_cap)}` : ''}</span><span>credits, no cash value</span></div>
       <div className="meter"><s style={{ width: Math.min(100, a.daily_cap ? a.today / a.daily_cap * 100 : 0) + '%' }} /></div>
       <div className="f" style={{ gridTemplateColumns: '1fr auto auto', marginBottom: 10 }}><input type="number" min="0" step="0.01" placeholder="Amount" aria-label="Amount" value={amt[a.id] || ''} onChange={(e) => setAmt({ ...amt, [a.id]: e.target.value })} />
@@ -208,7 +222,9 @@ function Agents({ d, act }) {
         <button className="sbtn" onClick={() => act(() => api('/api/agents', 'PATCH', { id: a.id, action: 'withdraw', amount: amt[a.id] }), 'Returned to your credits')}>Return</button></div>
       <span className="mini"><button onClick={() => act(() => api('/api/agents', 'PATCH', { id: a.id, action: 'status', status: a.status === 'active' ? 'paused' : 'active' }))}>{a.status === 'active' ? 'Pause' : 'Resume'}</button>
         <button onClick={() => act(() => api('/api/agents', 'PATCH', { id: a.id, action: 'public', public: !a.public }))}>{a.public ? 'Make private' : 'Make public'}</button>
-        <button className="dg" onClick={() => confirm(`Close ${a.name}? Its budget of ${usd(a.budget)} returns to ${a.parent_agent_id ? 'its parent agent' : 'your credits'} and its keys are revoked permanently. Sub-agents must be closed first.`) && act(() => api('/api/agents', 'DELETE', { id: a.id }), 'Agent closed')}>Close</button></span></div>)}</div>
+        <button onClick={() => setEdit(edit === a.id ? null : a.id)}>{edit === a.id ? 'Hide limits' : 'Limits'}</button>
+        <button className="dg" onClick={() => confirm(`Close ${a.name}? Its budget of ${usd(a.budget)} returns to ${a.parent_agent_id ? 'its parent agent' : 'your credits'} and its keys are revoked permanently. Sub-agents must be closed first.`) && act(() => api('/api/agents', 'DELETE', { id: a.id }), 'Agent closed')}>Close</button></span>
+      {edit === a.id && <AgentLimits a={a} act={act} done={() => setEdit(null)} />}</div>)}</div>
       : <div className="card box empty">No agents yet.</div>}</>);
 }
 

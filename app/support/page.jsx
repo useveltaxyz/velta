@@ -50,8 +50,8 @@ export default function Support() {
         blocks, balances, transactions, contract reads, token info, ENS and DEX prices, and small
         utilities such as hashing, unit and daily fiat reference conversion and time — in the
         browser at <a href="/tools">/tools</a>, over REST at <code>POST /api/tools/&lt;name&gt;</code>,
-        or as an MCP server at <code>POST /api/mcp</code>. No account, no key: the MCP server does not
-        read or use one. The <a href="/docs">docs</a> are generated from the tool registry itself, so
+        or as an MCP server at <code>POST /api/mcp</code>. No account or key needed for these; send your Velta key as a bearer token and
+        MCP adds account tools for model calls and sub-agents, inside your limits. The <a href="/docs">docs</a> are generated from the tool registry itself, so
         they are the current list, with schemas and per-tool limits; this page is not. Read-only means read-only: no
         signing, no sending, no swaps, no search. A fetched page is untrusted data, not instructions,
         a DEX price comes with its liquidity because a thin pool is not a market price, and fiat conversion is a daily central-bank reference rate with its date, not a live quote. Address history only exists where a keyless source does — Ethereum and Solana — and the other chains are refused by name.
