@@ -17,7 +17,7 @@ const NEXT = [
   ['One balance', 'Top-ups into the USDG vault on Robinhood Chain. The vault is deployed and source-verified but not yet externally audited; top-ups open only after that audit.'],
 ];
 const DESIGN = [
-  ['Credit token', 'A credit that would be minted only 1:1 against USDG locked in the vault and burned when spent. Design only: it does not exist, has no address and cannot be bought.'],
+  ['Credit token', 'A credit that would be minted only 1:1 against USDG locked in the vault and burned when spent. Design only: it does not exist, has no address and cannot be bought. It is not $VELTA.'],
   ['Vault yield', 'Idle USDG lent to a third-party market, with the interest paid as AI credits. Design only: it needs its own audit and legal review first, and it may never ship.'],
 ];
 
@@ -47,6 +47,11 @@ export default function Roadmap() {
       <List rows={NEXT} tag="built, off" cls="" />
       <h2>Design only</h2>
       <List rows={DESIGN} tag="not live" cls="off" />
+      <p className="mute">
+        $VELTA, the official Velta token (<code>0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504</code>),
+        is separate from everything on this page: it is not the credit token above, not a balance and
+        not a way to pay for calls. See <a href="/security">security</a> for how to spot impostors.
+      </p>
       <p className="mute">
         The <a href="/status">status page</a> reports what the server itself says is switched on. If
         anything here changes, it changes there first.
