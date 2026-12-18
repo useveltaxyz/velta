@@ -93,3 +93,15 @@ test('hey: registered as a read-only tool and callable through the registry', as
   const out = await callTool('velta_hey_builder', { address: ADDR }, { fetchFn: reply(200, CARD), noCache: true, env: {} });
   assert.equal(out.source, 'HEY Research Lab');
 });
+
+test('hey: /tools panel follows HEY rules of use', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const page = await readFile(new URL('../app/tools/page.jsx', import.meta.url), 'utf8');
+  const card = page.slice(page.indexOf('function HeyCard'), page.indexOf('function Panel'));
+  assert.match(card, /value\.project_link/); // always links HEY
+  assert.match(card, /'Not measured'/); // null count is never shown as zero
+  assert.match(card, /activity_applies_to_token === false/); // no project on a mismatch
+  assert.match(card, /value\.note/); // the not-a-verdict note is shown
+  assert.doesNotMatch(card, /\b(safe|unsafe|risky|scam|rug|score|grade)\b/i);
+  assert.match(page, /runTool\('hey', 'velta_hey_builder'/);
+});

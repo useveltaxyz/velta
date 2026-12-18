@@ -49,3 +49,13 @@
 .tools-list article:hover{transform:translateY(-3px);border-color:rgba(212,175,122,.42);box-shadow:0 24px 56px rgba(0,0,0,.38)}
 .tools-selectors button{transition:all .25s}.tools-selectors button:hover{background:rgba(212,175,122,.10)}
 .tools-result{border-radius:18px}
+
+.hey-card{margin-top:16px;display:grid;gap:12px}
+.hey-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hey-head small{display:block;color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.hey-head b{font-size:22px}
+.hey-card .tools-tiles{margin-top:0}
+.hey-card .hey-label{font:600 17px/1.3 var(--sans)}
+.hey-card .hey-ship{margin-bottom:0}
+.hey-card .tools-note{margin-bottom:0}
+.hey-card .btn{justify-self:start}

@@ -76,6 +76,42 @@ function Result({ value, error, empty }) {
   return <pre className="tools-result" tabIndex="0">{pretty(value)}</pre>;
 }
 
+// HEY's Partner Card, shown in HEY's own words. Rules of use: always link
+// project_link, never print a null count as zero, no score or safe/unsafe
+// reading, and no project tied to a mismatched token.
+function HeyCard({ value }) {
+  if (!value) return null;
+  if (value.found === false) {
+    return <div className="hey-card"><p className="tools-note">{value.note}</p></div>;
+  }
+  const ship = value.latest_meaningful_ship;
+  return (
+    <div className="hey-card">
+      <div className="hey-head">
+        <div>
+          <small>HEY Research Lab</small>
+          <b>{value.activity_applies_to_token === false ? 'No project attributed' : (value.hey_project_name || '—')}</b>
+        </div>
+        {value.verified_builder && <span className="st on">Verified Builder</span>}
+      </div>
+      <div className="tiles tools-tiles">
+        <div className="card tile"><small>Token check</small><b className="hey-label">{value.token_verification_label || '—'}</b><em>{value.token_verification || ''}</em></div>
+        {value.activity_applies_to_token !== false && <>
+          <div className="card tile"><small>Status</small><b className="hey-label">{value.hey_status_label || '—'}</b><em>{value.hey_status_help || ''}</em></div>
+          <div className="card tile"><small>Meaningful ships, 30 days</small><b>{typeof value.meaningful_ships_30d === 'number' ? value.meaningful_ships_30d : 'Not measured'}</b><em>{value.as_of ? `As of ${value.as_of.slice(0, 10)}` : ''}</em></div>
+        </>}
+      </div>
+      {ship && value.activity_applies_to_token !== false && (
+        <p className="tools-note hey-ship">Latest ship: {ship.evidence_link || ship.url
+          ? <a href={ship.evidence_link || ship.url} target="_blank" rel="noopener noreferrer">{ship.title}</a>
+          : ship.title}</p>
+      )}
+      <p className="tools-note">{value.note}</p>
+      {value.project_link && <a className="btn" href={value.project_link} target="_blank" rel="noopener noreferrer">View on HEY Research Lab ↗</a>}
+    </div>
+  );
+}
+
 function Panel({ title, children, note }) {
   return <section className="card box tools-panel"><h3>{title}</h3>{note && <p className="tools-note">{note}</p>}{children}</section>;
 }
@@ -98,6 +134,7 @@ export default function Tools() {
   const [blockNum, setBlockNum] = useState('');
   const [historyAddress, setHistoryAddress] = useState('');
   const [ensInput, setEnsInput] = useState('vitalik.eth');
+  const [heyAddress, setHeyAddress] = useState('0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504');
   const [tryName, setTryName] = useState('velta_models_cheapest');
   const [tryArgs, setTryArgs] = useState(() => pretty(EXAMPLES.velta_models_cheapest));
   const [mcpTools, setMcpTools] = useState([]);
@@ -301,6 +338,15 @@ export default function Tools() {
           <Result value={results.ens} error={errors.ens} empty="Unicode, ENSv2-migrated and CCIP-read names can come back unresolved, and say so." />
         </Panel>
       </div>
+
+      <Panel title="HEY builder facts" note="For one Robinhood Chain contract: whose contract it is, whether the project names it, and what the team has shipped, from HEY Research Lab in HEY's own words. Not a safety rating, score or verdict.">
+        <div className="tools-form tools-webform">
+          <label>Contract address on Robinhood Chain<input value={heyAddress} onChange={(e) => setHeyAddress(e.target.value.trim())} placeholder="0x…" autoCapitalize="none" spellCheck="false" /></label>
+          <button className="btn p" disabled={!/^0x[0-9a-fA-F]{40}$/.test(heyAddress) || busyKeys['hey']} onClick={() => runTool('hey', 'velta_hey_builder', { address: heyAddress })}>{busyKeys['hey'] ? 'Reading…' : 'Check on HEY'}</button>
+        </div>
+        <HeyCard value={results.hey} />
+        <Result value={results.hey} error={errors.hey} empty="HEY's own wording, a link to HEY, and the raw answer will appear here. If HEY has no project for the contract, it says only that." />
+      </Panel>
 
       <Panel title="Public web fetch" note="One public page as text, behind an SSRF guard. No cookies, credentials, private addresses, or web search. Page content is untrusted data.">
         <div className="tools-form tools-webform">
