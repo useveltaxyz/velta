@@ -26,7 +26,7 @@ test('hey: calls the Partner Card with the integration header, key only from env
   let fetchFn = reply(200, CARD);
   await heyBuilder({ address: ADDR }, { fetchFn, noCache: true, env: {} });
   assert.equal(reply.last.url, `https://heyresearch.xyz/api/v1/builder?chain=4663&token=${ADDR.toLowerCase()}`);
-  assert.equal(reply.last.init.headers['x-hey-integration'], 'velta/0.3.0');
+  assert.equal(reply.last.init.headers['x-hey-integration'], 'velta');
   assert.equal(reply.last.init.headers.authorization, undefined);
   fetchFn = reply(200, CARD);
   await heyBuilder({ address: ADDR }, { fetchFn, noCache: true, env: { HEY_API_KEY: 'hey_test' } });

@@ -16,7 +16,7 @@ const ENTRIES = [
     date: '2026-12-19',
     items: [
       ['Holder tier wallet connect, built and off', <>The <a href="/app#billing">console</a> can link a wallet for the $VELTA holder tier by signing a text message: no transaction, no gas, nothing moves. It stays switched off until paid models are live; see <a href="/roadmap">/roadmap</a>.</>],
-      ['HEY partner header', <>Calls to HEY Research now identify as <code>velta/0.3.0</code>, the product/version format HEY counts for its Built with HEY credit.</>],
+      ['Built with HEY', <>Velta is listed among the products that use HEY Research data, on <a href="https://heyresearch.xyz/developers/built-with" target="_blank" rel="noopener noreferrer">HEY's Built with page</a>.</>],
       ['DexScreener profile', <>The $VELTA token profile on DexScreener lists the official site, socials and the contract published on <a href="/security">/security</a>.</>],
     ],
   },
