@@ -239,6 +239,7 @@ function FreeTier({ d, act }) {
     <div className="tiles"><Tile l="Free requests today" v={`${d.user.freeToday ?? 0} / ${d.user.freeDailyLimit ?? 10}`} e="resets 00:00 UTC" a /><Tile l="Balance (test credits)" v={usd(d.balance?.available_usd ?? d.user.balance)} e="available · no cash value" /><Tile l="Reserved" v={usd(d.balance?.reserved_usd ?? 0)} e="held by in-flight calls, remainder refunded" /><Tile l="Spent today" v={usd(d.balance?.spent_today_usd ?? d.user.today ?? 0)} e={d.balance?.account_daily_cap_usd ? `of ${usd(d.balance.account_daily_cap_usd)} daily cap · fee $0` : 'fee $0'} /></div>
     <div className="card box"><h3>Top-ups are not live</h3><p style={{ color: 'var(--mute)' }}>There is no deposit address, card checkout or money balance yet, and no money is being accepted. The balance above is operator-issued test credits with no cash value: they cannot be bought, transferred or cashed out. When a call runs, Velta reserves the maximum cost, settles the exact upstream cost with no fee or markup, and refunds the rest of the hold. Paid models stay off until the upstream account is funded and the operator enables them.</p></div>
     <div className="card box"><h3>How the free tier works</h3><p style={{ color: 'var(--mute)' }}>Free calls use verified $0 models only, Velta takes no fee and nothing is deducted, even at a $0.00 credit balance. Each account gets 10 free requests per UTC day and up to 5 live keys, inside shared limits of 20 requests a minute and 50 a day across Velta. When your daily quota runs out, wait for 00:00 UTC. Top-ups, money balances, card, wallet and cross-account payments are not live.</p></div>
+    <Holder say={act} />
     {d.user.isOperator && <div className="card box"><h3>Operator: grant test credits (simulation only)</h3><p style={{ color: 'var(--mute)', marginBottom: 12 }}>Grant up to 25 test credits (no cash value) to an account that has signed in. A unique reference (8–120 letters, digits, dots, dashes or underscores) is required, so the same grant can never be credited twice.</p>
       <form className="f" onSubmit={grant}>
         <label>Email<input type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} placeholder="tester@example.com" required /></label>
@@ -246,6 +247,68 @@ function FreeTier({ d, act }) {
         <label>Reference<input value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} placeholder="e.g. grant-dec-01" required /></label>
         <button className="btn p">Grant credits</button></form></div>}
     <div className="card box"><h3>Activity</h3><Activity rows={d.ledger} /></div></>);
+}
+
+// $VELTA holder tier. Linking only asks the wallet to sign a text message:
+// no transaction, no gas, nothing moves. Velta only reads the balance.
+const HOLDER_WHY = {
+  no_wallet: 'No wallet linked yet.',
+  below_minimum: 'The linked wallet holds less than the minimum, so the normal free limit applies.',
+  holding_period: 'Balance is above the minimum. The higher limit starts once it has been held for the full holding period.',
+  holder: 'Holder tier active.',
+};
+const short = (a) => a ? a.slice(0, 6) + '…' + a.slice(-4) : '';
+const toHex = (t) => '0x' + Array.from(new TextEncoder().encode(t), (b) => b.toString(16).padStart(2, '0')).join('');
+
+function Holder({ say }) {
+  const [h, setH] = useState(null), [busy, setBusy] = useState(''), [err, setErr] = useState('');
+  const refresh = useCallback(async () => { try { setH(await api('/api/holder')); } catch (e) { setH({ error: e.message }); } }, []);
+  useEffect(() => { refresh(); }, [refresh]);
+  if (!h) return null;
+  const cfg = h.config || {};
+  if (h.error || !cfg.enabled) {
+    return (<div className="card box"><h3>$VELTA holder tier</h3><p style={{ color: 'var(--mute)' }}>Built and switched off. When it is on, you can link a wallet that holds $VELTA for a higher daily free limit. Linking only signs a text message: no transaction, no gas, and nothing leaves your wallet. The token is not a balance, not a credit and not a way to pay for calls. See <a href="/roadmap">/roadmap</a>.</p></div>);
+  }
+  const link = async () => {
+    setErr('');
+    const eth = typeof window !== 'undefined' ? window.ethereum : null;
+    if (!eth?.request) { setErr('No browser wallet found. Open this page in a browser with a wallet extension, such as MetaMask or Rabby.'); return; }
+    try {
+      setBusy('Waiting for your wallet…');
+      const [address] = await eth.request({ method: 'eth_requestAccounts' });
+      if (!address) throw new Error('The wallet did not share an address.');
+      const n = await api('/api/holder/nonce', 'POST', { address });
+      setBusy('Sign the message in your wallet. It sends no transaction.');
+      const signature = await eth.request({ method: 'personal_sign', params: [toHex(n.message), address] });
+      setBusy('Checking your $VELTA balance…');
+      await api('/api/holder/link', 'POST', { nonce: n.nonce, signature });
+      await say(async () => true, 'Wallet linked');
+      await refresh();
+    } catch (e) {
+      setErr(e?.code === 4001 ? 'Cancelled in the wallet. Nothing was linked.' : (e?.message || 'Linking failed.'));
+    } finally { setBusy(''); }
+  };
+  const unlink = async () => {
+    if (!confirm('Unlink this wallet? Your daily limit goes back to the normal free limit.')) return;
+    setErr('');
+    try { await api('/api/holder', 'DELETE'); await say(async () => true, 'Wallet unlinked'); await refresh(); } catch (e) { setErr(e.message); }
+  };
+  const x = h.holder || {};
+  return (<div className="card box"><h3>$VELTA holder tier</h3>
+    <p style={{ color: 'var(--mute)' }}>Hold at least {Number(cfg.min_tokens).toLocaleString('en-US')} $VELTA for {cfg.hold_hours} hours to raise your free limit from {cfg.free_daily_limit} to {cfg.holder_daily_limit} requests per UTC day. Linking only signs a text message: no transaction, no gas, nothing moves. Velta reads your balance on Robinhood Chain and rechecks it every few hours.</p>
+    <div className="tiles" style={{ marginTop: 12 }}>
+      <Tile l="Wallet" v={x.address ? short(x.address) : 'not linked'} e={x.checked_at ? 'checked ' + when(x.checked_at) : 'sign once to link'} />
+      <Tile l="$VELTA held" v={x.balance_tokens != null ? Number(x.balance_tokens).toLocaleString('en-US') : '–'} e={`minimum ${Number(cfg.min_tokens).toLocaleString('en-US')}`} />
+      <Tile l="Daily free limit" v={x.limit ?? cfg.free_daily_limit} e={x.active ? 'holder tier' : 'normal free limit'} a={!!x.active} />
+    </div>
+    <p style={{ color: 'var(--mute)', fontSize: 14 }}>{HOLDER_WHY[x.reason] || ''}{x.reason === 'holding_period' && x.eligible_at ? ` Starts ${new Date(x.eligible_at).toLocaleString()}.` : ''}</p>
+    {err && <div className="err" role="alert" style={{ marginTop: 10 }}>{err}</div>}
+    {busy && <p role="status" style={{ marginTop: 10 }}>{busy}</p>}
+    <div className="btns" style={{ display: 'flex', gap: 10, marginTop: 12, flexWrap: 'wrap' }}>
+      {x.address
+        ? <><button className="sbtn" disabled={!!busy} onClick={link}>Link a different wallet</button><button className="sbtn" disabled={!!busy} onClick={unlink}>Unlink</button></>
+        : <button className="btn p" disabled={!!busy} onClick={link}>Connect wallet</button>}
+    </div></div>);
 }
 
 function Records({ d }) {

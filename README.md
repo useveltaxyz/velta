@@ -80,7 +80,7 @@ those features are intentionally hard-disabled.
 
 HEY Research Lab builder facts (tool `velta_hey_builder`). Works without a
 key; a free key from heyresearch.xyz makes Velta a counted HEY partner.
-Calls send `x-hey-integration: velta`. Server-side only, never shown:
+Calls send `x-hey-integration: velta/0.3.0`. Server-side only, never shown:
 
 ```text
 HEY_API_KEY=hey_...

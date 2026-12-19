@@ -12,6 +12,15 @@ const REPO = 'https://github.com/useveltaxyz/velta';
 // endpoint, a commit or a release. Nothing here promises a future feature.
 const ENTRIES = [
   {
+    version: 'v0.3.1',
+    date: '2026-12-19',
+    items: [
+      ['Holder tier wallet connect, built and off', <>The <a href="/app#billing">console</a> can link a wallet for the $VELTA holder tier by signing a text message: no transaction, no gas, nothing moves. It stays switched off until paid models are live; see <a href="/roadmap">/roadmap</a>.</>],
+      ['HEY partner header', <>Calls to HEY Research now identify as <code>velta/0.3.0</code>, the product/version format HEY counts for its Built with HEY credit.</>],
+      ['DexScreener profile', <>The $VELTA token profile on DexScreener lists the official site, socials and the contract published on <a href="/security">/security</a>.</>],
+    ],
+  },
+  {
     version: 'v0.3.0',
     date: '2026-12-18',
     release: `${REPO}/releases/tag/v0.3.0`,
