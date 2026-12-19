@@ -47,9 +47,9 @@ If the operator later wants true auto-freeze, that needs a contract change
 (operator-guardian pause-deposit-only role) + redeploy + re-audit —
 not present in the deployed bytecode. Do not claim it exists.
 
-## Cron instructions (for main agent; not created by this packet)
+## Cron instructions (for the operator; not created by this packet)
 
-Create a daily cron (suggested ~09:00 Asia/Jakarta) that:
+Create a daily cron (suggested ~2:00 AM UTC) that:
 
 1. Runs the script above from the repository root.
 2. Exit 0: stay silent (log only), unless the operator asks for daily reports.

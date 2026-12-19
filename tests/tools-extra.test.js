@@ -59,7 +59,7 @@ test('time: now, unix, ISO as UTC, timezone, impossible dates refused', () => {
   assert.equal(timeTool({ unix_seconds: 0 }).weekday_utc, 'Thursday');
   assert.equal(timeTool({ iso: '2026-12-17' }).utc, '2026-12-17T00:00:00.000Z');
   assert.equal(timeTool({ iso: '2026-12-17T05:00:00' }).utc, '2026-12-17T05:00:00.000Z', 'no offset means UTC');
-  assert.match(timeTool({ unix_seconds: 0, timezone: 'Asia/Jakarta' }).in_timezone, /07:00:00/);
+  assert.match(timeTool({ unix_seconds: 0, timezone: 'Europe/London' }).in_timezone, /01:00:00/);
   assert.throws(() => timeTool({ iso: '2026-02-30' }), /not a real date/);
   assert.throws(() => timeTool({ timezone: 'Mars/Olympus' }), /IANA/);
   assert.throws(() => timeTool({ unix_seconds: 1, iso: '2026-01-01' }), /not both/);

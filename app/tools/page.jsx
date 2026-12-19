@@ -38,7 +38,7 @@ const EXAMPLES = {
   velta_ens_resolve: { name: 'vitalik.eth' },
   velta_hash: { text: 'transfer(address,uint256)' },
   velta_unit_convert: { amount: '1.5', from: 'ether', to: 'wei' },
-  velta_time: { timezone: 'Asia/Jakarta' },
+  velta_time: { timezone: 'Europe/London' },
   velta_fx_convert: { amount: 100, from: 'USD', to: 'IDR' },
   velta_hey_builder: { address: '0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504' },
 };
