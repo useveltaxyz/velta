@@ -8,15 +8,18 @@ receipts for every call.
 
 Live at https://www.usevelta.xyz — public free tier: sign in with
 Google, create a Velta key, and call free models (10 free
-requests per account per UTC day, up to 5 keys per account). Velta
-charges no fee and adds no markup.
+requests per account per UTC day, up to 5 keys per account) or paid
+models from a shared sponsored pool Velta funds (up to $2 per UTC day
+across all accounts, up to $1 per account per day). Velta charges no
+fee and adds no markup.
 
 - **Official token.** $VELTA is the only Velta token, contract
   `0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504` on Robinhood Chain (4663). Any other token using the Velta
   name is not ours. The token is separate from the product: it is not
   a payment method, credit or balance inside Velta.
-- **Top-up is closed.** Money balance, payments, and paid models are
-  not live yet; they open only after an external audit.
+- **Top-up is closed.** Money balance and payments are not live yet;
+  they open only after an external audit. Paid models run only from
+  the sponsored pool above, whose credits have no cash value.
 - **On-chain seals.** Receipts are sealed hourly: a Merkle root of
   each completed hour is written to Robinhood Chain (4663). See
   https://www.usevelta.xyz/status and `/api/seals`.

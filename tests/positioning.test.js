@@ -69,3 +69,17 @@ test('security page states key custody that can be checked on-chain', async () =
   assert.match(sec, /Receipt seals: one hot key/);
   assert.doesNotMatch(sec, /all (of our|Velta) keys are (in a )?multisig/i);
 });
+
+test('roadmap lists paid models and the holder tier as live, not switched off', async () => {
+  const roadmap = await read('app/roadmap/page.jsx');
+  const live = roadmap.slice(roadmap.indexOf('const LIVE'), roadmap.indexOf('const NEXT'));
+  const next = roadmap.slice(roadmap.indexOf('const NEXT'), roadmap.indexOf('const DESIGN'));
+  assert.match(live, /Paid models \(400\+\)/);
+  assert.match(live, /up to \$2 of model cost per UTC day/);
+  assert.match(live, /\$VELTA holder tier/);
+  assert.match(live, /at least 1,000,000 \$VELTA for 24 hours/);
+  assert.doesNotMatch(next, /Paid models|holder tier/);
+  assert.doesNotMatch(roadmap, /free models today|Opens when the upstream model account is funded/);
+  const readme = await read('README.md');
+  assert.doesNotMatch(readme, /paid models are\n {2}not live yet/);
+});

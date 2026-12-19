@@ -60,7 +60,7 @@ export default function Support() {
       <h2>When something fails</h2>
       <ul>
         <li><b>401, key rejected.</b> Your Velta key is missing, revoked or wrong. Create a new key in the account console.</li>
-        <li><b>402.</b> Paid models are not live and there is no balance to top up yet.</li>
+        <li><b>402.</b> The sponsored daily pool or your account cap cannot cover this paid-model call. Free models keep working and the pool resets at 00:00 UTC; there is no balance to top up yet.</li>
         <li><b>403.</b> The account or model is not allowed for this call, or the operator kill switch is on.</li>
         <li><b>429.</b> A rate limit or your daily free quota. The error says which. Wait a minute; do not retry in a loop.</li>
         <li><b>400, model not in catalog.</b> The id is not in the live catalog with valid text pricing. Models with missing, negative or sentinel pricing are excluded on purpose. Check <code>GET /api/v1/models</code>.</li>
@@ -76,7 +76,7 @@ export default function Support() {
       <p className="mute">
         Recover a lost key (revoke it in the console at once and create a new one),
         hold a money balance, take a payment, move funds, or prove a
-        call on-chain. Public sign-up, Velta keys and free models are live. A Velta vault contract is
+        call on-chain. Public sign-up, Velta keys, free models and paid models from the sponsored daily pool are live. A Velta vault contract is
         deployed, but public top-up is closed pending external audit: there is no deposit to make,
         no money balance or payment path open, and no vCREDIT. The only official token is $VELTA (0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504); it is not a way to pay for Velta. The{' '}
         <a href="/status">status page</a> says so from the server’s own answer, and if that ever
