@@ -12,6 +12,7 @@ test('changelog: page exists, newest first, linked from every footer', async () 
   assert.ok(versions.length >= 3);
   assert.equal(versions[0], 'v0.3.1');
   assert.match(page, /releases\/tag\/v0\.3\.0/);
+  assert.match(page, /releases\/tag\/v0\.3\.1/);
   assert.match(landing, /href="\/changelog">Changelog<\/a>/);
   assert.match(layout, /href="\/changelog">Changelog<\/a>/);
 });

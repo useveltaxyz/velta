@@ -14,6 +14,7 @@ const ENTRIES = [
   {
     version: 'v0.3.1',
     date: '2026-12-19',
+    release: `${REPO}/releases/tag/v0.3.1`,
     items: [
       ['Holder tier wallet connect, built and off', <>The <a href="/app#billing">console</a> can link a wallet for the $VELTA holder tier by signing a text message: no transaction, no gas, nothing moves. It stays switched off until paid models are live; see <a href="/roadmap">/roadmap</a>.</>],
       ['Built with HEY', <>Velta is listed among the products that use HEY Research data, on <a href="https://heyresearch.xyz/developers/built-with" target="_blank" rel="noopener noreferrer">HEY's Built with page</a>.</>],
