@@ -1,13 +1,21 @@
 {
   "name": "velta-sdk",
-  "version": "0.2.2",
-  "description": "Dependency-free JS client for Velta: read-only MCP/tools/catalog and Velta-key chat on the public free tier. No Velta fee, ever.",
+  "version": "0.3.2",
+  "description": "Dependency-free JS client for Velta: read-only MCP/tools/catalog and Velta-key chat (free models, plus paid models from Velta's sponsored daily pool). No Velta fee, ever.",
   "license": "MIT",
   "author": {
     "name": "Velta",
     "url": "https://www.usevelta.xyz"
   },
   "homepage": "https://www.usevelta.xyz/plugins",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/useveltaxyz/velta.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/useveltaxyz/velta/issues"
+  },
   "keywords": [
     "velta",
     "mcp",

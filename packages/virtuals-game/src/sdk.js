@@ -170,7 +170,7 @@ export class VeltaClient {
   }
 
   /** MCP initialize handshake (protocolVersion, capabilities, serverInfo). */
-  mcpInitialize(clientInfo = { name: 'velta-sdk', version: '0.2.2' }, opts) {
+  mcpInitialize(clientInfo = { name: 'velta-sdk', version: '0.3.2' }, opts) {
     return this.mcpRequest('initialize',
       { protocolVersion: '2025-03-26', capabilities: {}, clientInfo }, opts);
   }

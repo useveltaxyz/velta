@@ -8,15 +8,18 @@ const root = new URL('..', import.meta.url).pathname;
 const manifest = JSON.parse(readFileSync(`${root}public/plugins/manifest.json`, 'utf8'));
 
 test('plugins: manifest is honest and hashes match the tarballs on disk', () => {
-  assert.match(manifest.published, /Not on npm/);
+  assert.match(manifest.published, /On npm as velta-sdk, velta-elizaos-plugin and velta-virtuals-game/);
   assert.match(manifest.not_live, /not live/);
   assert.equal(manifest.packages.length, 4);
   for (const p of manifest.packages) {
     const file = `${root}public/plugins/${p.file}`;
     assert.equal(statSync(file).size, p.bytes, p.file);
     assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'), p.sha256, p.file);
-    assert.ok(p.install.includes('www.usevelta.xyz'), p.file);
-    assert.doesNotMatch(p.install, /npm install (velta|@velta)/, 'never a registry name');
+    if (p.id === 'claude-plugin') assert.ok(p.install_plugin.includes('www.usevelta.xyz'), p.file);
+    else {
+      assert.equal(p.install, `npm install ${p.name}`, p.file);
+      assert.ok(p.install_tarball.includes('www.usevelta.xyz'), p.file);
+    }
   }
 });
 

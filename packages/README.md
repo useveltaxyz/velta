@@ -1,14 +1,16 @@
 # Velta packages
 
-Version 0.2.2, MIT-licensed (a `LICENSE` file ships in every tarball).
-Published as tarballs on Velta's own site — https://www.usevelta.xyz/plugins
-(`public/plugins/` + `manifest.json` with SHA-256). **Not on npm yet**, no
-GitHub repo, no marketplace listing. Read-only tools/MCP/catalog need no
-account; chat uses a Velta key (`vk_live_`, `VELTA_API_KEY` in the
-plugins) on the public free tier (free models only). Velta charges no fee
-and adds no
-markup — not now, not later. Top-ups, money balance and payments are not
-live, and no money is accepted.
+Version 0.3.2, MIT-licensed (a `LICENSE` file ships in every tarball).
+On npm as `velta-sdk`, `velta-elizaos-plugin` and `velta-virtuals-game`,
+and as tarballs on Velta's own site — https://www.usevelta.xyz/plugins
+(`public/plugins/` + `manifest.json` with SHA-256). Source:
+https://github.com/useveltaxyz/velta/tree/main/packages. The Claude Code
+plugin is a tarball plus `claude mcp add`; it is not in any marketplace.
+Read-only tools/MCP/catalog need no account; chat uses a Velta key
+(`vk_live_`, `VELTA_API_KEY` in the plugins): free models, and paid models
+from a daily pool Velta funds. Velta charges no fee and adds no markup —
+not now, not later. Top-ups, money balance and payments are not live, and
+no money is accepted.
 
 | Package | Runtime-tested 2026-12-17 |
 |---|---|

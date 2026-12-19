@@ -62,7 +62,8 @@ for (const [dir, blurb, tested] of [
   const name = execFileSync('npm', ['pack', '--pack-destination', out, '--silent'],
     { cwd: path.join(here, dir), encoding: 'utf8' }).trim().split('\n').pop();
   packages.push({ id: dir, name: pkg.name, version: pkg.version, license: pkg.license, description: blurb, tested,
-    install: `npm install ${SITE}/plugins/${name}`, ...meta(path.join(out, name)) });
+    install: `npm install ${pkg.name}`, install_tarball: `npm install ${SITE}/plugins/${name}`,
+    npm: `https://www.npmjs.com/package/${pkg.name}`, ...meta(path.join(out, name)) });
 }
 
 // Claude Code plugin: plain tarball, top folder `velta/` for --plugin-dir.
@@ -80,10 +81,10 @@ packages.push({ id: 'claude-plugin', name: 'velta (Claude Code plugin)', version
 
 const manifest = {
   name: 'Velta plugins', site: SITE, version: VERSION, license: 'MIT',
-  published: 'Tarballs on Velta\'s own site, with source in packages/ of github.com/useveltaxyz/velta. Not on npm yet, and no marketplace or plugin-directory listing. Package names inside the tarballs are local install names until an npm publish happens.',
-  auth: 'Read-only tools, MCP and catalog need no account. Chat uses a Velta key on the public free tier (free models). Velta charges no fee and adds no markup — not now, not later.',
-  not_live: 'Public Velta login, keys and free models are live; top-ups, money balance and payments are not live and no money is accepted. Nothing here signs transactions or moves funds.',
-  mcp: { url: `${SITE}/api/mcp`, transport: 'JSON-RPC 2.0 over HTTP (POST), stateless, no SSE', tools: 22, auth: 'none' },
+  published: 'On npm as velta-sdk, velta-elizaos-plugin and velta-virtuals-game, and as the same tarballs on Velta\'s own site, with source in packages/ of github.com/useveltaxyz/velta. The Claude Code plugin is a tarball only. No marketplace or plugin-directory listing.',
+  auth: 'Read-only tools, MCP and catalog need no account. Chat uses a Velta key: free models, and paid models from a daily pool Velta funds. Velta charges no fee and adds no markup — not now, not later.',
+  not_live: 'Public Velta login, keys, free models and the sponsored paid-model pool are live; top-ups, money balance and payments are not live and no money is accepted. Nothing here signs transactions or moves funds.',
+  mcp: { url: `${SITE}/api/mcp`, transport: 'JSON-RPC 2.0 over HTTP (POST), stateless, no SSE', tools: 23, auth: 'none' },
   packages,
 };
 writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
