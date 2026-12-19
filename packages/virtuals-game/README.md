@@ -1,16 +1,20 @@
 # velta-virtuals-game
 
-> **Not on npm.** This tarball is published on Velta's own site only —
-> https://www.usevelta.xyz/plugins — and the package name inside it is just the local install
-> name. Read-only tools, MCP and catalog need no account. Chat uses a
-> Velta key (`vk_live_`) on the public free tier (Google login, free models
-> only), and Velta charges no fee and adds no markup — not now, not later.
+> On npm as `velta-virtuals-game`, with the same tarball on https://www.usevelta.xyz/plugins
+> (SHA-256 in the manifest) and the source in
+> https://github.com/useveltaxyz/velta/tree/main/packages/virtuals-game.
+> Read-only tools, MCP and catalog need no account. Chat uses a Velta key
+> (`vk_live_`, Google sign-in): free models within the free tier, and paid
+> models from a daily pool Velta funds (pool credits have no cash value).
+> Velta charges no fee and adds no markup — not now, not later.
 > Top-ups, money balance and payments are **not live**, and no money is
 > accepted.
 > Nothing here signs transactions or moves funds.
 
 ```sh
-npm install https://www.usevelta.xyz/plugins/velta-virtuals-game-0.2.2.tgz
+npm install velta-virtuals-game
+# or the tarball:
+npm install https://www.usevelta.xyz/plugins/velta-virtuals-game-0.3.2.tgz
 ```
 
 ```js
@@ -40,5 +44,5 @@ Not tested: a full `GameAgent` run — that needs your own GAME API key.
 
 Node >= 20, ESM only, zero runtime dependencies (the Velta SDK is vendored
 in the tarball; the host framework — ElizaOS / Virtuals GAME — is yours).
-Functions are read-only except `velta_chat`, which uses a Velta free-tier key (`vk_live_`, free models only); it does not spend a Velta money balance (none is live) and top-up is closed.
+Functions are read-only except `velta_chat`, which uses a Velta key (`vk_live_`): free models, or paid models from Velta's sponsored daily pool. It does not spend a Velta money balance (none is live) and top-up is closed.
 MIT — see `LICENSE`. Velta charges no fee and adds no markup, ever.

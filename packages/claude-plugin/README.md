@@ -3,8 +3,8 @@
 Read-only MCP tools from Velta: model catalog, route preview, public web
 fetch, and chain reads on Robinhood Chain, Ethereum, Base, Arbitrum, BNB and
 Solana. No account, no key, no writes, no model calls. Web search is not
-available. The public free tier (Google login, Velta keys, free models) is
-live; top-ups, money balance and payments are not live, no money is
+available. Velta keys (Google login) for free models, and paid models from a
+Velta-funded daily pool, are live on the site; top-ups, money balance and payments are not live, no money is
 accepted, and Velta charges no fee and adds no markup — not now, not later.
 
 ## Fastest: add the MCP server directly
@@ -16,8 +16,8 @@ claude mcp add --transport http velta https://www.usevelta.xyz/api/mcp
 ## Or as a plugin
 
 ```sh
-curl -LO https://www.usevelta.xyz/plugins/velta-claude-plugin-0.2.2.tar.gz
-tar -xzf velta-claude-plugin-0.2.2.tar.gz
+curl -LO https://www.usevelta.xyz/plugins/velta-claude-plugin-0.3.2.tar.gz
+tar -xzf velta-claude-plugin-0.3.2.tar.gz
 claude --plugin-dir ./velta
 ```
 

@@ -1,16 +1,20 @@
 # velta-elizaos-plugin
 
-> **Not on npm.** This tarball is published on Velta's own site only —
-> https://www.usevelta.xyz/plugins — and the package name inside it is just the local install
-> name. Read-only tools, MCP and catalog need no account. Chat uses a
-> Velta key (`vk_live_`) on the public free tier (Google login, free models
-> only), and Velta charges no fee and adds no markup — not now, not later.
+> On npm as `velta-elizaos-plugin`, with the same tarball on https://www.usevelta.xyz/plugins
+> (SHA-256 in the manifest) and the source in
+> https://github.com/useveltaxyz/velta/tree/main/packages/elizaos-plugin.
+> Read-only tools, MCP and catalog need no account. Chat uses a Velta key
+> (`vk_live_`, Google sign-in): free models within the free tier, and paid
+> models from a daily pool Velta funds (pool credits have no cash value).
+> Velta charges no fee and adds no markup — not now, not later.
 > Top-ups, money balance and payments are **not live**, and no money is
 > accepted.
 > Nothing here signs transactions or moves funds.
 
 ```sh
-npm install https://www.usevelta.xyz/plugins/velta-elizaos-plugin-0.2.2.tgz
+npm install velta-elizaos-plugin
+# or the tarball:
+npm install https://www.usevelta.xyz/plugins/velta-elizaos-plugin-0.3.2.tgz
 ```
 
 ```js
@@ -37,5 +41,5 @@ the actions itself, and a free-tier `VELTA_CHAT` completion.
 
 Node >= 20, ESM only, zero runtime dependencies (the Velta SDK is vendored
 in the tarball; the host framework — ElizaOS / Virtuals GAME — is yours).
-Actions are read-only except `VELTA_CHAT`, which uses a Velta free-tier key (`vk_live_`, free models only); there is no money balance behind it.
+Actions are read-only except `VELTA_CHAT`, which uses a Velta key (`vk_live_`): free models, or paid models from Velta's sponsored daily pool. There is no money balance behind it.
 MIT — see `LICENSE`. Velta charges no fee and adds no markup, ever.

@@ -1,13 +1,21 @@
 {
   "name": "velta-virtuals-game",
-  "version": "0.2.2",
-  "description": "Virtuals GAME worker for Velta: read-only tools plus Velta-key chat on the public free tier. No Velta fee, ever.",
+  "version": "0.3.2",
+  "description": "Virtuals GAME worker for Velta: read-only tools plus Velta-key chat (free models, plus paid models from Velta's sponsored daily pool). No Velta fee, ever.",
   "license": "MIT",
   "author": {
     "name": "Velta",
     "url": "https://www.usevelta.xyz"
   },
   "homepage": "https://www.usevelta.xyz/plugins",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/useveltaxyz/velta.git",
+    "directory": "packages/virtuals-game"
+  },
+  "bugs": {
+    "url": "https://github.com/useveltaxyz/velta/issues"
+  },
   "keywords": [
     "velta",
     "virtuals",

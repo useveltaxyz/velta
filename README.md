@@ -146,20 +146,18 @@ Neon migration, Google OAuth configuration, OpenRouter funding or deployment.
 ## Publishing the packages (plugins)
 
 Packages live in `packages/` (SDK, ElizaOS plugin, Virtuals GAME worker,
-Claude Code plugin), version 0.2.2, MIT-licensed, and are distributed as
-tarballs on Velta's own site (`/plugins`, with SHA-256 manifest). Velta
-charges no fee and adds no markup — not now, not later — including in these
-packages. Top-ups, money balance and payments are not live and no money is
-accepted; see `LEGAL_OPERATOR.md` for the gates before that could change.
+Claude Code plugin), version 0.3.2, MIT-licensed. The SDK, ElizaOS and
+Virtuals GAME packages go to npm as `velta-sdk`, `velta-elizaos-plugin` and
+`velta-virtuals-game`; all four are also tarballs on Velta's own site
+(`/plugins`, with SHA-256 manifest). Velta charges no fee and adds no
+markup — not now, not later — including in these packages. Top-ups, money
+balance and payments are not live and no money is accepted; see
+`LEGAL_OPERATOR.md` for the gates before that could change.
 
-**Publish status (checked 2026-12-17): not published anywhere.** This
-machine is logged in to neither npm (`npm whoami` → ENEEDAUTH) nor GitHub
-(`gh auth status` → not logged in), so nothing was published and no account
-was created. The npm names `velta-sdk`, `velta-elizaos-plugin` and
-`velta-virtuals-game` each returned 404 from the registry at check time,
-i.e. they looked unregistered; that reserves nothing, so re-check at publish
-time. Package metadata is publish-ready except `repository`, which is
-deliberately omitted until a real public repo exists.
+The three npm names returned 404 from the registry on 2026-12-20, i.e. they
+looked unregistered; that reserves nothing, so `npm view <name> version`
+again at publish time. Every `package.json` carries the real `repository`
+(github.com/useveltaxyz/velta, with its `directory`).
 
 Exact manual steps for the operator (no step needs payment; npm public
 packages and GitHub public repos are free):
