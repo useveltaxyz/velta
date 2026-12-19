@@ -20,8 +20,10 @@ fee and adds no markup.
 - **Top-up is closed.** Money balance and payments are not live yet;
   they open only after an external audit. Paid models run only from
   the sponsored pool above, whose credits have no cash value.
-- **On-chain seals.** Receipts are sealed hourly: a Merkle root of
-  each completed hour is written to Robinhood Chain (4663). See
+- **On-chain seals.** Receipts are sealed by the hour: a Merkle root of
+  each completed hour is written to Robinhood Chain (4663). A seal pass
+  runs after model calls, so in a quiet stretch the next seal waits for
+  the next call. See
   https://www.usevelta.xyz/status and `/api/seals`.
 - **Web search** is available through Tavily for agents that need it.
 - Sub-agents with their own limits, an MCP server, and read-only
