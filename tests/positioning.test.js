@@ -31,7 +31,7 @@ test('public free tier and not-live money status are prominent and nothing fake 
   // The operator removed the hero status banner; factual status stays on /status.
   assert.doesNotMatch(landing, /live-status/);
   assert.doesNotMatch(landing, /Live now: anyone can sign in with Google/);
-  assert.match(status.replace(/\s+/g, ' '), /free models are live on the public free tier; top-ups and money balances are not live yet\.<\/b> The Velta vault has been tested end to end on-chain by the operator \(deposit, allowance, charge, settle, withdraw\)\. Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee/);
+  assert.match(status.replace(/\s+/g, ' '), /free models are live on the public free tier, and paid models run from a daily pool Velta funds whenever the Paid models row below says enabled; top-ups and money balances are not live yet\.<\/b> The Velta vault has been tested end to end on-chain by the operator \(deposit, allowance, charge, settle, withdraw\)\. Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee/);
   for (const src of [landing, shell, status]) {
     assert.doesNotMatch(src, /top up now|deposit now|sign up now|create your account|buy credits|earn yield/i);
     assert.doesNotMatch(src, /\b(balance|accounts|payments|vault)\b[^.<]{0,30}\b(is|are) (now )?live\b/i);

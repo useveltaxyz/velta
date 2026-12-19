@@ -12,6 +12,14 @@ const REPO = 'https://github.com/useveltaxyz/velta';
 // endpoint, a commit or a release. Nothing here promises a future feature.
 const ENTRIES = [
   {
+    version: 'v0.3.2',
+    date: '2026-12-19',
+    items: [
+      ['Paid models for every account', <>Any signed-in account can call 450+ paid models from a pool Velta funds: up to $2 of model cost per UTC day across all accounts and $1 per account. Exact upstream cost, no fee, a receipt for every call; pool credits have no cash value. When the pool runs out, free models keep working. Live state on <a href="/status">/status</a>.</>],
+      ['$VELTA burn', <>30,392,812.01 $VELTA (about 3.04% of the 1,000,000,000 supply) was sent from <code>0x4861…3b79</code> to the dead address <code>0x…dEaD</code> in 8 transactions, all readable on <a href="https://robinhoodchain.blockscout.com/address/0x48616166182DCD44849F13E4555cc0bfA8873b79?tab=token_transfers" target="_blank" rel="noopener noreferrer">Blockscout</a>.</>],
+    ],
+  },
+  {
     version: 'v0.3.1',
     date: '2026-12-19',
     release: `${REPO}/releases/tag/v0.3.1`,
