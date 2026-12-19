@@ -143,10 +143,18 @@ npm run build
 Tests use a mock serialized DB and mock upstream. They do not prove a live
 Neon migration, Google OAuth configuration, OpenRouter funding or deployment.
 
+## License
+
+The plugins and packages in `packages/` are MIT-licensed; each package
+carries its own `LICENSE` file. That license covers those packages only.
+The site, the API and the rest of this repository are not MIT-licensed
+and no license is granted for them here: the source is public to read,
+not to reuse.
+
 ## Publishing the packages (plugins)
 
 Packages live in `packages/` (SDK, ElizaOS plugin, Virtuals GAME worker,
-Claude Code plugin), version 0.3.2, MIT-licensed. The SDK, ElizaOS and
+Claude Code plugin), version 0.3.2. The plugins are MIT-licensed. The SDK, ElizaOS and
 Virtuals GAME packages go to npm as `velta-sdk`, `velta-elizaos-plugin` and
 `velta-virtuals-game`; all four are also tarballs on Velta's own site
 (`/plugins`, with SHA-256 manifest). Velta charges no fee and adds no

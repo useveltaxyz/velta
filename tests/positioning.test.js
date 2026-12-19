@@ -83,3 +83,15 @@ test('roadmap lists paid models and the holder tier as live, not switched off', 
   const readme = await read('README.md');
   assert.doesNotMatch(readme, /paid models are\n {2}not live yet/);
 });
+
+test('MIT covers the plugins/packages only, not the site or API', async () => {
+  const readme = await read('README.md');
+  assert.match(readme, /The plugins and packages in `packages\/` are MIT-licensed/);
+  assert.match(readme, /The site, the API and the rest of this repository are not MIT-licensed/);
+  const plugins = await read('app/plugins/page.jsx');
+  assert.match(plugins, /The plugins on this page are MIT-licensed/);
+  assert.match(plugins, /not the Velta site or API/);
+  const pkg = JSON.parse(await read('package.json'));
+  assert.equal(pkg.license, undefined);
+  await assert.rejects(read('LICENSE'));
+});

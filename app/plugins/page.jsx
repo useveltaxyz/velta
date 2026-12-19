@@ -15,6 +15,7 @@ export default function Plugins() {
       <h1>Install Velta, <i>honestly labelled.</i></h1>
       <p className="lede">{manifest.published}</p>
       <p className="mute">{manifest.auth} {manifest.not_live}</p>
+      <p className="mute">The plugins on this page are MIT-licensed; each tarball carries its LICENSE. That covers the plugins only, not the Velta site or API.</p>
       <p className="mute">Machine-readable copy of this page, with SHA-256 for every tarball: <a href="/plugins/manifest.json"><code>GET /plugins/manifest.json</code></a>.</p>
 
       <h2>MCP, no install at all</h2>

@@ -1,6 +1,8 @@
 # Velta packages
 
-Version 0.3.2, MIT-licensed (a `LICENSE` file ships in every tarball).
+Version 0.3.2. The packages in this folder are MIT-licensed (a
+`LICENSE` file ships in every tarball); that license covers these
+packages only, not the Velta site or API.
 On npm as `velta-sdk`, `velta-elizaos-plugin` and `velta-virtuals-game`,
 and as tarballs on Velta's own site — https://www.usevelta.xyz/plugins
 (`public/plugins/` + `manifest.json` with SHA-256). Source:

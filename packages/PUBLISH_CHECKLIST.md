@@ -58,8 +58,10 @@ still a draft) — until then it stays a direct tarball + `claude mcp add`.
       whole site). If the whole site: audit history and tree for secrets
       before the first push — `.env*` is gitignored at the root, but verify,
       and never push operator keys, wallet files or `.vercel/`.
-- [ ] Add root `LICENSE` (MIT, same holder line), a repo README that keeps
-      the no-fee / free-tier / top-up-closed wording, and
+- [x] No root `LICENSE`: the plugins/packages in `packages/` are MIT
+      (each carries its own `LICENSE`); the site, API and rest of the
+      repo are not MIT-licensed. Keep the README wording that says so,
+      plus the no-fee / free-tier / top-up-closed wording and
       `.gitignore` coverage for `node_modules`, `.next`, `.env*`.
 - [ ] Add the real `repository` field to each `package.json` (above), add
       `bugs`/`homepage` only if they point at real, monitored places.
