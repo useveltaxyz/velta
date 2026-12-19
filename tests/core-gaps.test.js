@@ -325,3 +325,12 @@ test('top-up intake and balance wiring are fail-closed in the routes', () => {
   assert.match(page, /\/api\/operator\/test-credits/);
   assert.match(page, /Stream the answer/);
 });
+
+test('sponsor pool size: off unless set, capped at $1,000', async () => {
+  const { sponsorDailyMicro } = await import('../lib/policy.js');
+  assert.equal(sponsorDailyMicro({}), 0);
+  assert.equal(sponsorDailyMicro({ VELTA_SPONSOR_DAILY_USD: '0' }), 0);
+  assert.equal(sponsorDailyMicro({ VELTA_SPONSOR_DAILY_USD: 'abc' }), 0);
+  assert.equal(sponsorDailyMicro({ VELTA_SPONSOR_DAILY_USD: '2' }), 2000000);
+  assert.equal(sponsorDailyMicro({ VELTA_SPONSOR_DAILY_USD: '99999' }), 1000000000);
+});

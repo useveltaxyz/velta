@@ -50,6 +50,7 @@ export function buildStatusPayload(config) {
       streaming: config.streamingEnabled === true,
       web_search: config.webSearchEnabled === true,
       holder_tier: config.holderTierEnabled === true,
+      paid_models: config.paidModelsEnabled === true,
     },
   };
 }
@@ -199,6 +200,7 @@ export function componentStates(status) {
   // Detail text follows the server booleans too: a row the server reports
   // enabled must not keep describing itself as refused/not offered.
   const f0 = isObj(status) && isObj(status.features) ? status.features : {};
+  const pool = isObj(status) && Number(status.sponsoredPoolUsdPerDay) > 0 ? Number(status.sponsoredPoolUsdPerDay) : 0;
   const provider = typeof status?.webSearchProvider === 'string' && status.webSearchProvider
     ? status.webSearchProvider : 'the configured provider';
   const streamingDetail = f0.streaming === true
@@ -210,12 +212,17 @@ export function componentStates(status) {
   const rows = [
     ['accounts', 'Velta account and login — the main product', 'Live and public: any Google account can sign in, create a Velta key and use the free tier.'],
     ['payments', 'Velta balance, top-ups and payments', 'No card, USDC or any other payment path, no balance to fund or withdraw, and no money being accepted. Velta takes no fee and adds no markup; the fee constant in code is 0.'],
-    ['custodial', 'Velta-key completions, agent limits and receipts', 'Public free-model calls with a Velta key, agent budgets, caps, reservations and receipts. Verified $0 models only, Velta takes no fee, 10 free requests per account per UTC day inside shared limits of 20 requests a minute and 50 a day, behind an operator kill switch.'],
+    ['custodial', 'Velta-key completions, agent limits and receipts', 'Public model calls with a Velta key, agent budgets, caps, reservations and receipts. Velta takes no fee. Free models: 10 free requests per account per UTC day inside shared limits of 20 requests a minute and 50 a day, behind an operator kill switch.'],
     ['vault', 'Vault', 'The Velta vault has been tested end to end on-chain by the operator (deposit, allowance, charge, settle, withdraw). Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee. The Velta vault 0x824BeB7D1B6690Ea1b8362b085D29C0B66D59248 on Robinhood Chain, deployed 2026-12-17 with per-user cap and expiring holds, external audit pending; balance is read-only on /vault.'],
     ['vcredit', 'vCREDIT', 'No vCREDIT token exists. The only official Velta token is $VELTA (0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504); it is not a credit and cannot pay for calls. If a vCREDIT token is trading somewhere, Velta did not issue it.'],
     ['onchain', 'On-chain records and receipts', 'The Velta vault has been tested end to end on-chain by the operator (deposit, allowance, charge, settle, withdraw). Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee. Billing is fail-closed, so no public call records are being written.'],
     ['streaming', 'Streaming completions', streamingDetail],
     ['search', 'Web search', searchDetail],
+    ['paid', 'Paid models', f0.paid_models === true
+      ? (pool > 0
+        ? `On. Any signed-in account can call paid models from a shared pool Velta funds: up to $${pool} of model cost per UTC day across all accounts, first come first served. When it runs out, free models keep working; it resets at 00:00 UTC. Pool credits have no cash value, cannot be withdrawn, and calls charge exact upstream cost with no fee.`
+        : 'On for accounts with operator-issued test credits. Calls charge exact upstream cost with no fee.')
+      : 'Built and switched off until the upstream model account is funded. Named paid models answer 503 and nothing is charged.'],
     ['holder', '$VELTA holder tier', f0.holder_tier === true
       ? 'Holding $VELTA in a linked wallet raises the daily free-request limit after a holding period. Linking is a signature only: no transaction, no gas, nothing moved; Velta only reads the balance.'
       : 'Built and switched off. When it is on, holding $VELTA in a linked wallet raises the daily free-request limit. Read-only: no transaction, nothing moved.'],
@@ -237,6 +244,7 @@ export function componentStates(status) {
     streaming: f.streaming,
     search: f.web_search,
     holder: f.holder_tier,
+    paid: f.paid_models,
   };
   return rows.map(([id, name, detail]) => {
     if (typeof on[id] !== 'boolean') return { id, name, state: 'unknown', detail };

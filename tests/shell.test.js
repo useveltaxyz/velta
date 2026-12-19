@@ -109,6 +109,7 @@ test('/api/status keeps every old field and only adds booleans', () => {
     streaming: false,
     web_search: false,
     holder_tier: false,
+    paid_models: false,
   });
   // Vault contract is deployed; that still does not open payments or top-ups.
   const full = buildStatusPayload(configStatus({
@@ -203,7 +204,7 @@ test('components come from the server answer, and silence means unknown', () => 
   assert.deepEqual(state, {
     accounts: 'not_live', custodial: 'not_live', payments: 'not_live',
     vault: 'enabled', vcredit: 'not_live', onchain: 'not_live', streaming: 'not_live', search: 'not_live',
-    holder: 'not_live',
+    holder: 'not_live', paid: 'not_live',
   });
   // Enabled is the ceiling here: none of these was called, so none is "responding".
   assert.ok(rows.every((r) => r.state !== 'responding'));
@@ -241,4 +242,18 @@ test('status web_search/topups sync with server config, detail follows flag', ()
     VELTA_WEB_SEARCH: '1', VELTA_WEB_SEARCH_PROVIDER: 'tavily',
   }));
   assert.equal(noKey.features.web_search, false);
+});
+
+test('status: paid row describes the sponsored pool from the server answer', async () => {
+  const { buildStatusPayload } = await import('../app/status/status-logic.js');
+  const fn = (await import('../app/status/status-logic.js')).componentStates;
+  const payload = buildStatusPayload({ paidModelsEnabled: true, sponsoredPoolUsdPerDay: 2 });
+  assert.equal(payload.features.paid_models, true);
+  assert.ok(Object.values(payload.features).every((v) => typeof v === 'boolean'));
+  if (typeof fn === 'function') {
+    const row = fn(payload).find((r) => r.id === 'paid');
+    assert.equal(row.state, 'enabled');
+    assert.match(row.detail, /\$2 of model cost per UTC day/);
+    assert.match(row.detail, /no cash value/);
+  }
 });

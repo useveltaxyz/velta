@@ -123,6 +123,7 @@ test('an agent cannot smuggle limits, budgets or flags into a completion', () =>
 
 const allowed = ['test/model'];
 const catalog = [{ id: 'test/model', name: 'T', context_length: 100000, pricing: { prompt: 0.000001, completion: 0.00001, request: 0 } }];
+const freeCatalog = [{ id: 'test/model', name: 'T', context_length: 100000, pricing: { prompt: 0, completion: 0, request: 0 } }];
 function run(store, over = {}) {
   return meteredCompletion({
     user: { id: 'u1' }, key: { id: 'k1', name: 'k', agent_id: null },
@@ -182,9 +183,57 @@ test('per-account daily free quota refuses honestly before upstream or reserve',
     refund: async () => true, settle: async () => true,
   };
   await assert.rejects(
-    run(store, { limits: { keyPerMinute: 10, userPerMinute: 10, loopLimit: 20, maxRequestMicro: 2000000,
+    run(store, { catalog: freeCatalog, limits: { keyPerMinute: 10, userPerMinute: 10, loopLimit: 20, maxRequestMicro: 2000000,
       accountDaily: { bucket: 'free:user:u1:day', limit: 10, seconds: 86400 } } }),
     (e) => e.code === 'daily_free_quota_reached' && e.status === 429
       && /10 free requests per account per UTC day/.test(e.message) && e.retryAfter === 3600);
+  assert.equal(reserves, 0);
+});
+
+test('free quotas count only $0 calls: a paid call is never blocked by them', async () => {
+  let reserves = 0;
+  const store = {
+    rateLimit: async (bucket) => bucket.includes(':day') || bucket.startsWith('free:')
+      ? { allowed: false, count: 99, retryAfter: 3600 } : { allowed: true },
+    loopCount: async () => 0,
+    reserve: async () => { reserves++; return { ok: false, code: 'insufficient_balance' }; },
+    refund: async () => true, settle: async () => true,
+  };
+  await assert.rejects(
+    run(store, { limits: { keyPerMinute: 10, userPerMinute: 10, loopLimit: 20, maxRequestMicro: 2000000,
+      accountDaily: { bucket: 'free:user:u1:day', limit: 10, seconds: 86400 },
+      global: [['free:day', 50, 86400]] } }),
+    (e) => e.code === 'insufficient_balance');
+  assert.equal(reserves, 1);
+});
+
+test('sponsor pool: tops an account key up before the hold, never an agent key', async () => {
+  const calls = [];
+  const store = {
+    rateLimit: async () => ({ allowed: true }), loopCount: async () => 0,
+    reserve: async () => ({ ok: false, code: 'insufficient_balance' }),
+    refund: async () => true, settle: async () => true,
+  };
+  const sponsor = async (a) => { calls.push(a); return { granted: a.need }; };
+  const limits = { keyPerMinute: 10, userPerMinute: 10, loopLimit: 20, maxRequestMicro: 2000000, sponsor };
+  await assert.rejects(run(store, { limits }), (e) => e.code === 'insufficient_balance');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].userId, 'u1');
+  assert.ok(calls[0].need > 0 && /^h_/.test(calls[0].reservationId));
+  await assert.rejects(run(store, { limits, key: { id: 'k2', name: 'a', agent_id: 'ag1' } }), (e) => e.code === 'insufficient_balance');
+  await assert.rejects(run(store, { limits, catalog: freeCatalog }), () => true);
+  assert.equal(calls.length, 1, 'agent keys and $0 calls are never sponsored');
+});
+
+test('sponsor pool: a refusal stops the call before any hold', async () => {
+  let reserves = 0;
+  const store = {
+    rateLimit: async () => ({ allowed: true }), loopCount: async () => 0,
+    reserve: async () => { reserves++; return { ok: true }; },
+    refund: async () => true, settle: async () => true,
+  };
+  const sponsor = async () => { const e = new Error('used up'); e.code = 'sponsored_pool_used_up'; e.status = 402; throw e; };
+  await assert.rejects(run(store, { limits: { keyPerMinute: 10, userPerMinute: 10, loopLimit: 20, maxRequestMicro: 2000000, sponsor } }),
+    (e) => e.code === 'sponsored_pool_used_up');
   assert.equal(reserves, 0);
 });
