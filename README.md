@@ -25,6 +25,13 @@ fee and adds no markup.
   runs after model calls, so in a quiet stretch the next seal waits for
   the next call. See
   https://www.usevelta.xyz/status and `/api/seals`.
+- **ERC-8004 identity and daily statements.** Velta's registration file
+  (ERC-8004 registration-v1) is served at
+  `/.well-known/agent-registration.json`. Once Velta is registered in the
+  official Identity Registry on Robinhood Chain and `VELTA_ERC8004_AGENT_ID`
+  is set, each UTC day with sealed receipts gets one statement: the Merkle
+  root over that day's seal roots plus seal, receipt and cost totals, written
+  from the seal wallet. See `/api/statements`.
 - **Web search** is available through Tavily for agents that need it.
 - Sub-agents with their own limits, an MCP server, and read-only
   tools are included. Calls use your Velta key.
@@ -105,6 +112,25 @@ Linking is a signature only (no transaction, no gas); Velta reads the
 balance of the official contract and moves nothing. One wallet per account.
 If the balance cannot be read, the account gets the normal free limit. The
 holder limit cannot exceed the shared free-model pool of 50 requests a day.
+
+## ERC-8004 (Velta's agent identity)
+
+The official ERC-8004 registries are on Robinhood Chain (4663):
+Identity Registry `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`,
+Reputation Registry `0x8004BAa17C55a88189AE136b182e5fdA19dE9b63`.
+
+1. Register once from the wallet that should own Velta's identity (an
+   ERC-721): call `register(string agentURI)` on the Identity Registry with
+   `https://www.usevelta.xyz/.well-known/agent-registration.json`.
+   `node -e "import('./lib/agent-registry.js').then(m=>console.log(m.registerCalldata()))"`
+   prints the calldata to check before signing. Use a cold wallet or the
+   Safe, never the seal or operator hot key: whoever holds the token can
+   move Velta's identity.
+2. Read the new agent id (the ERC-721 token id) from the transaction and set
+   `VELTA_ERC8004_AGENT_ID` in Vercel. The registration file then lists the
+   registration, and daily statements start on the next seal pass.
+3. Statements are sent by the seal wallet to itself (no approval on the
+   identity token is given or needed). Format: `lib/statement-format.js`.
 
 ## Operator steps
 

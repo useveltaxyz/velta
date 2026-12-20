@@ -101,6 +101,14 @@ CREATE TABLE IF NOT EXISTS receipt_seals(
     sent_at TIMESTAMPTZ, confirmed_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now());
 
+CREATE TABLE IF NOT EXISTS agent_statements(
+    id TEXT PRIMARY KEY, day TIMESTAMPTZ NOT NULL UNIQUE, agent_id TEXT NOT NULL,
+    seals INT NOT NULL, receipts INT NOT NULL, cost BIGINT NOT NULL, root TEXT NOT NULL,
+    chain_id INT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', tx_hash TEXT, block_number BIGINT,
+    attempts INT NOT NULL DEFAULT 0, error TEXT,
+    sent_at TIMESTAMPTZ, confirmed_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+
 ALTER TABLE receipts ADD COLUMN IF NOT EXISTS seal_id TEXT;
 
 CREATE INDEX IF NOT EXISTS receipts_unsealed ON receipts(created_at) WHERE seal_id IS NULL;
