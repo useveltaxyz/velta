@@ -134,3 +134,22 @@ test('directory: text results are capped, JSON is parsed when it parses', () => 
   assert.deepEqual(shapeResult({ headers: {}, body: Buffer.from('[1,2]') }), { format: 'json', result: [1, 2] });
   assert.equal(shapeResult({ headers: { 'content-type': 'application/json' }, body: Buffer.from('{oops') }).format, 'text');
 });
+
+test('directory: deployable — imports nothing that .vercelignore drops', async () => {
+  const fs = await import('node:fs');
+  const ignored = fs.readFileSync(new URL('../.vercelignore', import.meta.url), 'utf8')
+    .split('\n').map((l) => l.trim()).filter((l) => l.startsWith('lib/'));
+  for (const f of ['lib/directory.js', 'lib/directory-call.js', 'lib/mcp-account.js', 'lib/core.js']) {
+    const src = fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+    for (const m of src.matchAll(/from '\.\/([^']+)'/g)) assert.ok(!ignored.includes('lib/' + m[1]), `${f} imports ignored lib/${m[1]}`);
+  }
+});
+
+test('directory: commitment equals canonical JSON from lib/receipts.js', async () => {
+  const { canonicalJson } = await import('../lib/receipts.js');
+  const crypto = await import('node:crypto');
+  const h = (s) => crypto.createHash('sha256').update(s).digest('hex');
+  const c = callCommitment({ slug: 'a-b', endpoint: 'https://x.example/', requestBody: '{}', responseBody: Buffer.from('ok'), status: 200 });
+  const expect = h('velta:directory-call:v1\n' + canonicalJson({ endpoint: 'https://x.example/', request_sha256: h('{}'), response_sha256: h(Buffer.from('ok')), slug: 'a-b', status: 200 }));
+  assert.equal(c, expect);
+});
