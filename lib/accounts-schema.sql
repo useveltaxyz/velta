@@ -93,6 +93,14 @@ CREATE TABLE IF NOT EXISTS holder_nonces(
     nonce TEXT PRIMARY KEY, user_id TEXT NOT NULL, address TEXT NOT NULL,
     message TEXT NOT NULL, expires_at TIMESTAMPTZ NOT NULL);
 
+CREATE TABLE IF NOT EXISTS holder_pool_days(
+    day TIMESTAMPTZ PRIMARY KEY, pool BIGINT NOT NULL, eligible INT NOT NULL,
+    share BIGINT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+
+CREATE TABLE IF NOT EXISTS holder_pool_entitlements(
+    day TIMESTAMPTZ NOT NULL, user_id TEXT NOT NULL, claimed_at TIMESTAMPTZ,
+    PRIMARY KEY (day, user_id));
+
 CREATE TABLE IF NOT EXISTS receipt_seals(
     id TEXT PRIMARY KEY, period_end TIMESTAMPTZ NOT NULL UNIQUE,
     receipts INT NOT NULL DEFAULT 0, root TEXT NOT NULL DEFAULT '', chain_id INT NOT NULL,

@@ -201,6 +201,7 @@ export function componentStates(status) {
   // enabled must not keep describing itself as refused/not offered.
   const f0 = isObj(status) && isObj(status.features) ? status.features : {};
   const pool = isObj(status) && Number(status.sponsoredPoolUsdPerDay) > 0 ? Number(status.sponsoredPoolUsdPerDay) : 0;
+  const holderPool = isObj(status) && Number(status.holderPoolUsdPerDay) > 0 ? Number(status.holderPoolUsdPerDay) : 0;
   const provider = typeof status?.webSearchProvider === 'string' && status.webSearchProvider
     ? status.webSearchProvider : 'the configured provider';
   const streamingDetail = f0.streaming === true
@@ -224,7 +225,7 @@ export function componentStates(status) {
         : 'On for accounts with operator-issued test credits. Calls charge exact upstream cost with no fee.')
       : 'Built and switched off until the upstream model account is funded. Named paid models answer 503 and nothing is charged.'],
     ['holder', '$VELTA holder tier', f0.holder_tier === true
-      ? 'Holding $VELTA in a linked wallet raises the daily free-request limit after a holding period. Linking is a signature only: no transaction, no gas, nothing moved; Velta only reads the balance.'
+      ? 'Holding $VELTA in a linked wallet raises the daily free-request limit after a holding period. Linking is a signature only: no transaction, no gas, nothing moved; Velta only reads the balance.' + (holderPool > 0 ? ` Holders can also claim an equal share of $${holderPool} of model credits a day, funded by Velta: no cash value, not a share of revenue.` : '')
       : 'Built and switched off. When it is on, holding $VELTA in a linked wallet raises the daily free-request limit. Read-only: no transaction, nothing moved.'],
   ];
   if (!isObj(status) || !isObj(status.features)) {

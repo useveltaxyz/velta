@@ -12,6 +12,13 @@ const REPO = 'https://github.com/useveltaxyz/velta';
 // endpoint, a commit or a release. Nothing here promises a future feature.
 const ENTRIES = [
   {
+    version: 'v0.4.2',
+    date: '2026-12-20',
+    items: [
+      ['Daily holder credits', <>Accounts whose linked wallet holds at least 1,000,000 $VELTA through the holding period can claim an equal share of a daily pool of model credits in the <a href="/app#billing">console</a>. Velta funds the pool. Credits pay for model calls only: no cash value, no withdrawal, not a share of revenue. Pool size and on/off state are on <a href="/status">/status</a>.</>],
+    ],
+  },
+  {
     version: 'v0.4.1',
     date: '2026-12-20',
     items: [

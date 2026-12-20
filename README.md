@@ -107,12 +107,20 @@ VELTA_HOLDER_MIN=1000          # whole $VELTA tokens a linked wallet must hold
 VELTA_HOLDER_DAILY=30          # free requests per day for holders (11-50)
 VELTA_HOLDER_HOLD_HOURS=24     # how long the balance must be held first
 VELTA_HOLDER_RECHECK_HOURS=6   # how often the balance is re-read
+VELTA_HOLDER_POOL_USD=1        # optional: model credits per UTC day, split equally between holders
 ```
 
 Linking is a signature only (no transaction, no gas); Velta reads the
 balance of the official contract and moves nothing. One wallet per account.
 If the balance cannot be read, the account gets the normal free limit. The
 holder limit cannot exceed the shared free-model pool of 50 requests a day.
+
+With `VELTA_HOLDER_POOL_USD` set (and paid models on), holders also get a
+daily claim: the pool is split equally between the accounts on the day's
+holder list, which is fixed at the first claim of the UTC day. Each claim
+re-reads the balance first and credits the share once (`POST
+/api/holder/pool`). The credits pay for model calls only: no cash value, no
+withdrawal, not a share of revenue. Unclaimed shares are not rolled over.
 
 ## ERC-8004 (Velta's agent identity)
 

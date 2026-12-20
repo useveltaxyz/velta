@@ -10,7 +10,7 @@ test('changelog: page exists, newest first, linked from every footer', async () 
   const layout = await read('app/layout.jsx');
   const versions = [...page.matchAll(/version: '(v[0-9.]+)'/g)].map((m) => m[1]);
   assert.ok(versions.length >= 3);
-  assert.equal(versions[0], 'v0.4.1');
+  assert.equal(versions[0], 'v0.4.2');
   assert.match(page, /releases\/tag\/v0\.3\.0/);
   assert.match(page, /releases\/tag\/v0\.3\.1/);
   assert.match(landing, /href="\/changelog">Changelog<\/a>/);

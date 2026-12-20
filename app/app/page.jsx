@@ -262,10 +262,23 @@ const toHex = (t) => '0x' + Array.from(new TextEncoder().encode(t), (b) => b.toS
 
 function Holder({ say }) {
   const [h, setH] = useState(null), [busy, setBusy] = useState(''), [err, setErr] = useState('');
-  const refresh = useCallback(async () => { try { setH(await api('/api/holder')); } catch (e) { setH({ error: e.message }); } }, []);
+  const [pool, setPool] = useState(null);
+  const refresh = useCallback(async () => {
+    try { setH(await api('/api/holder')); } catch (e) { setH({ error: e.message }); }
+    try { setPool(await api('/api/holder/pool')); } catch { setPool(null); }
+  }, []);
   useEffect(() => { refresh(); }, [refresh]);
   if (!h) return null;
   const cfg = h.config || {};
+  const claim = async () => {
+    setErr('');
+    try {
+      setBusy('Checking your $VELTA balance…');
+      const r = await api('/api/holder/pool', 'POST', {});
+      setPool(r);
+      await say(async () => true, `Claimed $${Number(r.you?.credited_usd || 0).toFixed(4)} in model credits`);
+    } catch (e) { setErr(e.message); } finally { setBusy(''); }
+  };
   if (h.error || !cfg.enabled) {
     return (<div className="card box"><h3>$VELTA holder tier</h3><p style={{ color: 'var(--mute)' }}>Built and switched off. When it is on, you can link a wallet that holds $VELTA for a higher daily free limit. Linking only signs a text message: no transaction, no gas, and nothing leaves your wallet. The token is not a balance, not a credit and not a way to pay for calls. See <a href="/roadmap">/roadmap</a>.</p></div>);
   }
@@ -302,6 +315,17 @@ function Holder({ say }) {
       <Tile l="Daily free limit" v={x.limit ?? cfg.free_daily_limit} e={x.active ? 'holder tier' : 'normal free limit'} a={!!x.active} />
     </div>
     <p style={{ color: 'var(--mute)', fontSize: 14 }}>{HOLDER_WHY[x.reason] || ''}{x.reason === 'holding_period' && x.eligible_at ? ` Starts ${new Date(x.eligible_at).toLocaleString()}.` : ''}</p>
+    {pool?.enabled && <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--line, rgba(255,255,255,.08))' }}>
+      <h4 style={{ margin: '0 0 6px' }}>Daily holder credits</h4>
+      <p style={{ color: 'var(--mute)', fontSize: 14, margin: 0 }}>
+        ${pool.pool_usd_per_day} of model credits a day, split equally between holders.
+        {pool.today ? ` Today: ${pool.today.holders} holder${pool.today.holders === 1 ? '' : 's'}, $${pool.today.share_usd.toFixed(4)} each.` : ' Today\'s list is fixed at the first claim of the UTC day.'}
+        {' '}Credits pay for model calls only: no cash value, no withdrawal, not a share of revenue.
+      </p>
+      {pool.you?.claimed
+        ? <p role="status" style={{ marginTop: 8 }}>Claimed today. The next share opens at 00:00 UTC.</p>
+        : <button className="btn p" style={{ marginTop: 10 }} disabled={!!busy || !pool.you?.holder} onClick={claim}>Claim today&apos;s credits</button>}
+    </div>}
     {err && <div className="err" role="alert" style={{ marginTop: 10 }}>{err}</div>}
     {busy && <p role="status" style={{ marginTop: 10 }}>{busy}</p>}
     <div className="btns" style={{ display: 'flex', gap: 10, marginTop: 12, flexWrap: 'wrap' }}>
