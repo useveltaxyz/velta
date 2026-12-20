@@ -3,7 +3,7 @@ import '../status/shell.css';
 
 export const metadata = {
   title: 'Velta security — The money layer for AI agents.',
-  description: 'Security for Velta, the money layer for AI agents. Public top-up closed pending external audit; no money accepted. No fee, ever.',
+  description: 'Security for Velta, the money layer for AI agents. Free to use: no top-ups, no money accepted. No fee, ever.',
 };
 
 export default function Security() {
@@ -12,9 +12,9 @@ export default function Security() {
       <p className="eb">Velta security</p>
       <h1>The asset is <i>your key.</i></h1>
       <p className="lede">
-        Velta accepts no money and holds no user money balance to drain: public top-up is closed.
+        Velta accepts no money and holds no user money balance to drain: Velta is free to use and takes no top-ups.
         Velta has public Google accounts and Velta keys; what is worth stealing is a Velta key, and what is worth abusing is the free surface. A Velta vault contract is
-        deployed (below) with public top-up closed pending external audit.
+        deployed (below), but it is not used for user funds.
       </p>
       <div className="note">
         <b>No audit, and no reporting channel yet.</b> Velta has not been formally audited or penetration
@@ -55,15 +55,15 @@ export default function Security() {
         <li><b>A compromised or malicious server.</b> Velta servers see your prompts and key on each call. There is no enclave, attestation or end-to-end encryption here.</li>
         <li><b>The upstream.</b> OpenRouter and the model provider see your prompts. Their security and retention are theirs.</li>
         <li><b>Your own spending.</b> Anyone holding your Velta key can spend within its limits until you revoke it in the console.</li>
-        <li><b>Impostors.</b> The only official Velta token is $VELTA, contract <code>0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504</code>; any other token using the name is not ours. There is no deposit address: the Velta vault contract address published on the security, vault and terms pages is for verification only while public top-up is closed, and there is no support inbox; the only official social account is @usevelta, linked in the footer. Anything asking you to deposit, connect a wallet, or hand over a key or seed phrase in Velta’s name is not Velta.</li>
+        <li><b>Impostors.</b> The only official Velta token is $VELTA, contract <code>0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504</code>; any other token using the name is not ours. There is no deposit address: the Velta vault contract address published on the security, vault and terms pages is for verification only, since Velta takes no deposits, and there is no support inbox; the only official social account is @usevelta, linked in the footer. Anything asking you to deposit, connect a wallet, or hand over a key or seed phrase in Velta’s name is not Velta.</li>
         <li><b>Wrong data.</b> Public RPCs, DexScreener, Routescan, a DNS resolver’s cached view, a daily fiat reference rate and model answers can be stale or wrong, and a token name is only its issuer’s claim. Receipt seals anchor hourly Merkle roots on-chain; that proves a receipt existed in that hour, not that model output was correct.</li>
       </ul>
 
-      <h2>The vault contract, while top-up is closed</h2>
+      <h2>The vault contract</h2>
       <ul>
         <li><b>Deployed, not open.</b> The Velta vault contract (<code>0x824BeB7D1B6690Ea1b8362b085D29C0B66D59248</code>,
           Robinhood Chain 4663, USDG) is deployed with verified source and an operator test flow
-          proven with the operator&apos;s own funds. Public top-up is closed pending external audit,
+          proven with the operator&apos;s own funds. Velta takes no deposits,
           the billing signer is not wired to this site, and no deposit is solicited. Internal review
           is not an external audit and is not claimed as one.</li>
         <li><b>Operator-custodial, bounded.</b> The billing operator key could pre-charge and settle
@@ -96,12 +96,12 @@ export default function Security() {
           settled operator costs) needs two of the three to sign. The owner can never move user balances.</li>
         <li><b>Who holds the three signers today: the founder, all three.</b> So the 2-of-3 guards
           against one lost or stolen key, not against one person&apos;s decision. Moving signers to
-          independent holders comes before public top-up opens, and that change will be on the{' '}
+          independent holders would come before the vault were ever used, and that change will be on the{' '}
           <a href="/changelog">changelog</a> and visible on-chain through <code>getOwners()</code>.</li>
         <li><b>Vault operator: one hot key.</b> <code>0xE781Ce8577FccE85092C8F324FC071E0d169Fcb6</code> would
           pre-charge and settle billing holds. It is a single key by design, bounded by each user&apos;s own
           allowance and the per-user daily cap, and the Safe can revoke it at once. It is not wired to
-          this site while top-up is closed.</li>
+          this site, and Velta takes no deposits.</li>
         <li><b>Receipt seals: one hot key.</b> <code>0xfe40ee1de86f7066f75f5eff5dcea5ccfd636362</code> writes
           the hourly Merkle roots and the daily statements. It is meant to hold only gas money and has no
           power over any balance. Its history is not only seals: it also shows a $VELTA approval, a swap

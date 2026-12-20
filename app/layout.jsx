@@ -1,6 +1,6 @@
 import './globals.css';
 const TITLE = 'Velta — The money layer for AI agents.';
-const DESCRIPTION = 'One account, one balance and one Velta key for AI agents, with agent limits. Public free tier live. No fee, ever. Top-ups are not live yet.';
+const DESCRIPTION = 'One account, one balance and one Velta key for AI agents, with agent limits. Free to use: Velta pays for every call. No top-ups, no payments, no fees.';
 export const metadata = {
   metadataBase: new URL('https://www.usevelta.xyz'),
   title: TITLE,

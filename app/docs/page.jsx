@@ -2,7 +2,7 @@ import { apiDocs } from '@/lib/tools-docs';
 import './docs.css';
 import { SiteNav } from '../site-nav.jsx';
 
-export const metadata = { title: 'Velta API docs — The money layer for AI agents.', description: 'API docs for Velta, the money layer for AI agents. Public login, Velta keys and free models are live; top-ups and money balances are not. No fee, ever.' };
+export const metadata = { title: 'Velta API docs — The money layer for AI agents.', description: 'API docs for Velta, the money layer for AI agents. Free to use: Velta pays for every call. No top-ups, no payments, no fees.' };
 
 const LABEL = { read_only: 'read-only · no account', live: 'Velta account · live free tier', disabled: 'off by default' };
 
@@ -14,7 +14,7 @@ export default function Docs() {
       <p className="eb">Velta API · {d.version}</p>
       <h1>Docs, <i>honestly labelled.</i></h1>
       <p className="lede">{d.summary}</p>
-      <p className="mute">This page, <a href="/api/docs"><code>GET /api/docs</code></a> and the <a href="/openapi.json">OpenAPI 3.1 spec</a> come from the same source, so they cannot disagree. <b>The Velta account endpoints come first because that is the main product. Public login, Velta keys and free models are live;</b> top-ups and money balances are not, and no money is being accepted. Tools, MCP and plugins support the account. Disabled means off in server code.</p>
+      <p className="mute">This page, <a href="/api/docs"><code>GET /api/docs</code></a> and the <a href="/openapi.json">OpenAPI 3.1 spec</a> come from the same source, so they cannot disagree. <b>The Velta account endpoints come first because that is the main product. Public login, Velta keys and free models are live;</b> Velta pays for every call, within daily limits: there are no top-ups or payments, and no money is accepted. Tools, MCP and plugins support the account. Disabled means off in server code.</p>
 
       <h2>Endpoints</h2>
       <div className="rows">

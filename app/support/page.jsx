@@ -26,7 +26,7 @@ export default function Support() {
       <ol>
         <li>Sign in with Google and create a Velta key in the <a href="/app">account console</a>. The key is shown once and stored hashed.</li>
         <li>Call verified $0 free models, 10 free requests per account per UTC day, with agent budgets, caps and receipts.</li>
-        <li>Top-ups and money balances are not live yet, no money is being accepted, and Velta takes no fee.</li>
+        <li>Velta pays for every call: there are no top-ups or payments, no money is accepted, and Velta takes no fee.</li>
       </ol>
 
       <h2>The account API</h2>
@@ -77,8 +77,8 @@ export default function Support() {
         Recover a lost key (revoke it in the console at once and create a new one),
         hold a money balance, take a payment, move funds, or prove a
         call on-chain. Public sign-up, Velta keys, free models and paid models from the sponsored daily pool are live. A Velta vault contract is
-        deployed, but public top-up is closed pending external audit: there is no deposit to make,
-        no money balance or payment path open, and no vCREDIT. The only official token is $VELTA (0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504); it is not a way to pay for Velta. The{' '}
+        deployed, but it is not used for user funds: there is no deposit to make,
+        no money balance or payment path, and no vCREDIT. The only official token is $VELTA (0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504); it is not a way to pay for Velta. The{' '}
         <a href="/status">status page</a> says so from the server’s own answer, and if that ever
         changes it will change there first. Velta charges no fee and adds no markup, ever.
       </p>

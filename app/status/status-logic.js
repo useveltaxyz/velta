@@ -20,9 +20,8 @@
  * and the console read them); the only addition is `features`, booleans
  * only, no values or secrets.
  *
- * Operator test flow proven on-chain 2026-12-17 (deposit → preCharge →
- * settle → record → withdraw). Public top-up remains closed pending
- * external audit; no money is being accepted and Velta takes no fee.
+ * Velta is free to use: Velta pays for every call, no money is accepted
+ * and Velta takes no fee.
  * vault/vault_deployed are true as deployed; vault_topups_open, billing,
  * x402 and web_search derive from server config (env AND wiring) and stay
  * false until both exist — topupsEnabled is hard-false in configStatus and
@@ -213,11 +212,11 @@ export function componentStates(status) {
     : 'Not offered: web search is off by default (POST /api/search returns 503 search_disabled) pending deploy verification or an operator Tavily/Brave key. The web tool fetches one public page you name; it does not search.';
   const rows = [
     ['accounts', 'Velta account and login — the main product', 'Live and public: any Google account can sign in, create a Velta key and use the free tier.'],
-    ['payments', 'Velta balance, top-ups and payments', 'No card, USDC or any other payment path, no balance to fund or withdraw, and no money being accepted. Velta takes no fee and adds no markup; the fee constant in code is 0.'],
+    ['payments', 'Velta balance, top-ups and payments', 'None, by design: Velta is free to use and pays for every call within daily limits. No card, USDC or any other payment path, no balance to fund or withdraw, and no money being accepted. Velta takes no fee and adds no markup; the fee constant in code is 0.'],
     ['custodial', 'Velta-key completions, agent limits and receipts', 'Public model calls with a Velta key, agent budgets, caps, reservations and receipts. Velta takes no fee. Free models: 10 free requests per account per UTC day inside shared limits of 20 requests a minute and 50 a day, behind an operator kill switch.'],
-    ['vault', 'Vault', 'The Velta vault has been tested end to end on-chain by the operator (deposit, allowance, charge, settle, withdraw). Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee. The Velta vault 0x824BeB7D1B6690Ea1b8362b085D29C0B66D59248 on Robinhood Chain, deployed 2026-12-17 with per-user cap and expiring holds, external audit pending; balance is read-only on /vault.'],
+    ['vault', 'Vault', 'Velta does not take deposits or payments: the vault is not used for user funds, no money is accepted, and Velta takes no fee. The Velta vault 0x824BeB7D1B6690Ea1b8362b085D29C0B66D59248 on Robinhood Chain, deployed 2026-12-17 with per-user cap and expiring holds; it is not used for user funds, and the balance is read-only on /vault.'],
     ['vcredit', 'vCREDIT', 'No vCREDIT token exists. The only official Velta token is $VELTA (0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504); it is not a credit and cannot pay for calls. If a vCREDIT token is trading somewhere, Velta did not issue it.'],
-    ['onchain', 'On-chain records and receipts', 'The Velta vault has been tested end to end on-chain by the operator (deposit, allowance, charge, settle, withdraw). Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee. Billing is fail-closed, so no public call records are being written.'],
+    ['onchain', 'On-chain records and receipts', 'Velta does not take deposits or payments: the vault is not used for user funds, no money is accepted, and Velta takes no fee. Billing is fail-closed, so no public call records are being written.'],
     ['streaming', 'Streaming completions', streamingDetail],
     ['search', 'Web search', searchDetail],
     ['paid', 'Paid models', f0.paid_models === true

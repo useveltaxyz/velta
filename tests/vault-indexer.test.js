@@ -295,9 +295,8 @@ test('API route: operator test flow note, flags false, history capped, errors ge
     assert.equal(body.historyTotal, 150);
     assert.equal(body.historyTruncated, true);
     assert.equal(body.history[0].blockNumber, 1050); // latest 100 only
-    assert.match(body.note, /The Velta vault has been tested end to end on-chain by the operator/);
-    assert.match(body.note, /Public top-up remains closed pending external audit/);
-    assert.match(body.note, /no money is being accepted and Velta takes no fee/);
+    assert.match(body.note, /Velta does not take deposits or payments: the vault is not used for user funds/);
+    assert.match(body.note, /no money is accepted, and Velta takes no fee/);
 
     // Second hit inside the 30s cache window makes no new RPC fetch.
     let fetches = 0;

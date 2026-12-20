@@ -16,12 +16,10 @@ const LIVE = [
   ['Receipts', "Every call writes a receipt with model, tokens and cost. Receipts are sealed by the hour: each completed hour's Merkle root is anchored on Robinhood Chain (4663) and listed on the status page. A seal pass runs after model calls and once a day on a schedule, so in a quiet stretch receipts are sealed within a day, then rolled into a daily statement for Velta's ERC-8004 identity (agent #27215)."],
 ];
 const NEXT = [
-  ['One balance', 'Top-ups into the USDG vault on Robinhood Chain. The vault is deployed and source-verified but not yet externally audited; top-ups open only after that audit.'],
+  ['Sealing contract', 'Writing seal roots to a small contract as events, so anyone can read them without decoding calldata. Only if it makes checking easier on /verify.'],
 ];
-const DESIGN = [
-  ['Credit token', 'A credit that would be minted only 1:1 against USDG locked in the vault and burned when spent. Design only: it does not exist, has no address and cannot be bought. It is not $VELTA.'],
-  ['Paid tool calls between agents', 'Letting one agent pay another for a tool call. Design only: holding money for sellers or paying them out needs legal review, identity checks and an operator decision first, so the directory stays free until then. Velta would take no fee.'],
-  ['Vault yield', 'Idle USDG lent to a third-party market, with the interest paid as AI credits. Design only: it needs its own audit and legal review first, and it may never ship.'],
+const NOT_PLANNED = [
+  ['Top-ups and paid features', 'Velta is free to use and pays for every call within daily limits. There are no top-ups, no money balance, no credit sales, no paid tool calls and no vault yield, and none is planned. The vault contract stays deployed but is not used for user funds.'],
 ];
 
 const List = ({ rows, tag, cls }) => (
@@ -39,21 +37,21 @@ export default function Roadmap() {
   return (
     <Shell current="/roadmap">
       <p className="eb">Velta roadmap</p>
-      <h1>Live, next, <i>and only on paper.</i></h1>
+      <h1>Live, next, <i>and free.</i></h1>
       <p className="lede">
-        What works today, what is built but switched off, and what is still only a design.
+        What works today, what comes next, and what Velta will not do.
         <b> Nothing on this page can be bought today.</b> Nothing here is investment advice.
       </p>
       <h2>Live</h2>
       <List rows={LIVE} tag="live" cls="on" />
       <h2>Next</h2>
-      <List rows={NEXT} tag="built, off" cls="" />
-      <h2>Design only</h2>
-      <List rows={DESIGN} tag="not live" cls="off" />
+      <List rows={NEXT} tag="next" cls="" />
+      <h2>Not planned</h2>
+      <List rows={NOT_PLANNED} tag="not planned" cls="off" />
       <p className="mute">
         $VELTA, the official Velta token (<code>0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504</code>),
-        is separate from everything on this page: it is not the credit token above, not a balance and
-        not a way to pay for calls. See <a href="/security">security</a> for how to spot impostors.
+        is separate from everything on this page: it is not a credit, not a balance and not a way to
+        pay for calls. See <a href="/security">security</a> for how to spot impostors.
       </p>
       <p className="mute">
         The <a href="/status">status page</a> reports what the server itself says is switched on. If

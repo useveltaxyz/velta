@@ -45,7 +45,7 @@ export default function Console() {
         ? <a href="/api/auth/google" className="btn p">Sign in</a>
         : <a href="/status" className="btn p">Live status</a>} />
     <main className="wrap cs">
-      <div className="eb">Console</div><h1>Velta <i>console.</i></h1><p style={{ color: 'var(--mute)' }}>Live public free tier. Sign in with Google, create a Velta key, and call free and paid models: 10 free requests per account per UTC day. Top-ups and money balances are not live yet.</p>
+      <div className="eb">Console</div><h1>Velta <i>console.</i></h1><p style={{ color: 'var(--mute)' }}>Live public free tier. Sign in with Google, create a Velta key, and call free and paid models: 10 free requests per account per UTC day. Velta pays for every call: there are no top-ups and no payments.</p>
       {err && <div className="err" role="alert" style={{ marginTop: 14 }}>{err}</div>}
       {!d ? <div className="card gate"><div><b>Loading…</b></div><p>Connecting to your account.</p></div>
         : !d.user ? <SignIn cfg={d.config} />
@@ -87,7 +87,7 @@ function SignIn({ cfg }) {
   }
   return (<div className="card gate"><div><b>Sign in to Velta</b>
     <a className="btn p" href="/api/auth/google">Continue with Google</a></div>
-    <p>Anyone can sign in with a Google account, create a Velta key and call verified $0 free models: 10 free requests per account per UTC day, up to 5 live keys. There are no purchases, top-ups or money balances yet, and Velta takes no fee.</p></div>);
+    <p>Anyone can sign in with a Google account, create a Velta key and call verified $0 free models: 10 free requests per account per UTC day, up to 5 live keys. Velta pays for every call: there are no purchases, top-ups or payments, and Velta takes no fee.</p></div>);
 }
 
 function Setup({ cfg }) {
@@ -109,7 +109,7 @@ function Overview({ d, go }) {
   const days = [...Array(7)].map((_, i) => { const x = new Date(); x.setDate(x.getDate() - 6 + i); return x.toISOString().slice(0, 10); });
   const mx = Math.max(1e-9, ...days.map((k) => d.days[k] || 0)), today = days[6];
   return (<><h2>Overview</h2><p className="d">What your account and agents are doing.</p>
-    <div className="tiles"><Tile l="Free requests today" v={`${d.user.freeToday ?? 0} / ${d.user.freeDailyLimit ?? 10}`} e="per account, resets 00:00 UTC" a /><Tile l="Spent today" v={usd(d.user.today ?? d.days[today] ?? 0)} e={d.config?.accountDailyCapUsd ? `of ${usd(d.config.accountDailyCapUsd)} account daily cap` : 'models'} /><Tile l="Balance (test credits)" v={usd(d.balance?.available_usd ?? d.user.balance)} e={d.balance?.reserved_usd ? `${usd(d.balance.reserved_usd)} reserved · no cash value` : 'no cash value · top-ups not live'} /><Tile l="API keys" v={d.keys.length} e={d.keys.filter((k) => k.status === 'active').length + ' active'} /></div>
+    <div className="tiles"><Tile l="Free requests today" v={`${d.user.freeToday ?? 0} / ${d.user.freeDailyLimit ?? 10}`} e="per account, resets 00:00 UTC" a /><Tile l="Spent today" v={usd(d.user.today ?? d.days[today] ?? 0)} e={d.config?.accountDailyCapUsd ? `of ${usd(d.config.accountDailyCapUsd)} account daily cap` : 'models'} /><Tile l="Balance (test credits)" v={usd(d.balance?.available_usd ?? d.user.balance)} e={d.balance?.reserved_usd ? `${usd(d.balance.reserved_usd)} reserved · no cash value` : 'no cash value · paid by Velta'} /><Tile l="API keys" v={d.keys.length} e={d.keys.filter((k) => k.status === 'active').length + ' active'} /></div>
     <div className="card box"><h3>Model spend, last 7 days</h3><div className="chart">{days.map((k) => <div key={k}><i style={{ height: Math.max(2, (d.days[k] || 0) / mx * 100) + '%' }} title={usd(d.days[k] || 0)} />{k.slice(8)}</div>)}</div></div>
     <div className="card box"><h3>Get set up</h3><ul className="chk">
       <li className={d.receipts.length ? 'ok' : ''}>Use your free tier<a href="#billing" onClick={() => go('billing')}>Free tier</a></li>
@@ -235,10 +235,10 @@ function FreeTier({ d, act }) {
     const r = await act(() => api('/api/operator/test-credits', 'POST', { email: f.email.trim(), amount: +f.amount, reference: f.reference.trim() }), 'Credits granted');
     if (r) setF({ email: '', amount: '', reference: '' });
   };
-  return (<><h2>Free tier</h2><p className="d">Velta is live and public: sign in with Google and call verified $0 free models with your Velta key. Top-ups and money balances are not live yet, no money is being accepted, and Velta takes no fee.</p>
+  return (<><h2>Free tier</h2><p className="d">Velta is live and public: sign in with Google and call verified $0 free models with your Velta key. Velta pays for every call: there are no top-ups or payments, no money is accepted, and Velta takes no fee.</p>
     <div className="tiles"><Tile l="Free requests today" v={`${d.user.freeToday ?? 0} / ${d.user.freeDailyLimit ?? 10}`} e="resets 00:00 UTC" a /><Tile l="Balance (test credits)" v={usd(d.balance?.available_usd ?? d.user.balance)} e="available · no cash value" /><Tile l="Reserved" v={usd(d.balance?.reserved_usd ?? 0)} e="held by in-flight calls, remainder refunded" /><Tile l="Spent today" v={usd(d.balance?.spent_today_usd ?? d.user.today ?? 0)} e={d.balance?.account_daily_cap_usd ? `of ${usd(d.balance.account_daily_cap_usd)} daily cap · fee $0` : 'fee $0'} /></div>
-    <div className="card box"><h3>Top-ups are not live</h3><p style={{ color: 'var(--mute)' }}>There is no deposit address, card checkout or money balance yet, and no money is being accepted. The balance above is operator-issued test credits with no cash value: they cannot be bought, transferred or cashed out. When a call runs, Velta reserves the maximum cost, settles the exact upstream cost with no fee or markup, and refunds the rest of the hold. Paid models run from a daily pool Velta funds; see /status for the live limits.</p></div>
-    <div className="card box"><h3>How the free tier works</h3><p style={{ color: 'var(--mute)' }}>Free calls use verified $0 models only, Velta takes no fee and nothing is deducted, even at a $0.00 credit balance. Each account gets 10 free requests per UTC day and up to 5 live keys, inside shared limits of 20 requests a minute and 50 a day across Velta. When your daily quota runs out, wait for 00:00 UTC. Top-ups, money balances, card, wallet and cross-account payments are not live.</p></div>
+    <div className="card box"><h3>No top-ups, by design</h3><p style={{ color: 'var(--mute)' }}>Velta is free to use: there is no deposit address, card checkout or money balance, and no money is accepted. The balance above is operator-issued test credits with no cash value: they cannot be bought, transferred or cashed out. When a call runs, Velta reserves the maximum cost, settles the exact upstream cost with no fee or markup, and refunds the rest of the hold. Paid models run from a daily pool Velta funds; see /status for the live limits.</p></div>
+    <div className="card box"><h3>How the free tier works</h3><p style={{ color: 'var(--mute)' }}>Free calls use verified $0 models only, Velta takes no fee and nothing is deducted, even at a $0.00 credit balance. Each account gets 10 free requests per UTC day and up to 5 live keys, inside shared limits of 20 requests a minute and 50 a day across Velta. When your daily quota runs out, wait for 00:00 UTC. There are no top-ups, money balances, card, wallet or cross-account payments.</p></div>
     <Holder say={act} />
     {d.user.isOperator && <div className="card box"><h3>Operator: grant test credits (simulation only)</h3><p style={{ color: 'var(--mute)', marginBottom: 12 }}>Grant up to 25 test credits (no cash value) to an account that has signed in. A unique reference (8–120 letters, digits, dots, dashes or underscores) is required, so the same grant can never be credited twice.</p>
       <form className="f" onSubmit={grant}>

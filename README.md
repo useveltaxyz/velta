@@ -17,9 +17,10 @@ fee and adds no markup.
   `0xB37C1b649Cc8898bcEF2DfC5172F7b36fA1D6504` on Robinhood Chain (4663). Any other token using the Velta
   name is not ours. The token is separate from the product: it is not
   a payment method, credit or balance inside Velta.
-- **Top-up is closed.** Money balance and payments are not live yet;
-  they open only after an external audit. Paid models run only from
-  the sponsored pool above, whose credits have no cash value.
+- **Free to use, no top-ups.** Velta pays for every call within daily
+  limits. There is no money balance, top-up or payment, and none is
+  planned. Paid models run from the sponsored pools above, whose
+  credits have no cash value.
 - **On-chain seals.** Receipts are sealed by the hour: a Merkle root of
   each completed hour is written to Robinhood Chain (4663). A seal pass
   runs after model calls and once a day from Vercel Cron

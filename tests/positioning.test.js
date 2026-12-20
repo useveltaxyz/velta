@@ -27,11 +27,11 @@ test('the Velta account is the face of the site, no BYOK', () => {
   }
 });
 
-test('public free tier and not-live money status are prominent and nothing fake is sold', () => {
+test('free to use, no top-ups, and nothing fake is sold', () => {
   // The operator removed the hero status banner; factual status stays on /status.
   assert.doesNotMatch(landing, /live-status/);
   assert.doesNotMatch(landing, /Live now: anyone can sign in with Google/);
-  assert.match(status.replace(/\s+/g, ' '), /free models are live on the public free tier, and paid models run from a daily pool Velta funds whenever the Paid models row below says enabled; top-ups and money balances are not live yet\.<\/b> The Velta vault has been tested end to end on-chain by the operator \(deposit, allowance, charge, settle, withdraw\)\. Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee/);
+  assert.match(status.replace(/\s+/g, ' '), /Velta pays for every call: there are no top-ups and no payments\.<\/b> Velta does not take deposits: the vault is not used for user funds, no money is accepted, and Velta takes no fee/);
   for (const src of [landing, shell, status]) {
     assert.doesNotMatch(src, /top up now|deposit now|sign up now|create your account|buy credits|earn yield/i);
     assert.doesNotMatch(src, /\b(balance|accounts|payments|vault)\b[^.<]{0,30}\b(is|are) (now )?live\b/i);
@@ -41,11 +41,11 @@ test('public free tier and not-live money status are prominent and nothing fake 
   assert.doesNotMatch(landing, /fee for Velta|earn a fee|8% (fee|over)/i);
 });
 
-test('docs and status put the account first and keep money not live', () => {
+test('docs and status put the account first and take no money', () => {
   const d = apiDocs();
   assert.match(d.summary, /^The main Velta product is one account and balance/);
   assert.match(d.summary, /Public free tier is live for Google login, Velta keys and verified \$0 free models/);
-  assert.match(d.summary, /top-ups, money balances and payments are not live, no money is being accepted, and Velta takes no fee/);
+  assert.match(d.summary, /Velta pays for every call within daily limits; there are no top-ups, money balances or payments, no money is accepted, and Velta takes no fee/);
   assert.deepEqual(d.endpoints.slice(0, 2).map((e) => e.path),
     ['/api/v1/models', '/api/v1/chat/completions']);
   assert.ok(!d.endpoints.some((e) => /byok/i.test(e.path)));
@@ -73,7 +73,7 @@ test('security page states key custody that can be checked on-chain', async () =
 test('roadmap lists paid models and the holder tier as live, not switched off', async () => {
   const roadmap = await read('app/roadmap/page.jsx');
   const live = roadmap.slice(roadmap.indexOf('const LIVE'), roadmap.indexOf('const NEXT'));
-  const next = roadmap.slice(roadmap.indexOf('const NEXT'), roadmap.indexOf('const DESIGN'));
+  const next = roadmap.slice(roadmap.indexOf('const NEXT'), roadmap.indexOf('const NOT_PLANNED'));
   assert.match(live, /Paid models \(400\+\)/);
   assert.match(live, /up to \$2 of model cost per UTC day/);
   assert.match(live, /\$VELTA holder tier/);

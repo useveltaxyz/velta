@@ -12,6 +12,14 @@ const REPO = 'https://github.com/useveltaxyz/velta';
 // endpoint, a commit or a release. Nothing here promises a future feature.
 const ENTRIES = [
   {
+    version: 'v0.5.2',
+    date: '2026-12-21',
+    items: [
+      ['Free, by design', <>Velta is free to use: Velta pays for every call, within the daily limits on <a href="/status">/status</a>. There are no top-ups, no money balance and no payments, and none is planned. The site no longer says top-ups open after an audit.</>],
+      ['Roadmap', <><a href="/roadmap">/roadmap</a> drops the paid designs (credit token, paid tool calls, vault yield) and lists them as not planned. The vault contract stays deployed but is not used for user funds.</>],
+    ],
+  },
+  {
     version: 'v0.5.1',
     date: '2026-12-21',
     items: [

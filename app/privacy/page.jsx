@@ -3,7 +3,7 @@ import '../status/shell.css';
 
 export const metadata = {
   title: 'Velta Privacy Policy — The money layer for AI agents.',
-  description: 'Privacy for Velta, the money layer for AI agents. Public free tier live; top-ups closed and no funds accepted.',
+  description: 'Privacy for Velta, the money layer for AI agents. Free to use: no top-ups and no funds accepted.',
 };
 
 export default function Privacy() {
@@ -63,7 +63,7 @@ export default function Privacy() {
       <h2>The vault and public chain data</h2>
       <p className="mute">
         The Velta vault (<code>0x824BeB7D1B6690Ea1b8362b085D29C0B66D59248</code> on Robinhood Chain,
-        chain 4663) is deployed with public top-up closed pending external audit, so this site
+        chain 4663) is deployed but not used for user funds, so this site
         collects no deposit and asks for no wallet signature. Looking up an address on the vault
         page reads public contract state and events from a public RPC. Anything that happens
         on-chain is public, permanent and linkable to the address that did it. Settlement events

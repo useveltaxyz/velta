@@ -321,7 +321,7 @@ test('top-up intake and balance wiring are fail-closed in the routes', () => {
   assert.match(read('app/api/me/route.js'), /balance: await balanceFor/);
   assert.match(read('app/api/operator/test-credits/route.js'), /test_credits_no_cash_value/);
   const page = read('app/app/page.jsx');
-  assert.match(page, /Top-ups are not live/);
+  assert.match(page, /No top-ups, by design/);
   assert.match(page, /\/api\/operator\/test-credits/);
   assert.match(page, /Stream the answer/);
 });

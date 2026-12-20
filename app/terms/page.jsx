@@ -3,7 +3,7 @@ import '../status/shell.css';
 
 export const metadata = {
   title: 'Velta Terms of Service — The money layer for AI agents.',
-  description: 'Terms for Velta, the money layer for AI agents. Public free tier live, public top-up closed pending external audit. No fee, ever.',
+  description: 'Terms for Velta, the money layer for AI agents. Free to use: no top-ups, no money accepted. No fee, ever.',
 };
 
 export default function Terms() {
@@ -45,7 +45,7 @@ export default function Terms() {
       <p className="mute">
         The Velta vault contract (<code>0x824BeB7D1B6690Ea1b8362b085D29C0B66D59248</code> on
         Robinhood Chain, chain 4663) is deployed and its source is verified.
-        <b> Public top-up is closed pending external audit.</b> No deposit is solicited or accepted
+        <b> Velta takes no deposits.</b> No deposit is solicited or accepted
         through this site, and the address is published for verification only — it is not a deposit
         instruction. Do not send funds to it.
       </p>
@@ -73,7 +73,7 @@ export default function Terms() {
           freeze, pause or blacklist addresses and its value can depeg. Robinhood Chain can halt,
           reorganise, censor or change its rules. Velta cannot fix any of that.</li>
         <li><b>Audit status.</b> The contract has had internal review and operator test flows. It
-          has not been externally audited, which is why public top-up stays closed.</li>
+          has not been externally audited, and it is not used for user funds.</li>
       </ul>
 
       <h2>3. Your Velta key</h2>
@@ -100,7 +100,7 @@ export default function Terms() {
         <li>hammer, scan or scrape at volume, or degrade Velta or the services behind it;</li>
         <li>send other people&apos;s personal data or credentials to a model you have no right to send it to;</li>
         <li>pass Velta off as audited, licensed, insured or endorsed, or sell access to it as your own product;</li>
-        <li>present any address as a Velta deposit address while public top-up is closed, or collect funds in Velta&apos;s name.</li>
+        <li>present any address as a Velta deposit address, or collect funds in Velta&apos;s name.</li>
       </ul>
       <p className="mute">
         Rate limits apply, and access can be limited or switched off to protect the service or the
@@ -121,7 +121,7 @@ export default function Terms() {
         answers, stale prices, third-party outages, or decisions made on data shown here. Nothing
         in these terms excludes liability that cannot lawfully be excluded, or consumer rights you
         have by law. Anyone who interacts with the vault contract directly, against the
-        closed-top-up notice above, does so at their own risk; on-chain transactions cannot be undone.
+        no-deposit notice above, does so at their own risk; on-chain transactions cannot be undone.
       </p>
 
       <h2>8. Privacy and security</h2>

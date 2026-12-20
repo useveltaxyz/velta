@@ -4,7 +4,7 @@ import { SiteNav } from '../site-nav.jsx';
 
 export const metadata = {
   title: 'Velta plugins — The money layer for AI agents.',
-  description: 'SDK and agent plugins for Velta, the money layer for AI agents. Public free tier live. No fee, ever. Top-ups are not live yet.',
+  description: 'SDK and agent plugins for Velta, the money layer for AI agents. Free to use: Velta pays for every call. No top-ups, no payments, no fees.',
 };
 
 export default function Plugins() {

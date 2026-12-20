@@ -4,7 +4,7 @@ export const dynamic = 'force-dynamic';
 // GET /api/balance — session cookie or Velta API key (Bearer vk_...).
 // Reports the test-credit balance exactly as the ledger holds it:
 // available (spendable), reserved (held by in-flight calls), spent today,
-// caps, fee 0. Money balances/top-ups are not live and say so here.
+// caps, fee 0. There are no money balances or top-ups: Velta pays for every call.
 export async function GET(req) {
   try {
     let user;

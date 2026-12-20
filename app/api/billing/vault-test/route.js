@@ -23,7 +23,7 @@ export async function GET() {
     asset: cfg.asset, operatorAddress: cfg.operatorAddress,
     broadcastEnabled: cfg.broadcastEnabled,
     publicBillingEnabled: false, topupsEnabled: false, fee: 0,
-    note: 'Operator test mode only: staticCall simulation + durable journal. Public billing and top-ups remain closed pending external audit; no money is being accepted and Velta takes no fee.',
+    note: 'Operator test mode only: staticCall simulation + durable journal. Velta takes no deposits and no payments; no money is accepted and Velta takes no fee.',
   });
 }
 

@@ -8,9 +8,8 @@ import { rateLimit } from '../../../lib/tools-common.js';
 export const dynamic = 'force-dynamic';
 
 // GET /api/vault[?address=0x…] — read-only deployed VeltaVault state/history.
-// Operator test flow proven on-chain 2026-12-17 (deposit → preCharge →
-// settle → record → withdraw). Public top-up remains closed pending
-// external audit; no money is being accepted and Velta takes no fee.
+// Velta is free to use and takes no deposits; the vault is not used for
+// user funds, no money is accepted and Velta takes no fee.
 // Billing/x402 flags derive from server config (env AND wiring, see
 // lib/policy.js) and stay false; no signing/broadcast is wired here.
 // Amounts atomic USDG (6 dec) strings.
@@ -20,8 +19,8 @@ export const dynamic = 'force-dynamic';
 // timeout- and byte-capped RPC reads, history is capped at the latest
 // 100 events (totals still cover the full indexed history), and errors
 // are generic — RPC/config detail never reaches the caller.
-const NOTE = 'The Velta vault has been tested end to end on-chain by the operator (deposit, allowance, charge, settle, withdraw). '
-  + 'Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee.';
+const NOTE = ''
+  + 'Velta does not take deposits or payments: the vault is not used for user funds, no money is accepted, and Velta takes no fee.';
 const HISTORY_LIMIT = 100;
 const RATE_LIMIT_PER_MINUTE = 60;
 

@@ -4,7 +4,7 @@ import './shell.css';
 
 export const metadata = {
   title: 'Velta status — The money layer for AI agents.',
-  description: 'Live status for Velta, the money layer for AI agents. Public free tier live; top-ups and money balances are not. No fee, ever.',
+  description: 'Live status for Velta, the money layer for AI agents. Free to use: Velta pays for every call. No top-ups, no payments, no fees.',
 };
 
 export default function Status() {
@@ -15,8 +15,8 @@ export default function Status() {
       <p className="lede">
         <b>The main product direction is one balance and one Velta key. Public login,
         Velta keys and free models are live on the public free tier, and paid models run from a
-        daily pool Velta funds whenever the Paid models row below says enabled; top-ups and money
-        balances are not live yet.</b> The Velta vault has been tested end to end on-chain by the operator (deposit, allowance, charge, settle, withdraw). Public top-up remains closed pending external audit; no money is being accepted and Velta takes no fee. Below that, this
+        daily pool Velta funds whenever the Paid models row below says enabled. Velta pays for every call:
+        there are no top-ups and no payments.</b> Velta does not take deposits: the vault is not used for user funds, no money is accepted, and Velta takes no fee. Below that, this
         page calls the secondary and supporting endpoints from your browser and shows the result as it
         came back, including failures.
       </p>
