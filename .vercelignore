@@ -13,7 +13,6 @@ lib/payments-stripe.js
 lib/payments-schema.sql
 lib/accounts-schema.sql
 lib/marketplace.js
-lib/receipts.js
 SETUP_CHECKLIST.md
 LEGAL_OPERATOR.md
 PAID_MODELS_SEARCH.md
