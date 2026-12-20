@@ -12,6 +12,14 @@ const REPO = 'https://github.com/useveltaxyz/velta';
 // endpoint, a commit or a release. Nothing here promises a future feature.
 const ENTRIES = [
   {
+    version: 'v0.5.1',
+    date: '2026-12-21',
+    items: [
+      ['Verify a receipt', <><a href="/verify">/verify</a> checks a receipt against its seal on Robinhood Chain in your browser: it hashes the receipt, folds the Merkle proof and reads the seal transaction from a public RPC. Paste a proof someone shared, or load one of your own. The page also has the same check as a short script with no Velta code.</>],
+      ['Seal wallet, stated plainly', <>The <a href="/security">security page</a> now says what the seal wallet&apos;s history shows: besides seals, a $VELTA approval, a swap and a bridge transfer, from before it was kept to sealing only.</>],
+    ],
+  },
+  {
     version: 'v0.5.0',
     date: '2026-12-20',
     items: [

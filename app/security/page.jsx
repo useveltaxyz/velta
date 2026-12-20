@@ -27,7 +27,7 @@ export default function Security() {
       <ul>
         <li><b>Velta keys:</b> sign in with Google, create a Velta key in the console, and call free models with it. There is no bring-your-own-key path: Velta never asks for your OpenRouter key, seed phrase or private key.</li>
         <li><b>API:</b> your Velta key is read from the Authorization header and checked against your account, agents and limits before a call is made. Callers cannot choose an upstream address.</li>
-        <li><b>Receipts and seals:</b> every call writes a receipt. Receipts are sealed by the hour: a Merkle root of each completed hour is anchored on Robinhood Chain (4663), listed on the <a href="/status">status page</a> with its transaction hash. A seal pass runs after model calls and once a day on a schedule, so in a quiet stretch receipts are sealed within a day. Each day with sealed receipts also gets a <a href="/api/statements">daily statement</a> for Velta's ERC-8004 identity (agent #27215).</li>
+        <li><b>Receipts and seals:</b> every call writes a receipt. Receipts are sealed by the hour: a Merkle root of each completed hour is anchored on Robinhood Chain (4663), listed on the <a href="/status">status page</a> with its transaction hash. Anyone can check one against the chain on <a href="/verify">/verify</a>. A seal pass runs after model calls and once a day on a schedule, so in a quiet stretch receipts are sealed within a day. Each day with sealed receipts also gets a <a href="/api/statements">daily statement</a> for Velta's ERC-8004 identity (agent #27215).</li>
         <li><b>Strict requests:</b> known fields only, text messages only, bounded message count and length, bounded output tokens, a 64 KiB body, a capped upstream response, and a timeout. Streaming is supported and settles the exact cost when the stream ends.</li>
       </ul>
 
@@ -103,8 +103,11 @@ export default function Security() {
           allowance and the per-user daily cap, and the Safe can revoke it at once. It is not wired to
           this site while top-up is closed.</li>
         <li><b>Receipt seals: one hot key.</b> <code>0xfe40ee1de86f7066f75f5eff5dcea5ccfd636362</code> writes
-          the hourly Merkle roots. It holds only gas money and has no power over any balance; a
-          compromised seal key could write a false root, which is why each seal is public and checkable.</li>
+          the hourly Merkle roots and the daily statements. It is meant to hold only gas money and has no
+          power over any balance. Its history is not only seals: it also shows a $VELTA approval, a swap
+          and a bridge transfer from before it was kept to sealing only, all visible on the explorer. A
+          compromised seal key could write a false root for new receipts, never change an old one, which
+          is why each seal is public and checkable: anyone can check a receipt on <a href="/verify">/verify</a>.</li>
         <li><b>Selectors, if you want to check by hand:</b> <code>owner()</code> 0x8da5cb5b,{' '}
           <code>getThreshold()</code> 0xe75235b8, <code>getOwners()</code> 0xa0e67e2b.</li>
       </ul>
