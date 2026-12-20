@@ -1,5 +1,6 @@
 import { fail, httpErr, keyFromAuth, requireUser } from '@/lib/core';
 import { listSeals, receiptProof, runSeal } from '@/lib/seal';
+import { runStatements } from '@/lib/statements';
 import { rateLimit } from '@/lib/tools-common';
 
 export const dynamic = 'force-dynamic';
@@ -7,7 +8,7 @@ export const maxDuration = 60;
 
 // GET /api/seals            public list of recent receipt seals (roots and tx hashes only)
 // GET /api/seals?receipt=ID Merkle proof for one of your receipts (session or Velta key)
-// POST /api/seals           run a seal pass now; operator only (Bearer CRON_SECRET)
+// POST /api/seals           run a seal and a statement pass now; operator only (Bearer CRON_SECRET)
 export async function GET(req) {
   try {
     rateLimit(req, 'seals', 60);
@@ -27,6 +28,7 @@ export async function POST(req) {
     const secret = String(process.env.CRON_SECRET || '').trim();
     const sent = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
     if (!secret || sent.length !== secret.length || sent !== secret) throw httpErr(401, 'unauthorized', 'Operator only');
-    return Response.json(await runSeal());
+    const seal = await runSeal();
+    return Response.json({ ...seal, statements: await runStatements() });
   } catch (e) { return fail(e); }
 }

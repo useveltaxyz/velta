@@ -22,8 +22,9 @@ fee and adds no markup.
   the sponsored pool above, whose credits have no cash value.
 - **On-chain seals.** Receipts are sealed by the hour: a Merkle root of
   each completed hour is written to Robinhood Chain (4663). A seal pass
-  runs after model calls, so in a quiet stretch the next seal waits for
-  the next call. See
+  runs after model calls and once a day from Vercel Cron
+  (`/api/cron/seal`, needs `CRON_SECRET`), so receipts are sealed within a
+  day even when it is quiet. See
   https://www.usevelta.xyz/status and `/api/seals`.
 - **ERC-8004 identity and daily statements.** Velta's registration file
   (ERC-8004 registration-v1) is served at

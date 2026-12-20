@@ -12,7 +12,7 @@ const LIVE = [
   ['$VELTA holder tier', 'Link a wallet by signing a plain text message: no transaction, no gas, nothing moved; Velta only reads the balance. Holding at least 1,000,000 $VELTA for 24 hours raises the daily free-request limit from 10 to 30, rechecked every 6 hours. It does not add paid-model credit, and the shared free-model limit of 50 requests a day still applies.'],
   ['Agents and sub-agents', 'Budgets, daily caps, per-call limits, model allowlists, pause and a loop breaker, enforced in the database on every call.'],
   ['Account tools over MCP', 'With a Velta key, agents call models and create, set limits for and pause their own sub-agents.'],
-  ['Receipts', "Every call writes a receipt with model, tokens and cost. Receipts are sealed by the hour: each completed hour's Merkle root is anchored on Robinhood Chain (4663) and listed on the status page. A seal pass runs after model calls, so in a quiet stretch the next seal waits for the next call."],
+  ['Receipts', "Every call writes a receipt with model, tokens and cost. Receipts are sealed by the hour: each completed hour's Merkle root is anchored on Robinhood Chain (4663) and listed on the status page. A seal pass runs after model calls and once a day on a schedule, so in a quiet stretch receipts are sealed within a day, then rolled into a daily statement for Velta's ERC-8004 identity (agent #27215)."],
 ];
 const NEXT = [
   ['One balance', 'Top-ups into the USDG vault on Robinhood Chain. The vault is deployed and source-verified but not yet externally audited; top-ups open only after that audit.'],

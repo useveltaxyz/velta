@@ -9,7 +9,7 @@
   "mcp": {
     "url": "https://www.usevelta.xyz/api/mcp",
     "transport": "JSON-RPC 2.0 over HTTP (POST), stateless, no SSE",
-    "tools": 23,
+    "tools": 24,
     "auth": "none"
   },
   "packages": [

@@ -84,7 +84,7 @@ const manifest = {
   published: 'On npm as velta-sdk, velta-elizaos-plugin and velta-virtuals-game, and as the same tarballs on Velta\'s own site, with source in packages/ of github.com/useveltaxyz/velta. The Claude Code plugin is a tarball only. No marketplace or plugin-directory listing.',
   auth: 'Read-only tools, MCP and catalog need no account. Chat uses a Velta key: free models, and paid models from a daily pool Velta funds. Velta charges no fee and adds no markup — not now, not later.',
   not_live: 'Public Velta login, keys, free models and the sponsored paid-model pool are live; top-ups, money balance and payments are not live and no money is accepted. Nothing here signs transactions or moves funds.',
-  mcp: { url: `${SITE}/api/mcp`, transport: 'JSON-RPC 2.0 over HTTP (POST), stateless, no SSE', tools: 23, auth: 'none' },
+  mcp: { url: `${SITE}/api/mcp`, transport: 'JSON-RPC 2.0 over HTTP (POST), stateless, no SSE', tools: 24, auth: 'none' },
   packages,
 };
 writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');

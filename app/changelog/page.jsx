@@ -12,6 +12,15 @@ const REPO = 'https://github.com/useveltaxyz/velta';
 // endpoint, a commit or a release. Nothing here promises a future feature.
 const ENTRIES = [
   {
+    version: 'v0.4.1',
+    date: '2026-12-20',
+    items: [
+      ['ERC-8004 agent lookup', <>New read-only tool <code>velta_erc8004_agent</code>: look up any agent by its number in the ERC-8004 Identity Registry on Robinhood Chain and see its owner, agent wallet and what its registration file claims. Try it on <a href="/tools">/tools</a> with 27215.</>],
+      ['Seals on a schedule', <>A seal and statement pass also runs once a day from a scheduled job, so receipts are sealed within a day even when no one calls a model.</>],
+      ['Identity held by the Safe', <>Velta&apos;s agent #27215 moved from the seal wallet to the 2-of-3 Safe that owns the vault (see <a href="/security">/security</a> for who holds its keys).</>],
+    ],
+  },
+  {
     version: 'v0.4.0',
     date: '2026-12-20',
     items: [

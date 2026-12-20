@@ -27,7 +27,7 @@ export default function Security() {
       <ul>
         <li><b>Velta keys:</b> sign in with Google, create a Velta key in the console, and call free models with it. There is no bring-your-own-key path: Velta never asks for your OpenRouter key, seed phrase or private key.</li>
         <li><b>API:</b> your Velta key is read from the Authorization header and checked against your account, agents and limits before a call is made. Callers cannot choose an upstream address.</li>
-        <li><b>Receipts and seals:</b> every call writes a receipt. Receipts are sealed by the hour: a Merkle root of each completed hour is anchored on Robinhood Chain (4663), listed on the <a href="/status">status page</a> with its transaction hash. A seal pass runs after model calls, so in a quiet stretch the next seal waits for the next call.</li>
+        <li><b>Receipts and seals:</b> every call writes a receipt. Receipts are sealed by the hour: a Merkle root of each completed hour is anchored on Robinhood Chain (4663), listed on the <a href="/status">status page</a> with its transaction hash. A seal pass runs after model calls and once a day on a schedule, so in a quiet stretch receipts are sealed within a day. Each day with sealed receipts also gets a <a href="/api/statements">daily statement</a> for Velta's ERC-8004 identity (agent #27215).</li>
         <li><b>Strict requests:</b> known fields only, text messages only, bounded message count and length, bounded output tokens, a 64 KiB body, a capped upstream response, and a timeout. Streaming is supported and settles the exact cost when the stream ends.</li>
       </ul>
 
