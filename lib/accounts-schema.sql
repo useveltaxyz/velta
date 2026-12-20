@@ -101,6 +101,19 @@ CREATE TABLE IF NOT EXISTS holder_pool_entitlements(
     day TIMESTAMPTZ NOT NULL, user_id TEXT NOT NULL, claimed_at TIMESTAMPTZ,
     PRIMARY KEY (day, user_id));
 
+CREATE TABLE IF NOT EXISTS tool_listings(
+    id TEXT PRIMARY KEY, owner_id TEXT NOT NULL, slug TEXT UNIQUE NOT NULL,
+    name TEXT NOT NULL, description TEXT NOT NULL, endpoint TEXT NOT NULL,
+    input_schema JSONB, homepage TEXT,
+    status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','paused','hidden')),
+    hidden_reason TEXT, reports INT NOT NULL DEFAULT 0,
+    calls INT NOT NULL DEFAULT 0, last_call_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+
+CREATE TABLE IF NOT EXISTS tool_listing_reports(
+    listing_id TEXT NOT NULL, reporter_id TEXT NOT NULL, reason TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(), PRIMARY KEY (listing_id, reporter_id));
+
 CREATE TABLE IF NOT EXISTS receipt_seals(
     id TEXT PRIMARY KEY, period_end TIMESTAMPTZ NOT NULL UNIQUE,
     receipts INT NOT NULL DEFAULT 0, root TEXT NOT NULL DEFAULT '', chain_id INT NOT NULL,
@@ -173,6 +186,10 @@ CREATE INDEX IF NOT EXISTS agents_parent ON agents(parent_agent_id);
 CREATE INDEX IF NOT EXISTS api_keys_user ON api_keys(user_id, created_at DESC);
 
 CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id, expires_at);
+
+CREATE INDEX IF NOT EXISTS tool_listings_owner ON tool_listings(owner_id, created_at);
+
+CREATE INDEX IF NOT EXISTS tool_listings_active ON tool_listings(status, calls DESC);
 
 CREATE OR REPLACE FUNCTION velta_lock_agent_chain(p_agent TEXT, p_user TEXT)
 RETURNS TEXT[] LANGUAGE plpgsql AS $fn$

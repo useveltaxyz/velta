@@ -51,6 +51,7 @@ export function buildStatusPayload(config) {
       web_search: config.webSearchEnabled === true,
       holder_tier: config.holderTierEnabled === true,
       paid_models: config.paidModelsEnabled === true,
+      tool_directory: config.directoryEnabled === true,
     },
   };
 }
@@ -227,6 +228,9 @@ export function componentStates(status) {
     ['holder', '$VELTA holder tier', f0.holder_tier === true
       ? 'Holding $VELTA in a linked wallet raises the daily free-request limit after a holding period. Linking is a signature only: no transaction, no gas, nothing moved; Velta only reads the balance.' + (holderPool > 0 ? ` Holders can also claim an equal share of $${holderPool} of model credits a day, funded by Velta: no cash value, not a share of revenue.` : '')
       : 'Built and switched off. When it is on, holding $VELTA in a linked wallet raises the daily free-request limit. Read-only: no transaction, nothing moved.'],
+    ['directory', 'Tool directory', f0.tool_directory === true
+      ? 'On. Any signed-in developer can list an HTTP tool on /directory and any Velta key can call it through Velta; every call gets a zero-cost receipt sealed with the rest. Listings are not reviewed before they go live: results are untrusted data. Free to list and free to call; no payments exist in the directory.'
+      : 'Built and switched off. When it is on, developers list HTTP tools on /directory and agents call them through Velta for free, with a sealed receipt per call. No payments.'],
   ];
   if (!isObj(status) || !isObj(status.features)) {
     return rows.map(([id, name, detail]) => ({
@@ -246,6 +250,7 @@ export function componentStates(status) {
     search: f.web_search,
     holder: f.holder_tier,
     paid: f.paid_models,
+    directory: f.tool_directory,
   };
   return rows.map(([id, name, detail]) => {
     if (typeof on[id] !== 'boolean') return { id, name, state: 'unknown', detail };

@@ -122,6 +122,24 @@ re-reads the balance first and credits the share once (`POST
 /api/holder/pool`). The credits pay for model calls only: no cash value, no
 withdrawal, not a share of revenue. Unclaimed shares are not rolled over.
 
+## Tool directory
+
+```text
+VELTA_DIRECTORY=1              # off unless set
+```
+
+Any signed-in account can list up to 5 HTTP tools (`POST /api/directory`);
+listings go live immediately. Callers use a Velta key (or a session) on
+`POST /api/directory/<slug>/call`, or the MCP account tools
+`velta_directory_search` and `velta_directory_call`. Velta POSTs the
+arguments once to the listed https endpoint (public addresses only, checked
+and pinned on every call, no redirects, 10 s, 256 KiB, no caller identity)
+and writes a zero-cost receipt (`model = tool:<slug>`) whose hash commits to
+the request and response bytes, so the hourly seal covers it. Three reports
+from different accounts hide a listing; the operator hides or restores one
+with `POST /api/operator/directory`. No money moves: `lib/marketplace.js`
+(paid listings) stays hard-disabled.
+
 ## ERC-8004 (Velta's agent identity)
 
 The official ERC-8004 registries are on Robinhood Chain (4663):

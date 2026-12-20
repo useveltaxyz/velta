@@ -23,7 +23,7 @@ export async function POST(req) {
       account,
       beforeCall: (tool) => rateLimit(req, `tool:${tool.name}`, tool.ratePerMinute),
     });
-    if (account && message?.params?.name === 'velta_ask_model') after(() => maybeSeal());
+    if (account && ['velta_ask_model', 'velta_directory_call'].includes(message?.params?.name)) after(() => maybeSeal());
     if (reply === null) return new Response(null, { status: 202 }); // notification
     return Response.json(reply);
   } catch (e) { return fail(e); }
@@ -40,7 +40,7 @@ export async function GET(req) {
     transport: 'JSON-RPC 2.0 over HTTP (POST), stateless, no SSE',
     protocol_versions: MCP_PROTOCOLS,
     methods: ['initialize', 'ping', 'tools/list', 'tools/call', 'notifications/initialized'],
-    auth: 'None for the read-only tools. Send Authorization: Bearer <Velta key> to add velta_ask_model, velta_get_balance, velta_list_agents, velta_create_agent, velta_fund_agent and velta_set_agent_status, scoped to that key.',
+    auth: 'None for the read-only tools. Send Authorization: Bearer <Velta key> to add velta_ask_model, velta_get_balance, velta_list_agents, velta_create_agent, velta_fund_agent, velta_set_agent_status, velta_directory_search and velta_directory_call, scoped to that key.',
     docs: '/docs',
   });
 }

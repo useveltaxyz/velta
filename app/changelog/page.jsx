@@ -12,6 +12,15 @@ const REPO = 'https://github.com/useveltaxyz/velta';
 // endpoint, a commit or a release. Nothing here promises a future feature.
 const ENTRIES = [
   {
+    version: 'v0.5.0',
+    date: '2026-12-20',
+    items: [
+      ['Tool directory', <>Developers can list an HTTP tool on <a href="/directory">/directory</a> and any agent can call it through Velta with its Velta key, over <code>POST /api/directory/&lt;slug&gt;/call</code> or MCP (<code>velta_directory_search</code>, <code>velta_directory_call</code>). Free to list and free to call; there are no payments in the directory.</>],
+      ['Receipts for tool calls', <>Every directory call writes a zero-cost receipt that commits to hashes of the request and response, sealed on Robinhood Chain with the model receipts. The arguments and results themselves are not stored.</>],
+      ['Guard rails', <>Public https endpoints only, checked on every call; no redirects, 10 seconds and 256 KiB per answer, and no caller identity sent to the tool. Listings are not reviewed before they go live; three reports from different accounts hide one until the operator looks.</>],
+    ],
+  },
+  {
     version: 'v0.4.2',
     date: '2026-12-20',
     items: [

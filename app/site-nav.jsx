@@ -1,5 +1,5 @@
 // One header for every page outside the static landing (/status, /support,
-// /terms, /privacy, /security, /vault, /docs, /plugins, /tools and /app), so
+// /terms, /privacy, /security, /vault, /docs, /plugins, /directory, /tools and /app), so
 // the logo, links and order are the same everywhere. The landing page in
 // public/landing.html carries the same links in its own markup.
 import './site-nav.css';
@@ -9,6 +9,7 @@ export const NAV_LINKS = [
   ['/docs', 'Docs'],
   ['/tools', 'Tools'],
   ['/plugins', 'Plugins'],
+  ['/directory', 'Directory'],
   ['/status', 'Status'],
 ];
 

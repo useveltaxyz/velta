@@ -1,0 +1,13 @@
+.dir-search{display:flex;gap:10px;margin:18px 0 6px}
+.dir-search input{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:16px var(--sans)}
+.dir-tool .sig code{word-break:break-all}
+.dir-tool details{margin-top:10px}
+.dir-tool summary{cursor:pointer;color:var(--acc2)}
+.dir-tool textarea,.dir-form textarea,.dir-form input{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:14px var(--mono)}
+.dir-tool textarea{min-height:80px;margin:8px 0}
+.dir-form{display:grid;gap:10px;margin-top:12px}
+.dir-form label{display:grid;gap:5px;color:var(--mute);font-size:14px}
+.dir-form textarea{min-height:90px}
+.dir-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dir-out{max-height:320px;overflow:auto}
+.dir-err{color:var(--acc2)}

@@ -110,6 +110,7 @@ test('/api/status keeps every old field and only adds booleans', () => {
     web_search: false,
     holder_tier: false,
     paid_models: false,
+    tool_directory: false,
   });
   // Vault contract is deployed; that still does not open payments or top-ups.
   const full = buildStatusPayload(configStatus({
@@ -204,7 +205,7 @@ test('components come from the server answer, and silence means unknown', () => 
   assert.deepEqual(state, {
     accounts: 'not_live', custodial: 'not_live', payments: 'not_live',
     vault: 'enabled', vcredit: 'not_live', onchain: 'not_live', streaming: 'not_live', search: 'not_live',
-    holder: 'not_live', paid: 'not_live',
+    holder: 'not_live', paid: 'not_live', directory: 'not_live',
   });
   // Enabled is the ceiling here: none of these was called, so none is "responding".
   assert.ok(rows.every((r) => r.state !== 'responding'));
