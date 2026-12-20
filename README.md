@@ -109,6 +109,7 @@ VELTA_HOLDER_DAILY=30          # free requests per day for holders (11-50)
 VELTA_HOLDER_HOLD_HOURS=24     # how long the balance must be held first
 VELTA_HOLDER_RECHECK_HOURS=6   # how often the balance is re-read
 VELTA_HOLDER_POOL_USD=1        # optional: model credits per UTC day, split equally between holders
+VELTA_HOLDER_RESERVE_USD=1     # optional: paid-model reserve for holders once the general pool is used up
 ```
 
 Linking is a signature only (no transaction, no gas); Velta reads the

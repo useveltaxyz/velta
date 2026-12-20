@@ -315,6 +315,7 @@ function Holder({ say }) {
       <Tile l="Daily free limit" v={x.limit ?? cfg.free_daily_limit} e={x.active ? 'holder tier' : 'normal free limit'} a={!!x.active} />
     </div>
     <p style={{ color: 'var(--mute)', fontSize: 14 }}>{HOLDER_WHY[x.reason] || ''}{x.reason === 'holding_period' && x.eligible_at ? ` Starts ${new Date(x.eligible_at).toLocaleString()}.` : ''}</p>
+    {cfg.reserve_usd_per_day > 0 && <p style={{ color: 'var(--mute)', fontSize: 14 }}>Holder reserve: when the general paid-model pool is used up for the day, an active holder keeps calling paid models from a ${cfg.reserve_usd_per_day} reserve Velta funds. No cash value.</p>}
     {pool?.enabled && <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--line, rgba(255,255,255,.08))' }}>
       <h4 style={{ margin: '0 0 6px' }}>Daily holder credits</h4>
       <p style={{ color: 'var(--mute)', fontSize: 14, margin: 0 }}>

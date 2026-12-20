@@ -12,6 +12,13 @@ const REPO = 'https://github.com/useveltaxyz/velta';
 // endpoint, a commit or a release. Nothing here promises a future feature.
 const ENTRIES = [
   {
+    version: 'v0.5.3',
+    date: '2026-12-21',
+    items: [
+      ['Holder reserve', <>When the general paid-model pool is used up for the day, accounts with an active $VELTA holder tier keep calling paid models from a separate daily reserve Velta funds. Everyone else keeps free models. The reserve is shown on <a href="/status">/status</a>; it is usage credit with no cash value, not a share of revenue.</>],
+    ],
+  },
+  {
     version: 'v0.5.2',
     date: '2026-12-21',
     items: [

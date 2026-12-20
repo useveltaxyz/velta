@@ -1,5 +1,6 @@
 import { fail, holderStore, httpErr, requireUser } from '@/lib/core';
 import { evaluateHolder, holderConfig, VELTA_TOKEN, HOLDER_CHAIN } from '@/lib/holder';
+import { holderReserveConfig } from '@/lib/holder-pool';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,6 +13,7 @@ const publicConfig = (cfg) => ({
     free_daily_limit: cfg.baseDaily,
     holder_daily_limit: cfg.daily,
     hold_hours: cfg.holdHours,
+    reserve_usd_per_day: holderReserveConfig(process.env).reserveMicro / 1e6,
   } : {}),
 });
 
