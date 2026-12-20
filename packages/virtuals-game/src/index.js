@@ -13,7 +13,7 @@
 //
 // Read-only functions need no account. velta_chat uses a Velta key
 // (apiKey option or VELTA_API_KEY env, vk_live_) on the public free tier:
-// free models only, no fee. Money balance/payments are not live. Nothing
+// free and paid models, no fee. Money balance/payments are not live. Nothing
 // signs or moves funds.
 import { VeltaClient } from './sdk.js';
 
@@ -42,10 +42,10 @@ export function createVeltaGameFunctions(opts = {}) {
     { name: 'velta_models', description: 'List the velta/auto aliases and allowlisted free models (public, read-only).',
       args: [], executable: wrap(async () => JSON.stringify((await client.models())?.data || [])) },
     { name: 'velta_chat',
-      description: 'Ask a model through Velta on the public free tier with a Velta key (VELTA_API_KEY, vk_live_); free models only, Velta adds no fee. Model defaults to velta/auto.',
+      description: 'Ask a model through Velta on the public free tier with a Velta key (VELTA_API_KEY, vk_live_); free and paid models, Velta adds no fee. Model defaults to velta/auto.',
       args: [
         { name: 'prompt', description: 'The prompt to send', type: 'string' },
-        { name: 'model', description: 'Optional model id, e.g. velta/auto:cheap (free models only)', type: 'string', optional: true },
+        { name: 'model', description: 'Optional model id, e.g. velta/auto:cheap ', type: 'string', optional: true },
       ],
       executable: wrap(async (a) => {
         if (!a.prompt) throw new Error('prompt is required');

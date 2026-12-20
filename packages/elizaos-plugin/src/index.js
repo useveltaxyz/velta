@@ -8,7 +8,7 @@
 // tests done at packaging time; it still imports nothing from @elizaos/core.
 //
 // Read-only actions need no account. VELTA_CHAT uses a Velta key
-// (VELTA_API_KEY, vk_live_) on the public free tier: free models only, no
+// (VELTA_API_KEY, vk_live_) on the public free tier: free and paid models, no
 // fee. Money balance/payments are not live. Nothing signs or moves funds.
 import { VeltaClient } from './sdk.js';
 
@@ -73,10 +73,10 @@ export function createVeltaPlugin(overrides = {}) {
     },
     {
       name: 'VELTA_CHAT', similes: ['ASK_VELTA'],
-      description: 'Ask a model through Velta on the public free tier. Needs a Velta key (VELTA_API_KEY, vk_live_); free models only, Velta adds no fee. Model defaults to velta/auto.',
+      description: 'Ask a model through Velta on the public free tier. Needs a Velta key (VELTA_API_KEY, vk_live_); free and paid models, Velta adds no fee. Model defaults to velta/auto.',
       parameters: [
         strParam('prompt', 'The prompt to send. Defaults to the message text.'),
-        strParam('model', 'Optional model id, e.g. velta/auto or velta/auto:cheap (free models only).'),
+        strParam('model', 'Optional model id, e.g. velta/auto or velta/auto:cheap .'),
       ],
       validate: async (runtime) => Boolean(overrides.apiKey ?? overrides.client?.apiKey ?? setting(runtime, 'VELTA_API_KEY')),
       handler: async (runtime, message, _s, options, callback) => {
