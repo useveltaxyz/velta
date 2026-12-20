@@ -12,6 +12,15 @@ const REPO = 'https://github.com/useveltaxyz/velta';
 // endpoint, a commit or a release. Nothing here promises a future feature.
 const ENTRIES = [
   {
+    version: 'v0.4.0',
+    date: '2026-12-20',
+    items: [
+      ['Velta on ERC-8004', <>Velta is agent <a href="https://robinhoodchain.blockscout.com/token/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432/instance/27215" target="_blank" rel="noopener noreferrer">#27215</a> in the official ERC-8004 Identity Registry on Robinhood Chain. Its registration file is at <a href="/.well-known/agent-registration.json"><code>/.well-known/agent-registration.json</code></a>: endpoints, MCP, OpenAPI and where its on-chain records are.</>],
+      ['Daily statements', <>Each UTC day with sealed receipts gets one statement on Robinhood Chain: the Merkle root over that day&apos;s seal roots plus seal, receipt and cost totals. Listed at <a href="/api/statements"><code>/api/statements</code></a>.</>],
+      ['Plugins on npm', <><code>velta-sdk</code>, <code>velta-elizaos-plugin</code> and <code>velta-virtuals-game</code> are on npm; see <a href="/plugins">/plugins</a>.</>],
+    ],
+  },
+  {
     version: 'v0.3.2',
     date: '2026-12-19',
     items: [
