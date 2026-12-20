@@ -12,7 +12,7 @@ signup, no payment. Prices below are public ranges, not quotes.
 
 ### 1. HeyResearch (HEY Research Lab) — independent paid review
 
-- Known reviewer: reviewed Quiver v6 and governance v1–v4 for the operator,
+- Known reviewer: reviewed earlier contracts for the operator,
   free rounds closed 2026-12-06. Paid pricing quoted to the operator
   2026-12-06: Diff $250 / **Small $800** / Medium $2,000 / Large from
   $4,000, fixed quote, one retest included, 25% off if paid in $HEY.

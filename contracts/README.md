@@ -1,7 +1,6 @@
-# Velta contracts — local only
+# Velta contracts
 
-**Not deployed. Not formally audited. No deploy scripts, no keys.**
-Nothing in this folder is live, and no public copy may say otherwise.
+**The vault is deployed on Robinhood Chain (4663) at `0x824BeB7D1B6690Ea1b8362b085D29C0B66D59248`. Not formally audited. Public top-up and deposits are not open and no money is being accepted.**
 Internal self-review: `AUDIT_NOTES.md`. What a deploy would need, in order,
 with simulated gas: `DEPLOYMENT_PACKET.md` (recommendation there: deploy
 neither contract yet — no receipts server exists, and VCredit's spend flow
